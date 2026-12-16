@@ -1,0 +1,869 @@
+{
+  "media/ikea/free-kit-family-context-1336231831609815.jpg": {
+    "media_path": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a woman standing next to a child who is playing with building blocks in front of an IKEA furniture store. The woman has her arms crossed and appears to be posing for the photo. In the background, there are two white dressers against a gray wall. The text \"Anchoring furniture keeps homes safer\" can also be seen on the image.",
+    "prompt_tokens": 797,
+    "completion_tokens": 77
+  },
+  "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg": {
+    "media_path": "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a woman standing next to an anchor furniture set that includes a white dresser with three drawers and two shelves. The woman is wearing a red sweater and blue jeans. On the dresser, there are various items such as a teddy bear, a vase, and a lamp. The text \"Anchoring furniture keeps homes safer\" can be seen in the image.",
+    "prompt_tokens": 797,
+    "completion_tokens": 81
+  },
+  "media/ikea/wall-anchoring-dresser-1642332730796213.jpg": {
+    "media_path": "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a woman standing next to an anchor furniture set that includes a white dresser with three drawers and two shelves. The woman is wearing a red sweater and blue jeans. On the dresser are various items such as a teddy bear, a vase, and a lamp. The text \"Anchoring furniture keeps homes safer\" is displayed above the scene.",
+    "prompt_tokens": 797,
+    "completion_tokens": 78
+  },
+  "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg": {
+    "media_path": "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a woman standing next to an open white dresser with three drawers. The dresser is filled with various objects including a teddy bear, a vase, and a lamp. On the left side of the image, there are two cups placed on top of each other, while on the right side, there is a book resting on one of the drawers.",
+    "prompt_tokens": 797,
+    "completion_tokens": 79
+  },
+  "media/target/apple-holiday-assortment-1332346628909092.jpg": {
+    "media_path": "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media_type": "image",
+    "visual_summary": "The image is a marketing ad for Apple products featuring three different types of devices - an iPhone, a laptop computer with a keyboard, and a mouse. The devices are displayed in various colors including black, orange, yellow, white, pink, and green. The text \"GIVE THE GIFT OF WHOA!\" is prominently displayed at the top of the image, suggesting that these products can be used as gifts for someone named Whoa.",
+    "prompt_tokens": 795,
+    "completion_tokens": 90
+  },
+  "media/target/airpods-max-product-still-1136690552479592.jpg": {
+    "media_path": "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows two white earbuds with black accents, positioned side by side against a white background. The earbuds appear to be new and unused, as indicated by the lack of any visible wear or damage. There are no people or other objects in the image, and the setting is simple and uncluttered.",
+    "prompt_tokens": 795,
+    "completion_tokens": 67
+  },
+  "media/target/apple-watch-series-12-1413050974101019.jpg": {
+    "media_path": "media/target/apple-watch-series-12-1413050974101019.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a marketing ad for Apple Watch Series 12. The main focus is an advertisement featuring two brown Apple Watch bands with red hearts on them. One of the bands displays a heart rate reading of 65 beats per minute (BPM). The background of the ad is white, and there are text elements in black that provide information about the product or service being advertised.",
+    "prompt_tokens": 795,
+    "completion_tokens": 76
+  },
+  "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg": {
+    "media_path": "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media_type": "image",
+    "visual_summary": "The image is a vibrant advertisement for Best Buy that features a black watch with a red face and white numbers displayed prominently in the center of the frame. The watch is surrounded by various yellow Christmas decorations, including a gold star on top right corner and a gold bow on top left corner. In the background, there are two yellow Christmas ornaments hanging from strings above the watch. The text \"Save $250\" is written at the top of the image in white letters.",
+    "prompt_tokens": 796,
+    "completion_tokens": 97
+  },
+  "media/puma/app-early-access-1829335934289583.jpg": {
+    "media_path": "media/puma/app-early-access-1829335934289583.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows two individuals standing against a wall with posters behind them. One person is wearing a red skirt and black top, while the other is wearing an orange shirt and blue pants. They are positioned in front of a table that has a radio on it. There are also several posters hanging on the wall above the table. The image does not provide any specific information about products or offers, but there is text visible that reads \"PUMA\", which could be related to the brand or product being advertised.",
+    "prompt_tokens": 796,
+    "completion_tokens": 104
+  },
+  "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg": {
+    "media_path": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows two green tea lattes from CHAGEE displayed against a brown background. The lattes have a white label with black text that provides information about their ingredients and flavors. One of the lattes is labeled \"tea latte\" in white text on a white background, while the other is labeled \"matsura matcha latte\" in black text on a white background. Both lattes are placed side by side, with the one on the left slightly larger than the one on the right. The image also includes a small logo and a price tag for each of the lattes.",
+    "prompt_tokens": 797,
+    "completion_tokens": 124
+  },
+  "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg": {
+    "media_path": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media_type": "image",
+    "visual_summary": "The image is a marketing advertisement for CHAGEE tea with a cup of tea in it. The background features a brown color that contrasts with the white text. There are two images displayed side by side - one showing a cup of tea and the other displaying a picture of the tea product. The text on both images reads \"CHAGEE teawarei da hong poa milk tea with cap\".",
+    "prompt_tokens": 797,
+    "completion_tokens": 83
+  },
+  "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg": {
+    "media_path": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg",
+    "media_type": "image",
+    "visual_summary": "The image features a vibrant advertisement for a tea shop called \"Gong cha Vietnam\". The background is a soothing light blue color with white snowflakes scattered throughout. In the center of the image are three cups filled with green tea, each adorned with a small red bow on top. To the left and right sides of the image, there are two additional cups - one with a blue lid and another with a clear lid. On the far right side of the image, there is a red ornament that adds a pop of color to the scene. The text \"Gong cha Vietnam\" is prominently displayed in large white letters at the top center of the image.",
+    "prompt_tokens": 797,
+    "completion_tokens": 134
+  },
+  "media/stripe/share-a-payment-link-1683921193299585.mp4": {
+    "media_path": "media/stripe/share-a-payment-link-1683921193299585.mp4",
+    "media_type": "video",
+    "duration_sec": 46.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:32.2"
+    ],
+    "visual_summary": "Frame 1: A man wearing a black baseball cap and glasses looking at the camera with a serious expression. The timestamps are 0.0, 0.26, 0.27, 0.46, 0.56, 0.75, 0.86, 0.99, 0.98, 0.97, 1.0, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.98, 0.97, 0.96, 0.94, 0.93, 0.92, 0.95, 0.96, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.98, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.97, 0.96, 0.94, 0.93, 0.95, 0.95, 0.96, 0.97, 0.97, 0.98, 0",
+    "prompt_tokens": 796,
+    "completion_tokens": 300
+  },
+  "media/stripe/get-paid-without-code-956203527035969.mp4": {
+    "media_path": "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media_type": "video",
+    "duration_sec": 25.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:17.5"
+    ],
+    "visual_summary": "Frame 1: Blue background with white text \"Now you can launch a new project\" and a purple circle. The time stamp is 0.01.\n Frame 2: Blue background with white text \"New You can now access the app\". The product or app/phone/offer appears in frame 3, and the time stamp is 0.26.",
+    "prompt_tokens": 796,
+    "completion_tokens": 72
+  },
+  "media/square/stored-card-invoice-workflow-1035355455972728.jpg": {
+    "media_path": "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media_type": "image",
+    "visual_summary": "The image is a marketing ad for Square that features three women sitting at a table with laptops in front of them. The background shows a bar setting with various bottles and glasses behind the women. The text on the ad reads \"Switch to Square and get paid faster\", indicating that the company offers payment solutions through their platform, Square.",
+    "prompt_tokens": 795,
+    "completion_tokens": 68
+  },
+  "media/target/airpods-max-sound-waves-3648227128660176.jpg": {
+    "media_path": "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a pair of AirPods Max 2 headphones displayed against a white background. The headphones are arranged in a row with three distinct colors - pink, light blue, and beige. The headphones appear to be the main focus of the image, with no other objects or people visible. There is text on the right side of the image that reads \"AirPods Max 2\", indicating the brand and model of the product being showcased.",
+    "prompt_tokens": 795,
+    "completion_tokens": 91
+  },
+  "media/square/merchant-payment-setup-1430259711995845.jpg": {
+    "media_path": "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a marketing ad for Square that features an advertisement for a restaurant. The main focus is a woman wearing a green jacket standing behind a counter with a laptop in front of her. She appears to be taking orders from customers and is smiling at them. There are two other people visible in the background, one on the left side and another on the right side of the image.\n\nThe advertisement includes text that reads \"Easy to set up. Ready to sell.\" The setting seems to be a restaurant or cafe environment with various food items displayed on the counter, including sandwiches and cups.",
+    "prompt_tokens": 795,
+    "completion_tokens": 121
+  },
+  "media/lovable/tools-that-fit-15s-2671352843267916.mp4": {
+    "media_path": "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media_type": "video",
+    "duration_sec": 15.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:10.5"
+    ],
+    "visual_summary": "Frame 1: The screen is dark purple.\n Frame 2: A group chat window with a message from someone named \"tim\".",
+    "prompt_tokens": 796,
+    "completion_tokens": 28
+  },
+  "media/lovable/tools-that-fit-35s-1553684446562893.mp4": {
+    "media_path": "media/lovable/tools-that-fit-35s-1553684446562893.mp4",
+    "media_type": "video",
+    "duration_sec": 34.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:23.8"
+    ],
+    "visual_summary": "Frame 1: A man wearing a black t-shirt is shown making a thumbs up gesture with his right hand. The image also contains a small white label that reads \"FAMOUS\".",
+    "prompt_tokens": 796,
+    "completion_tokens": 40
+  },
+  "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4": {
+    "media_path": "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+    "media_type": "video",
+    "duration_sec": 43.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:30.1"
+    ],
+    "visual_summary": "Frame 1: A man holding a camera is shown. The time stamp for this image is \"0.04\".\n Frame 2: A woman wearing a white shirt is shown. The time stamp for this image is \"0.24\".\n Frame 3: A man in a blue shirt is shown. The time stamp for this image is \"0.27\".\n Frame 4: A car with the word \"JBL\" on it appears. The time stamp for this image is \"0.64\".",
+    "prompt_tokens": 796,
+    "completion_tokens": 104
+  },
+  "media/jbl/soundgear-sisters-training-1022795287549995.mp4": {
+    "media_path": "media/jbl/soundgear-sisters-training-1022795287549995.mp4",
+    "media_type": "video",
+    "duration_sec": 53.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:37.1"
+    ],
+    "visual_summary": "Frame 1: Woman holding a camera, wearing pink top and black pants.",
+    "prompt_tokens": 796,
+    "completion_tokens": 17
+  },
+  "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg": {
+    "media_path": "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a close-up of a person's ear with an Anker soundcore earbud in their right ear. The earbud is purple and features a large crystal design on the top. The background appears to be a light gray color. There are no other objects or people visible in the image, and there are no prices or offers displayed.",
+    "prompt_tokens": 798,
+    "completion_tokens": 75
+  },
+  "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg": {
+    "media_path": "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a man wearing a black t-shirt with white text that says \"The Anker\" in blue letters. The man is holding up a pair of glasses against the camera lens and smiling at the viewer.",
+    "prompt_tokens": 798,
+    "completion_tokens": 46
+  },
+  "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg": {
+    "media_path": "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg",
+    "media_type": "image",
+    "visual_summary": "The image is a marketing ad for Bose earbuds featuring a young man wearing a blue jacket with a hoodie underneath it. The man has his arm around himself in a relaxed manner and appears to be listening to music through the earbuds. There are two images of the earbuds displayed, one on top of the other, showing different angles and perspectives of the product. The text \"Flex a cool hue\" is written above the image of the man wearing the hoodie, while the text \"Sport Open Earbuds\" is below it.",
+    "prompt_tokens": 796,
+    "completion_tokens": 116
+  },
+  "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4": {
+    "media_path": "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media_type": "video",
+    "duration_sec": 13.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:09.1"
+    ],
+    "visual_summary": "1. Frame 1: A woman wearing a denim jacket and blue jeans holding headphones with her hair pulled back. The image is labeled \"frame 1\".\n 2. Frame 2: A woman in a denim jacket and blue jeans holding headphones with her hair pulled back. The image is labeled \"frame 2\".\n 3. Frame 3: A woman in a denim jacket and blue jeans holding headphones with her hair pulled back. The image is labeled \"frame 3\".\n 4. Frame 4: A woman wearing a denim jacket and blue jeans holding headphones with her hair pulled back. The image is labeled \"frame 4\".\n 5. Frame 5: A woman in a denim jacket and blue jeans holding headphones with her hair pulled back. The image is labeled \"frame 5\".",
+    "prompt_tokens": 796,
+    "completion_tokens": 156
+  },
+  "media/hersheys/creme-bars-15s-1419606686685883.mp4": {
+    "media_path": "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media_type": "video",
+    "duration_sec": 15.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:10.5"
+    ],
+    "visual_summary": "Frame 1: Woman holding a chocolate bar (0.01, 0.6, 0.16, 0.83)",
+    "prompt_tokens": 799,
+    "completion_tokens": 27
+  },
+  "media/hersheys/creme-bars-6s-1071196952278470.mp4": {
+    "media_path": "media/hersheys/creme-bars-6s-1071196952278470.mp4",
+    "media_type": "video",
+    "duration_sec": 6.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:04.2",
+      "00:05.5"
+    ],
+    "visual_summary": "Frame 1: A hand holding a Hershey's chocolate bar.\n Frame 2: The word \"hershey\" written on an image of a Hershey's chocolate bar.",
+    "prompt_tokens": 799,
+    "completion_tokens": 37
+  },
+  "media/starbucks/scheduled-pickup-1094349916323568.mp4": {
+    "media_path": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+    "media_type": "video",
+    "duration_sec": 10.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.0",
+      "00:07.5"
+    ],
+    "visual_summary": "Frame 1: A woman holding a cup of coffee.",
+    "prompt_tokens": 795,
+    "completion_tokens": 13
+  },
+  "media/linkedin/designed-to-work-1117316390974202.jpg": {
+    "media_path": "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a man sitting on a couch with his legs crossed over one another in a relaxed position. The man is holding a laptop computer in his lap while he appears to be reading something from it. There are two other couches visible in the background, suggesting that this scene takes place in a living room or similar indoor setting. The image also contains text that reads \"Cut the bulls** expense.\"",
+    "prompt_tokens": 795,
+    "completion_tokens": 83
+  },
+  "media/linkedin/views-without-conversions-1132163459198338.jpg": {
+    "media_path": "media/linkedin/views-without-conversions-1132163459198338.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a woman sitting at a table with a coffee cup and a cake in front of her. The table is covered by a white tablecloth, and there are two other people present in the background who appear to be engaged in conversation. A sign that reads \"Cut the Bullspend\" is visible on the table, indicating an ongoing discussion or negotiation related to financial matters.",
+    "prompt_tokens": 795,
+    "completion_tokens": 78
+  },
+  "media/cursor/review-agent-work-faster-1594766782215046.mp4": {
+    "media_path": "media/cursor/review-agent-work-faster-1594766782215046.mp4",
+    "media_type": "video",
+    "duration_sec": 27.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:18.9"
+    ],
+    "visual_summary": "Frame 1: A man wearing a green sweater is sitting at a desk looking down. The image also shows him with his head tilted back to look up. The frame has a timestamp of \"01.02.06\".\n Frame 2: The same man in the green sweater is now holding an open laptop, and he appears to be looking at something on the screen. The frame has a timestamp of \"01.03.05\".\n Frame 3: The man's head is tilted back as if he's surprised or intrigued by something on the screen. The frame has a timestamp of \"01.04.06\".",
+    "prompt_tokens": 796,
+    "completion_tokens": 126
+  },
+  "media/cursor/demo-first-review-1533986461599660.mp4": {
+    "media_path": "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media_type": "video",
+    "duration_sec": 26.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:18.2"
+    ],
+    "visual_summary": "Frame 1: A man is sitting at a desk using an apple laptop computer. The laptop screen displays the name \"Cursor\" along with some other text. The man's face is blurred out in the image.",
+    "prompt_tokens": 796,
+    "completion_tokens": 45
+  },
+  "media/github/automate-release-notes-1123269653856922.mp4": {
+    "media_path": "media/github/automate-release-notes-1123269653856922.mp4",
+    "media_type": "video",
+    "duration_sec": 11.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:07.7"
+    ],
+    "visual_summary": "1. Frame 1: A website is opened with a green header and white body. The title \"Putative work on auto-repeat\" is displayed in yellow at the top of the screen. The time stamp for this frame is 0.0.\n 2. Frame 2: The same website is opened, but the title is now \"Automate your work on repeat\". The time stamp for this frame is 0.25.\n 3. Frame 3: A website is opened with a green header and white body. The title \"Putative work on auto-repeat\" is displayed in yellow at the top of the screen. The time stamp for this frame is 0.0.\n 4. Frame 4: The same website is opened, but the title is now \"Automate your work on repeat\". The time stamp for this frame is 0.25.\n 5. Frame 5: A website is opened with a green header and white body. The title \"Putative work on auto-repeat\" is displayed in yellow at the top of the screen. The time stamp for this frame is 0.0.",
+    "prompt_tokens": 795,
+    "completion_tokens": 226
+  },
+  "media/starbucks/payment-and-rewards-1154833236943632.mp4": {
+    "media_path": "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media_type": "video",
+    "duration_sec": 10.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.0",
+      "00:07.5"
+    ],
+    "visual_summary": "1. Frame 0 - The title of the video is displayed at the top left corner. It reads \"Tune 2.0\". There are no other objects in this frame.\n 2. Frame 1 - A green phone with a white screen displaying an app called \"WhatsApp\" and a message that says \"Happy Birthday!\". This frame also shows a red cup of coffee on the right side, along with a black background.",
+    "prompt_tokens": 795,
+    "completion_tokens": 89
+  },
+  "media/github/one-patch-every-repo-1029248403561261.mp4": {
+    "media_path": "media/github/one-patch-every-repo-1029248403561261.mp4",
+    "media_type": "video",
+    "duration_sec": 15.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:10.5"
+    ],
+    "visual_summary": "Frame 1: A single page of a website is shown. The title \"A Simple Single Page Website\" is displayed at the top left corner. The subtitle \"A Simple Single Page Website\" is written below it. The image shows a white background with black text and a small logo in the bottom right corner. The timestamp is \"16:03\".\n Frame 2: A single page of a website is shown. The title \"A Simple Single Page Website\" is displayed at the top left corner. The subtitle \"A Simple Single Page Website\" is written below it. The image shows a white background with black text and a small logo in the bottom right corner. The timestamp is \"16:03\".",
+    "prompt_tokens": 795,
+    "completion_tokens": 143
+  },
+  "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4": {
+    "media_path": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media_type": "video",
+    "duration_sec": 6.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:04.2",
+      "00:05.5"
+    ],
+    "visual_summary": "Frame 1: A purple advertisement for a chocolate bar called \"Cadbury\" with a white background and a picture of a chocolate bar. The time stamp is 0:00.",
+    "prompt_tokens": 796,
+    "completion_tokens": 38
+  },
+  "media/postman/api-platform-guide-908447204974668.jpg": {
+    "media_path": "media/postman/api-platform-guide-908447204974668.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a marketing ad for Postman. The main focus is an orange banner with black text that reads \"A FASTER WAY TO TAME API SPAWL. PLATFORM ENGINEERING Tips for a Growing API Footprint. From APIFoundation by Governed by Defaut\". Below the banner, there's a white book titled \"Postman Platform Engineering\" and an orange button with black text that says \"Read the guide\". The background of the image is pinkish-orange in color.",
+    "prompt_tokens": 796,
+    "completion_tokens": 108
+  },
+  "media/att/bring-your-phone-still-1448495016928983.jpg": {
+    "media_path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a promotional advertisement for AT&T's Unlimited Starting at $25 per line. The advertisement features four different colored cell phones held by people in various poses, with the text \"Learn how to get AT&T unlimited starting at $25 per line\" displayed prominently on the image.",
+    "prompt_tokens": 797,
+    "completion_tokens": 61
+  },
+  "media/apple/android-trade-in-1059952120380116.jpg": {
+    "media_path": "media/apple/android-trade-in-1059952120380116.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a black iPhone with an Apple logo displayed at the top left corner. The phone is positioned in profile mode against a white background. Below it, there are three camera lenses arranged vertically from the bottom to the top of the phone.",
+    "prompt_tokens": 795,
+    "completion_tokens": 51
+  },
+  "media/samsung/fold8-keep-group-chats-1127073049896464.mp4": {
+    "media_path": "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media_type": "video",
+    "duration_sec": 15.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:10.5"
+    ],
+    "visual_summary": "Frame 1: A man holding a phone.\n Frame 2: A woman sitting down with her hands folded.\n Frame 3: A man sitting in a chair.\n Frame 4: A man sitting in a chair.\n Frame 5: A man sitting in a chair.\n Frame 6: A man sitting in a chair.\n Frame 7: A man sitting in a chair.\n Frame 8: A man sitting in a chair.\n Frame 9: A man sitting in a chair.\n Frame 10: A woman holding a phone.",
+    "prompt_tokens": 795,
+    "completion_tokens": 111
+  },
+  "media/nvidia/ai-factory-build-1713723466935127.jpg": {
+    "media_path": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a woman with red hair wearing a black shirt standing next to a computer server rack in what appears to be an office environment. The server rack is filled with multiple servers of various sizes and colors, indicating the presence of a data center. On one of the servers, there's a small white box labeled \"Nvidia\".",
+    "prompt_tokens": 795,
+    "completion_tokens": 69
+  },
+  "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4": {
+    "media_path": "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4",
+    "media_type": "video",
+    "duration_sec": 15.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:10.5"
+    ],
+    "visual_summary": "1. Frame 1 (top left): A girl is sitting at a table next to a boy who is playing with a toy car. The girl has her hair in pigtails and she is wearing a pink shirt. The boy is wearing a green shirt. They are both looking at the camera. The frame's timestamp is 0.0.\n 2. Frame 2 (top right): A boy is sitting on a chair next to a girl who is sitting on the floor. The boy has his hair in pigtails and he is wearing a blue shirt. The girl is wearing a pink shirt. They are both looking at the camera. The frame's timestamp is 0.25.\n 3. Frame 3 (top left): A girl is sitting at a table next to a boy who is playing with a toy car. The girl has her hair in pigtails and she is wearing a green shirt. The boy is wearing a pink shirt. They are both looking at the camera. The frame's timestamp is 0.0.\n 4. Frame 4 (top right): A boy is sitting on a chair next to a girl who is sitting on the floor. The boy has his hair in pigtails and he is wearing a green shirt. The girl is wearing a pink shirt. They are both looking at the camera. The frame's timestamp is 0.25.",
+    "prompt_tokens": 798,
+    "completion_tokens": 275
+  },
+  "media/ramp/ai-cost-ownership-2699190287187759.jpg": {
+    "media_path": "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media_type": "image",
+    "visual_summary": "The image is a marketing ad for Ramp, which features a green background with white text. The main focus of the ad is an infographic that displays the cost of AI services over time. The infographic shows two different periods - one showing the cost of AI services in the past and another representing the current cost. The infographic also includes a bar graph illustrating the change in cost over time, as well as a pie chart displaying the distribution of costs across various categories.",
+    "prompt_tokens": 795,
+    "completion_tokens": 94
+  },
+  "media/draftkings/battle-royale-app-1697032385453118.jpg": {
+    "media_path": "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media_type": "image",
+    "visual_summary": "The image is a marketing ad for DraftKings, featuring an orange and black color scheme with a large white \"Battle Royale\" logo in the center. The text above the logo reads \"Introducing Battle Royale\", indicating that this is a new product being introduced to customers. Below the logo, there are two lines of text providing information about the product: \"GAMING PROMOALLET\" and \"GAMING PROMOALLET\". The ad also includes a phone number for customer inquiries at (817) 888-7777.",
+    "prompt_tokens": 796,
+    "completion_tokens": 114
+  },
+  "media/red-bull/festive-plans-1-1141689365129194.mp4": {
+    "media_path": "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media_type": "video",
+    "duration_sec": 6.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:04.2",
+      "00:05.5"
+    ],
+    "visual_summary": "Frame 1: A person wearing a red shirt and blue jeans standing up.\n Frame 2: A person wearing a yellow shirt and black pants sitting down.\n Frame 3: A person in a brown reindeer costume running across the frame.\n Frame 4: A person in a brown reindeer costume walking towards the camera.\n Frame 5: A person in a brown reindeer costume standing on their hind legs.",
+    "prompt_tokens": 796,
+    "completion_tokens": 88
+  },
+  "media/amul/nashik-scooping-parlour-1931441694681199.jpg": {
+    "media_path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a vibrant blue advertisement for Amul Ice Cream Parlour. The advertisement features an eye-catching blue background with white clouds scattered across it. In the center of the image is a large picture of the ice cream parlor's storefront window, showcasing the variety of flavors available inside. There are four chairs in front of the store, and two additional chairs can be seen further back. The text on the advertisement reads \"Amul Ice Cream Parlour\", \"Your favorite flavors, now closer to you!\", and \"Plat No. 25 - Gutt No. - 170 Mahavira National Neighborhood Cidco - Walu Mahanagar - Sambhavajnath - Mumbai-131536\".",
+    "prompt_tokens": 796,
+    "completion_tokens": 149
+  },
+  "media/renault/discover-kangoo-28046608111677272.jpg": {
+    "media_path": "media/renault/discover-kangoo-28046608111677272.jpg",
+    "media_type": "image",
+    "visual_summary": "The image features a white Renault Kangoo van with black accents parked against a gray background. The van is positioned in front of a large \"Reality Check\" logo that spans the entire width and height of the image. Below the van, there are two lines of text that read \" Renault Kangoo Van\", followed by the word \"Reality\".",
+    "prompt_tokens": 795,
+    "completion_tokens": 72
+  },
+  "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg": {
+    "media_path": "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a man holding two Dunkin' Donuts products - a sandwich wrapped in white paper and a cup of coffee with an orange straw. The background is blurred, but the setting appears to be outdoors, possibly on a street corner. The text \" Trying Dunkin' Donuts's $6 Meal Deal\" is visible, indicating that the man is enjoying a meal deal from the Dunkin' Donuts chain at this location.",
+    "prompt_tokens": 798,
+    "completion_tokens": 90
+  },
+  "media/amazon/grocery-feeding-a-household-1075967455322605.mp4": {
+    "media_path": "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media_type": "video",
+    "duration_sec": 15.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:10.5"
+    ],
+    "visual_summary": "Frame 1: Woman holding phone up to her face.\n Frame 2: Woman standing outside a door with two bags of groceries.\n Frame 3: Woman holding a green phone in front of her face.",
+    "prompt_tokens": 795,
+    "completion_tokens": 43
+  },
+  "media/flipkart/apparel-first-order-2747340085716616.jpg": {
+    "media_path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a man standing against a white background wearing a black Nike polo shirt with a white Nike logo on the left chest area. The man is positioned in front of a white wall and appears to be posing for the photo.",
+    "prompt_tokens": 797,
+    "completion_tokens": 49
+  },
+  "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg": {
+    "media_path": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a single white Nike Air Max shoe with blue accents. The shoe is positioned facing to the right side of the frame, showcasing its design and features. There are no other objects in the image apart from the shoe itself.",
+    "prompt_tokens": 795,
+    "completion_tokens": 49
+  },
+  "media/samsung/fold8-quick-share-2640137879781161.mp4": {
+    "media_path": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+    "media_type": "video",
+    "duration_sec": 15.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:10.5"
+    ],
+    "visual_summary": "Frame 1: A man is shown sitting down while a woman sits next to him with her legs crossed. The man has his arm resting on the chair's backrest. Frame 2 shows a man holding a phone in his hand. Frame 3 displays a woman looking at something off screen, and Frame 4 shows a man holding an object. Frame 5 shows a woman using a Samsung product or app. Frame 6 shows a man holding a Samsung product or app. Frame 7 shows a man with a Samsung product or app. Frame 8 shows a man holding a Samsung product or app. Frame 9 shows a man holding a Samsung product or app. Frame 10 shows a man holding a Samsung product or app. Frame 11 shows a woman sitting down while the man is standing up. Frame 12 shows a man sitting down while the woman is standing up. Frame 13 shows a man with his arm resting on the chair's backrest. Frame 14 shows a man holding an object. Frame 15 shows a man looking at something off screen, and Frame 16 shows a man holding a Samsung product or app.",
+    "prompt_tokens": 795,
+    "completion_tokens": 218
+  },
+  "media/att/bring-your-phone-video-1001434886017838.mp4": {
+    "media_path": "media/att/bring-your-phone-video-1001434886017838.mp4",
+    "media_type": "video",
+    "duration_sec": 12.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:08.4"
+    ],
+    "visual_summary": "1. Frame 1: A person holding a phone up to their face. The time stamp is 0.0.",
+    "prompt_tokens": 797,
+    "completion_tokens": 25
+  },
+  "media/lindt/christmas-gifts-delivered-1155160400293009.jpg": {
+    "media_path": "media/lindt/christmas-gifts-delivered-1155160400293009.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a Christmas tree decorated with red and gold ornaments and a gold star at its top. The tree is surrounded by various presents in different colors of green, red, and brown. In the background, there are two doors, one on each side of the tree. The text \"Chocolate Gifts Delivered to Your Door\" is displayed above the tree, and the text \"Lindt Chocolate Gifts Delivered to Your Door\" is written below it.",
+    "prompt_tokens": 796,
+    "completion_tokens": 97
+  },
+  "media/postman/api-platform-finserv-guide-4126846444292440.jpg": {
+    "media_path": "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a marketing ad for Postman. The main focus is an orange book titled \"Platform Engineering Tips For Financial Services From Api Sprawl. To Governmental Services\". The book cover features a cartoon of a bank and the text \"From Api Sprawl to Governmental Services\" in white letters. Below the title, there are two buttons: one that says \"Read the guide\", and another that says \"To government services\".",
+    "prompt_tokens": 796,
+    "completion_tokens": 93
+  },
+  "media/apple/iphone-trade-in-1446205074020714.jpg": {
+    "media_path": "media/apple/iphone-trade-in-1446205074020714.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a white iPhone with three cameras placed on top of it, facing towards the left side of the frame. The phone is positioned in such a way that its camera is clearly visible from both the front and back sides. There are no other objects or people present in the image.",
+    "prompt_tokens": 795,
+    "completion_tokens": 60
+  },
+  "media/nike/air-monarch-work-3422506447952881.jpg": {
+    "media_path": "media/nike/air-monarch-work-3422506447952881.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a single black Nike shoe against a white background. The shoe is positioned in profile with its toes pointing towards the top left corner of the frame. There are no other objects or people present in the image.",
+    "prompt_tokens": 795,
+    "completion_tokens": 46
+  },
+  "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4": {
+    "media_path": "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media_type": "video",
+    "duration_sec": 15.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:10.5"
+    ],
+    "visual_summary": "Frame 1: A purple advertisement featuring a man holding a cupcake. The text \"Cadbury\" is displayed at the top of the image. The frame has a yellow timestamp of \"0.01\".",
+    "prompt_tokens": 796,
+    "completion_tokens": 44
+  },
+  "media/amazon/grocery-fiber-staples-1651592216504856.mp4": {
+    "media_path": "media/amazon/grocery-fiber-staples-1651592216504856.mp4",
+    "media_type": "video",
+    "duration_sec": 15.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:10.5"
+    ],
+    "visual_summary": "1. Frame 1 - Woman opening door to room. (0.01, 0.13, 0.2, 0.34)",
+    "prompt_tokens": 795,
+    "completion_tokens": 30
+  },
+  "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4": {
+    "media_path": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media_type": "video",
+    "duration_sec": 10.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.0",
+      "00:07.5"
+    ],
+    "visual_summary": "Frame 1: A purple square with a white cartoon character of Santa Claus wearing a red hat and holding a reindeer. The text \"SEND YOUR GIFT TO THE MINDLESS\" is displayed in the top left corner.\n Frame 2: A purple square with a white cartoon character of Santa Claus wearing a red hat and holding a reindeer. The text \"SEND YOUR GIFT TO THE MINDLESS\" is displayed in the bottom right corner.\n Frame 3: A purple square with a white cartoon character of Santa Claus wearing a red hat and holding a reindeer. The text \"SEND YOUR GIFT TO THE MINDLESS\" is displayed in the top left corner.",
+    "prompt_tokens": 796,
+    "completion_tokens": 145
+  },
+  "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4": {
+    "media_path": "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media_type": "video",
+    "duration_sec": 49.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:34.3"
+    ],
+    "visual_summary": "1. Frame 0: A black background with a white frame at the top that says \"Framer 2\".",
+    "prompt_tokens": 797,
+    "completion_tokens": 24
+  },
+  "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg": {
+    "media_path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a woman sitting down with her legs crossed, wearing a black blazer over a brown skirt. She is holding up a red phone case featuring a camera lens cover design. The background of the image is white, and there are no other visible objects or people in the scene.",
+    "prompt_tokens": 797,
+    "completion_tokens": 60
+  },
+  "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg": {
+    "media_path": "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a close-up view of a Google Pixel watch with a glowing blue light in its center. The watch is positioned against a pink background, which contrasts with the black strap that goes over it. On the right side of the watch face, there are four small lights, each emitting a different color: green, purple, blue, and orange. Below this display, there's text that reads \"You're glowing\", followed by the time \"10:01 AM\" in a smaller font size.",
+    "prompt_tokens": 796,
+    "completion_tokens": 104
+  },
+  "media/nvidia/ai-factory-roi-1124811817134233.jpg": {
+    "media_path": "media/nvidia/ai-factory-roi-1124811817134233.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a row of black servers with tan panels lining up against each other in a server room. The servers appear to be part of a large data center, possibly used for storing and processing information. There are at least 12 servers visible in the image, indicating that this is an active server room or data center.",
+    "prompt_tokens": 795,
+    "completion_tokens": 66
+  },
+  "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4": {
+    "media_path": "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media_type": "video",
+    "duration_sec": 30.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:05.5",
+      "00:07.5",
+      "00:21.0"
+    ],
+    "visual_summary": "Frame 1: A red house is shown against a black background. The title \"Barnes & Noble\" is displayed at the top of the image. The frame number \"1\" has a yellow timestamp that reads \"01.04.2010\".",
+    "prompt_tokens": 798,
+    "completion_tokens": 51
+  },
+  "media/ramp/ai-spend-visibility-29895819873336825.jpg": {
+    "media_path": "media/ramp/ai-spend-visibility-29895819873336825.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a marketing ad for an AI spending app called \"AI Spend Changed. Know Why.\" The app is designed to help users track their AI spending and analyze how it changes over time. The app features three main sections: insights, token spend, and output tokens. The insights section displays the user's spending history in a table format with columns for date, amount spent, and category of expenditure. The token spend section shows the total amount spent on tokens and the number of tokens used so far. The output tokens section provides information about the total amount spent on tokens and the remaining tokens available to be spent.",
+    "prompt_tokens": 795,
+    "completion_tokens": 125
+  },
+  "media/draftkings/football-season-app-1321092556798997.jpg": {
+    "media_path": "media/draftkings/football-season-app-1321092556798997.jpg",
+    "media_type": "image",
+    "visual_summary": "The image is an advertisement for DraftKings featuring a football game with a football field in the background. The text on the ad reads \"This player won $50,000\" and \"Winning lineup\". There are also several other advertisements displayed on the screen, including one for a Fantasy Football League offering a 3-line offer of \"Winning lineup\" for $3,000.",
+    "prompt_tokens": 796,
+    "completion_tokens": 79
+  },
+  "media/red-bull/festive-plans-2-4732549503647523.mp4": {
+    "media_path": "media/red-bull/festive-plans-2-4732549503647523.mp4",
+    "media_type": "video",
+    "duration_sec": 6.0,
+    "sampled_timestamps": [
+      "00:00.0",
+      "00:01.0",
+      "00:02.0",
+      "00:03.0",
+      "00:04.0",
+      "00:04.2",
+      "00:05.5"
+    ],
+    "visual_summary": "Frame 1: A man holding a cup of coffee is shown. The time stamp is 0.0.\n Frame 2: A woman wearing a red scarf is shown. The time stamp is 0.25.\n Frame 3: A man in a yellow shirt and blue jeans is shown. The time stamp is 0.28.\n Frame 4: A dog with a pink collar is shown. The time stamp is 0.32.\n Frame 5: A woman wearing a red scarf is shown. The time stamp is 0.37.",
+    "prompt_tokens": 796,
+    "completion_tokens": 110
+  },
+  "media/amul/parbhani-parlour-1705825387657865.jpg": {
+    "media_path": "media/amul/parbhani-parlour-1705825387657865.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a vibrant advertisement for Amul Parlour, an Indian beauty parlor located in Mumbai, India. The ad features two women standing behind a counter with red umbrellas and a sign that reads \"All of Amul.\" The background is a striking blue color with white polka dots. There are also several other images of people and objects scattered throughout the image, including a bottle on the counter, a person's face, and a map of India. The text at the bottom of the ad provides information about the location, hours of operation, and contact details for Amul Parlour.",
+    "prompt_tokens": 796,
+    "completion_tokens": 125
+  },
+  "media/renault/kangoo-electric-test-drive-958576530566999.jpg": {
+    "media_path": "media/renault/kangoo-electric-test-drive-958576530566999.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a white Renault Kangoo electric car parked on a street next to a blue building with a green roof. The car is positioned in front of the building, facing towards the right side of the frame. There are no other objects visible in the image besides the car and the building.",
+    "prompt_tokens": 795,
+    "completion_tokens": 61
+  },
+  "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg": {
+    "media_path": "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+    "media_type": "image",
+    "visual_summary": "The image is a marketing ad for Ford Ranger Hybrid. The main focus of the ad is an orange Ford Ranger Hybrid parked in front of a mountain range. The car is positioned facing towards the left side of the image and appears to be ready for a test drive. The text \"Do more, book a 72hr test drive\" is prominently displayed at the top of the ad, indicating that the car can be used for long road trips or extended journeys. Below this, there are two smaller texts: \"Ford Ranger\" and \"hybrid\", suggesting that the car is an electric vehicle with hybrid capabilities. The text \"Ready Set Ford\" indicates that the car is available at a dealership in the UK.",
+    "prompt_tokens": 797,
+    "completion_tokens": 143
+  },
+  "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg": {
+    "media_path": "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a black background with white text that reads \"Clock In, Fully Charged\". Below this is an advertisement for Ford Pro UK's All-electric Ford vehicle, featuring two people loading items into the back of the car. The text also includes details about the E-Transit Custom option and the price of the vehicle.",
+    "prompt_tokens": 797,
+    "completion_tokens": 69
+  },
+  "media/flipkart/pet-accessory-first-order-4829636330599991.jpg": {
+    "media_path": "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a red exercise ball with white accents. The ball has a circular base and is adorned with small black dots arranged in a zigzag pattern around its edge. There are four distinct circles of the same size on the surface of the ball, creating a visually appealing design. The background appears to be a plain white wall, which contrasts nicely with the vibrant red color of the exercise ball.",
+    "prompt_tokens": 797,
+    "completion_tokens": 82
+  },
+  "media/meesho/returning-shopper-offer-1452758810354364.jpg": {
+    "media_path": "media/meesho/returning-shopper-offer-1452758810354364.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a close-up view of a bunch of purple and gold balloons arranged in two rows against a white background. The balloons appear to be made of foil material with a shiny metallic sheen that reflects light. There are seven balloons in total, with four on the left side and three on the right side of the frame. The image does not contain any text or other objects, but it appears to be an advertisement for foil balloons.",
+    "prompt_tokens": 797,
+    "completion_tokens": 91
+  },
+  "media/meesho/first-order-offer-953573607005202.jpg": {
+    "media_path": "media/meesho/first-order-offer-953573607005202.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a white and gold skirt with red details, including a tassel at the bottom. The skirt is displayed against a plain white background, making it stand out. There are no other objects in the image besides the skirt and its accompanying items.",
+    "prompt_tokens": 797,
+    "completion_tokens": 54
+  },
+  "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg": {
+    "media_path": "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media_type": "image",
+    "visual_summary": "The image is a marketing ad for New Balance shoes. There are three bags of different colors - red, white, and gray - displayed against a beige background. The bags are arranged in a triangular formation with the red bag at the top, followed by the white bag on the left side, and then the gray bag on the right side.\n\nThe ad also features text that reads \"Up to 40% off select styles\", indicating a sale or promotion for specific shoe styles. There is no visible person in the image, but there are three bags of shoes displayed prominently against the background.",
+    "prompt_tokens": 796,
+    "completion_tokens": 121
+  },
+  "media/puma/app-exclusive-drops-1080446293931056.jpg": {
+    "media_path": "media/puma/app-exclusive-drops-1080446293931056.jpg",
+    "media_type": "image",
+    "visual_summary": "The image shows a woman wearing a black and white Adidas jacket holding a phone in her hand. The background is dark purple with a white wall featuring a logo of a cat. There are no other people or objects visible in the image.",
+    "prompt_tokens": 796,
+    "completion_tokens": 49
+  },
+  "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\nmedia/chagee/tiramisu-teas-1-1714832280077078-02.jpg\nmedia/chagee/tiramisu-teas-1-1714832280077078-03.jpg": {
+    "media_path": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\nmedia/chagee/tiramisu-teas-1-1714832280077078-02.jpg\nmedia/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media_type": "carousel",
+    "slide_count": 3,
+    "visual_summary": "The image presents three different carousel slides from a CHAGEE advertisement. The first slide features two types of coffee cups - one with a brown color and the other with green. The second slide showcases another type of coffee cup in yellow and orange colors, as well as a third slide that displays a fourth type of coffee cup in black and white.\n\nEach slide has text describing the product or its features, such as \"CHAGEE\" at the top left corner, \"Coffee Cups\" on the bottom left, and \"Coffee\" on the right side. The slides also include images of the products to provide a visual representation of their appearance.",
+    "prompt_tokens": 784,
+    "completion_tokens": 137
+  },
+  "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg\nmedia/chagee/tiramisu-teas-2-1891550318706123-02.jpg\nmedia/chagee/tiramisu-teas-2-1891550318706123-03.jpg": {
+    "media_path": "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg\nmedia/chagee/tiramisu-teas-2-1891550318706123-02.jpg\nmedia/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media_type": "carousel",
+    "slide_count": 3,
+    "visual_summary": "The image presents three different advertisements for Chag EE drinks. The first slide features a green cup with a white lid, the second slide showcases an orange cup with a black lid, and the third slide displays a brown cup with a white lid. Each advertisement highlights a unique color and flavor of the drink, making it visually appealing to potential customers.",
+    "prompt_tokens": 784,
+    "completion_tokens": 71
+  },
+  "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg": {
+    "media_path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg",
+    "media_type": "carousel",
+    "slide_count": 8,
+    "visual_summary": "The image presents an advertisement featuring eight different carousel slides showcasing various products from a phone company. The slides display a range of cell phones in different colors and models, with some having unique features such as camera lenses attached to them. The product descriptions provide information about the phones' sizes, colors, and other specifications. The layout is organized into four rows, each containing two carousel slides.",
+    "prompt_tokens": 784,
+    "completion_tokens": 80
+  }
+}
