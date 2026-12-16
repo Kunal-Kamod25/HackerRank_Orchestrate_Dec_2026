@@ -1,0 +1,11 @@
+{
+  "model_calls": {
+    "moondream": 80
+  },
+  "prompt_tokens": {
+    "moondream": 63651
+  },
+  "completion_tokens": {
+    "moondream": 7112
+  }
+}
