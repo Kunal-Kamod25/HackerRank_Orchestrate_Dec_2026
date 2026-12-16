@@ -1,0 +1,205 @@
+{
+  "case_id": "case_320",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1520,
+  "completion_tokens": 620,
+  "llm_latency_sec": 11.711,
+  "total_latency_sec": 11.734,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_320",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "allocation_usd": 55
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1408"
+        },
+        "allocation_usd": 85
+      }
+    ],
+    "unallocated_budget_usd": 10,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "spend_usd": 349.35,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 6.45,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 155
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1408"
+        },
+        "spend_usd": 349.35,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.66,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 6.67,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 225
+        }
+      },
+      {
+        "ad_variant_id": "ad_121",
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "spend_usd": 349.35,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 14.94,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 65,
+          "denominator": 435
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "Frame 1: A man holding a camera is shown. The time stamp for this image is \"0.04\".",
+        "proposed_change": "Show the ear fit while holding the use case fixed (e.g., walking or workout scenario).",
+        "reference": "00:04-00:07.8",
+        "reason": "Current creative focuses on different scenarios, not focusing solely on the ear fit."
+      },
+      {
+        "ad_variant_id": null,
+        "element": "Frame 1: Woman holding a camera, wearing pink top and black pants.",
+        "proposed_change": "Show the ear fit while holding the use case fixed (e.g., walking or workout scenario).",
+        "reference": "00:04-00:07.8",
+        "reason": "Current creative focuses on different scenarios, not focusing solely on the ear fit."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Current creative showing different scenarios",
+          "New creative focusing on ear fit while holding use case fixed"
+        ],
+        "varied": [
+          "Scenario focus (walking/workout vs. open-ear clips)"
+        ],
+        "held_fixed": [
+          "Ear fit demonstration"
+        ],
+        "decision_rule": "Compare cost per retained Soundgear Clips order between the two ads to isolate the impact of changing the scenario focus."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_320",
+        "detail": "Objective cost_per_outcome, budget $150, cutoff 2026-07-14, limit eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1407",
+        "detail": "California (Instagram/instagram_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_1408",
+        "detail": "Florida (Instagram/instagram_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "outcome-report_5056",
+        "detail": "ad_117 in scope_1407: qualifying outcomes=110."
+      },
+      {
+        "source_id": "secondary-report_2421",
+        "detail": "ad_117 in scope_1407: eligible_soundgear_clips_return_rate 10/155 (6.45%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_538",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5058",
+        "detail": "ad_118 in scope_1408: qualifying outcomes=75."
+      },
+      {
+        "source_id": "secondary-report_2422",
+        "detail": "ad_118 in scope_1408: eligible_soundgear_clips_return_rate 15/225 (6.67%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_539",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5060",
+        "detail": "ad_121 in scope_1407: qualifying outcomes=150."
+      },
+      {
+        "source_id": "secondary-report_2423",
+        "detail": "ad_121 in scope_1407: eligible_soundgear_clips_return_rate 65/435 (14.94%, status=confirmed)."
+      }
+    ],
+    "rationale": "The current allocation is $55 for California and $85 for Florida. The proposed test will allocate $75 in Florida to compare with the existing $349.35 spent there, while keeping the California spend at $55. This test aims to isolate whether changing the scenario focus (walking/workout vs. open-ear clips) affects the cost per retained Soundgear Clips order. The proposed creative will show the ear fit demonstration in a new scenario, such as walking or workout, while holding the use case fixed."
+  }
+}

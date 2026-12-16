@@ -1,0 +1,154 @@
+{
+  "case_id": "case_531",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-24",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8839,
+  "completion_tokens": 1765,
+  "llm_latency_sec": 2.66,
+  "total_latency_sec": 32.576,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_531",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_177",
+        "scope": {
+          "scope_id": "scope_219"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_219"
+        },
+        "spend_usd": 689.7,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 0.99,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 606
+        }
+      },
+      {
+        "ad_variant_id": "ad_177",
+        "scope": {
+          "scope_id": "scope_219"
+        },
+        "spend_usd": 689.7,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.11,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 1.18,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 510
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_107",
+        "element": "copy",
+        "proposed_change": "Change to 'Open the assigned Payment Link in test mode before starting checkout. Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.'",
+        "reference": "Original ad copy with 'Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.'",
+        "reason": "Improved clarity on the step-by-step process of using the Payment Link."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_531",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Stripe control in US Eastern. The caption opens with “Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your…” The button reads “Sign Up”. Arm B contains the change. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Stripe control ran on LinkedIn feed in US Eastern on 2026-01-02."
+        ],
+        "finding": "arm_01 (ad_107) spent $689.7, 84 outcomes (CPO $8.21), secondary 0.99% (meets_limit=True); arm_02 (ad_177) spent $689.7, 168 outcomes (CPO $4.11), secondary 1.18% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_531",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-10-24, limit live_mode_misrouting_rate <= 2%."
+      },
+      {
+        "source_id": "scope_219",
+        "detail": "US Eastern (LinkedIn/linkedin_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_220",
+        "detail": "US Pacific (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1382",
+        "detail": "ad_107 in scope_219: qualifying outcomes=84."
+      },
+      {
+        "source_id": "secondary-report_758",
+        "detail": "ad_107 in scope_219: live_mode_misrouting_rate 6/606 (0.99%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1384",
+        "detail": "ad_177 in scope_219: qualifying outcomes=168."
+      },
+      {
+        "source_id": "secondary-report_759",
+        "detail": "ad_177 in scope_219: live_mode_misrouting_rate 6/510 (1.18%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_531",
+        "detail": "Completed A/B comparison reported 2026-01-11."
+      }
+    ],
+    "rationale": "The campaign team allocated $140 to run ads targeting US Eastern merchants for a live_mode_misrouting_rate <= 2% qualifying outcome. A single creative edit in ad_177 was credited with improving the cost per completed test checkout from $8.21 to $4.11, likely due to its clearer instruction on opening an assigned Payment Link before starting the checkout process. This success can be claimed by repeating that a merchant's first completed checkout on the assigned test mode Payment Link improved outcomes."
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "case_id": "case_612",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 10871,
+  "completion_tokens": 1856,
+  "llm_latency_sec": 3.404,
+  "total_latency_sec": 39.578,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_612",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_196",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 31.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 7.35,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 340
+        }
+      },
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 23.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 6.45,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 372
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_197",
+        "element": "CTA",
+        "proposed_change": "Change CTA from 'Shop Now' to 'Learn More'",
+        "reference": "ad_196",
+        "reason": "To isolate the effect of changing the CTA, while keeping other elements constant.",
+        "source_id": "ad_197"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "Video Segment",
+        "proposed_change": "No change to video segment as it is the only variation in this test.",
+        "reference": "video-segment_539(ad=ad_197)",
+        "reason": "The video segment is already optimized and no changes are proposed for it.",
+        "source_id": "video-segment_539"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_612",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_197) spent $599.76, 26 outcomes (CPO $23.07), secondary 6.45% (meets_limit=True); arm_02 (ad_196) spent $599.76, 19 outcomes (CPO $31.57), secondary 7.35% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_612",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-03-13, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1371",
+        "detail": "Dallas–Fort Worth (Instagram/instagram_feed): eligible=1, cap=$145.0."
+      },
+      {
+        "source_id": "scope_1372",
+        "detail": "Houston (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5228",
+        "detail": "ad_196 in scope_1371: qualifying outcomes=19."
+      },
+      {
+        "source_id": "secondary-report_2371",
+        "detail": "ad_196 in scope_1371: number_transfer_failure_rate 25/340 (7.35%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_801",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "outcome-report_5229",
+        "detail": "ad_197 in scope_1371: qualifying outcomes=26."
+      },
+      {
+        "source_id": "secondary-report_2372",
+        "detail": "ad_197 in scope_1371: number_transfer_failure_rate 24/372 (6.45%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_802",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_612",
+        "detail": "Completed A/B comparison reported 2026-03-12."
+      },
+      {
+        "source_id": "ad_197",
+        "detail": "To isolate the effect of changing the CTA, while keeping other elements constant."
+      },
+      {
+        "source_id": "video-segment_539",
+        "detail": "The video segment is already optimized and no changes are proposed for it."
+      }
+    ],
+    "rationale": "The campaign allocation for the Dallas–Fort Worth scope has been $145 with ads running on Instagram. Ad_197 performed better in terms of cost per outcome ($23.07 vs. $31.57), though both ads met their success criteria (number_transfer_failure_rate within 10%). The baseline allocation for ad_197 is confirmed at $145, with the ad limit applied to the footage that played in this placement. Given these results, it would be prudent to reserve funds and consider a follow-up A/B test on the creative elements of the ads."
+  }
+}

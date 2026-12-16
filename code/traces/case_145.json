@@ -1,0 +1,141 @@
+{
+  "case_id": "case_145",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1240,
+  "completion_tokens": 153,
+  "llm_latency_sec": 3.09,
+  "total_latency_sec": 3.095,
+  "special_rules_detected": {
+    "reservation_mode": true,
+    "contribution_overrides": {
+      "ad_92": 28.0,
+      "ad_93": 18.0
+    },
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_145",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "spend_usd": 1480.87,
+        "qualifying_outcomes": 221,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 343.0,
+          "status": "projected",
+          "projected_qualifying_outcomes": 18,
+          "unit_contribution_usd": 26.0
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 7.14,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 102,
+          "denominator": 1428
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "spend_usd": 1480.87,
+        "qualifying_outcomes": 289,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 259.0,
+          "status": "projected",
+          "projected_qualifying_outcomes": 24,
+          "unit_contribution_usd": 16.0
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 7.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 119,
+          "denominator": 1700
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_145",
+        "detail": "Objective net_value, budget $125, cutoff 2026-09-25, limit eligible_air_monarch_iv_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_389",
+        "detail": "California (Google Ads/google_display): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_390",
+        "detail": "São Paulo (Google Ads/google_display): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1844",
+        "detail": "ad_92 in scope_389: qualifying outcomes=221."
+      },
+      {
+        "source_id": "secondary-report_975",
+        "detail": "ad_92 in scope_389: eligible_air_monarch_iv_return_rate 102/1428 (7.14%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_749",
+        "detail": "Signed account finance terms for this full $125 booking. Contribution is $28.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "outcome-report_1843",
+        "detail": "ad_93 in scope_389: qualifying outcomes=289."
+      },
+      {
+        "source_id": "secondary-report_976",
+        "detail": "ad_93 in scope_389: eligible_air_monarch_iv_return_rate 119/1700 (7.0%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_751",
+        "detail": "Signed account finance terms for this full $125 booking. Contribution is $18.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      }
+    ],
+    "rationale": "Based on the signed contributions of $28.00 and $18.00 per qualifying order for ads ad_92 and ad_93, respectively, both ads meet the positive net value criteria. Ad_92 from scope_389 has a higher return rate (7.14%) but is ineligible due to its São Paulo scope. Ad_93 from scope_389 meets all eligibility criteria and has a lower return rate but still offers a positive net value, making it the recommended ad for this reservation."
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "case_id": "case_287",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1086,
+  "completion_tokens": 122,
+  "llm_latency_sec": 3.069,
+  "total_latency_sec": 3.077,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_287",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1216"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1216"
+        },
+        "spend_usd": 331.12,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.52,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 7.5,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 160
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1217"
+        },
+        "spend_usd": 331.12,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.53,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 7.69,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 19,
+          "denominator": 247
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_287",
+        "detail": "Objective cost_per_outcome, budget $150, cutoff 2026-05-23, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1215",
+        "detail": "Parbhani (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_1216",
+        "detail": "Parbhani (Facebook/facebook_feed): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "scope_1217",
+        "detail": "Nashik (Facebook/facebook_feed): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "scope_1218",
+        "detail": "Nashik (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4511",
+        "detail": "ad_72 in scope_1216: qualifying outcomes=60."
+      },
+      {
+        "source_id": "secondary-report_2191",
+        "detail": "ad_72 in scope_1216: invalid_campaign_code_rate 12/160 (7.5%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4513",
+        "detail": "ad_71 in scope_1217: qualifying outcomes=44."
+      },
+      {
+        "source_id": "secondary-report_2192",
+        "detail": "ad_71 in scope_1217: invalid_campaign_code_rate 19/247 (7.69%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_71 in scope_1215 and ad_72 in scope_1216 have valid cost per outcome metrics. Ad_71 is eligible but has a higher invalid campaign code rate (7.5%) compared to ad_72 which is also eligible with an even lower invalid campaign code rate (7.5%). The reference extract for this review shows that Parbhani and Nashik are the primary target areas, aligning with the ads targeting these regions."
+  }
+}

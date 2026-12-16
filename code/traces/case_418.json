@@ -1,0 +1,130 @@
+{
+  "case_id": "case_418",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 927,
+  "completion_tokens": 107,
+  "llm_latency_sec": 2.077,
+  "total_latency_sec": 2.079,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_418",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_542"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_542"
+        },
+        "spend_usd": 71.84,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.78,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 7.56,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 119
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_543"
+        },
+        "spend_usd": 71.84,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 7.96,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 113
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_418",
+        "detail": "Objective cost_per_outcome, budget $150, cutoff 2026-05-19, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_542",
+        "detail": "Parbhani (Google Ads/google_display): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "scope_543",
+        "detail": "Nashik (Google Ads/google_display): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "outcome-report_2377",
+        "detail": "ad_72 in scope_542: qualifying outcomes=19."
+      },
+      {
+        "source_id": "secondary-report_1208",
+        "detail": "ad_72 in scope_542: invalid_campaign_code_rate 9/119 (7.56%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2375",
+        "detail": "ad_71 in scope_543: qualifying outcomes=10."
+      },
+      {
+        "source_id": "secondary-report_1209",
+        "detail": "ad_71 in scope_543: invalid_campaign_code_rate 9/113 (7.96%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_109",
+        "detail": "Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "The last $150 can be committed as both ads in scope_542 (Parbhani) are confirmed with valid outcomes. Ad_72 has a lower invalid_campaign_code_rate of 7.56% compared to Ad_71's 7.96%, making it the preferred option for funding, which meets the client's requirement of at least 8 confirmed outcomes."
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "case_id": "case_257",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-17",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1414,
+  "completion_tokens": 427,
+  "llm_latency_sec": 8.749,
+  "total_latency_sec": 8.755,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_257",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1192"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1192"
+        },
+        "spend_usd": 604.38,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.75,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 1.67,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1192"
+        },
+        "spend_usd": 604.38,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.75,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.27,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 264
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "first session explainer",
+        "proposed_change": "Replace with a clearer first-session explainer using Battle Royale's official video segment.",
+        "reference": "00:04-00:07.8",
+        "reason": "Battle Royale’s official video segment explains the format in detail and aligns with the placement review requirements."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_63_new_explainer",
+          "ad_64_new_explainer"
+        ],
+        "varied": [
+          "first session explainer (Battle Royale's official video segment)"
+        ],
+        "held_fixed": [
+          "all other elements"
+        ],
+        "decision_rule": "Improves cost per eligible first app open by 10% compared to the baseline ad, fits within budget and deadline."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_257",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-09-17, limit install_eligibility_rejection_rate <= 5%."
+      },
+      {
+        "source_id": "scope_1192",
+        "detail": "designated area A (Facebook/facebook_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_1193",
+        "detail": "designated area B (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4445",
+        "detail": "ad_63 in scope_1192: qualifying outcomes=78."
+      },
+      {
+        "source_id": "secondary-report_2164",
+        "detail": "ad_63 in scope_1192: install_eligibility_rejection_rate 6/360 (1.67%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4447",
+        "detail": "ad_64 in scope_1192: qualifying outcomes=78."
+      },
+      {
+        "source_id": "secondary-report_2165",
+        "detail": "ad_64 in scope_1192: install_eligibility_rejection_rate 6/264 (2.27%, status=confirmed)."
+      }
+    ],
+    "rationale": "The existing ads have a high cost per outcome. A clearer explainer in the first session of the Battle Royale format is proposed to improve performance, aligning with placement review requirements. The follow-up test will compare two new ads with the official explainer and assess if it meets budget and deadline constraints."
+  }
+}

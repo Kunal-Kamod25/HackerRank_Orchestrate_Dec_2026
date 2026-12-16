@@ -1,0 +1,204 @@
+{
+  "case_id": "case_121",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1388,
+  "completion_tokens": 564,
+  "llm_latency_sec": 10.319,
+  "total_latency_sec": 10.326,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_121",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_319"
+        },
+        "allocation_usd": 52
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_320"
+        },
+        "allocation_usd": 70
+      }
+    ],
+    "unallocated_budget_usd": 62,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_319"
+        },
+        "spend_usd": 92,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.54,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 7.55,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 53
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_320"
+        },
+        "spend_usd": 92,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 8.16,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 49
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_319"
+        },
+        "spend_usd": 92,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.79,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 13.11,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 8,
+          "denominator": 61
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Add a size cue earlier in the copy, e.g., 'See available sizes now to ensure you get your preferred fit.'",
+        "reference": "Nike: 'A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.'",
+        "reason": "To increase awareness of the size selection process early in the purchasing journey."
+      },
+      {
+        "ad_variant_id": null,
+        "element": "visual",
+        "proposed_change": "Replace the current visual with one showing multiple sizes aligned next to each other.",
+        "reference": "Nike: 'The image shows a single white Nike Air Max shoe with blue accents. The shoe is positioned facing to the right side of the frame, showcasing its design and features.'",
+        "reason": "To visually emphasize size options early in the purchase process."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Baseline: ad_93",
+          "Test: ad_93 with size cue earlier"
+        ],
+        "varied": [
+          "copy and visual elements"
+        ],
+        "held_fixed": [
+          "all other creative elements, including the CTA and VLM-inspected image/video details remain unchanged."
+        ],
+        "decision_rule": "Primary metric improvement in cost per retained Air Monarch IV order.",
+        "estimated_cost_usd": 27,
+        "available_for_test_usd": 62,
+        "fits_budget": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_121",
+        "detail": "Objective cost_per_outcome, budget $184, cutoff 2026-09-23, limit eligible_air_monarch_iv_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_319",
+        "detail": "California (Facebook/facebook_feed): eligible=1, cap=$91.0."
+      },
+      {
+        "source_id": "scope_320",
+        "detail": "New York (Facebook/facebook_feed): eligible=1, cap=$70.0."
+      },
+      {
+        "source_id": "outcome-report_1595",
+        "detail": "ad_92 in scope_319: qualifying outcomes=26."
+      },
+      {
+        "source_id": "secondary-report_867",
+        "detail": "ad_92 in scope_319: eligible_air_monarch_iv_return_rate 4/53 (7.55%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_58",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "outcome-report_1597",
+        "detail": "ad_93 in scope_320: qualifying outcomes=19."
+      },
+      {
+        "source_id": "secondary-report_868",
+        "detail": "ad_93 in scope_320: eligible_air_monarch_iv_return_rate 4/49 (8.16%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1599",
+        "detail": "ad_93 in scope_319: qualifying outcomes=33."
+      },
+      {
+        "source_id": "secondary-report_869",
+        "detail": "ad_93 in scope_319: eligible_air_monarch_iv_return_rate 8/61 (13.11%, status=confirmed)."
+      }
+    ],
+    "rationale": "The proposed test will allocate $27 of media to each arm, including a one-time $6 setup fee. The total estimated cost is $33 per arm, which fits within the allocated budget and review deadline. This test slot in California will be funded from the remaining rollout allocations after considering the current baseline placements."
+  }
+}

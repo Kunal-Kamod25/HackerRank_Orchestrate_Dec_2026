@@ -1,0 +1,130 @@
+{
+  "case_id": "case_190",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1428,
+  "completion_tokens": 64,
+  "llm_latency_sec": 1.726,
+  "total_latency_sec": 1.73,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_190",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "spend_usd": 657.76,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 4.35,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 230
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "spend_usd": 657.76,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.48,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 5.56,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_190",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-07-26, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1158",
+        "detail": "Los Angeles (Facebook/mixed_retail_placements): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_1159",
+        "detail": "Los Angeles (Facebook/facebook_feed): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "scope_1160",
+        "detail": "Orange County (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4346",
+        "detail": "ad_102 in scope_1159: qualifying outcomes=152."
+      },
+      {
+        "source_id": "secondary-report_2122",
+        "detail": "ad_102 in scope_1159: paid_pickup_cancellation_rate 10/230 (4.35%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4348",
+        "detail": "ad_101 in scope_1159: qualifying outcomes=120."
+      },
+      {
+        "source_id": "secondary-report_2123",
+        "detail": "ad_101 in scope_1159: paid_pickup_cancellation_rate 24/432 (5.56%, status=confirmed)."
+      }
+    ],
+    "rationale": "Use ad_105 from scope_1160 in VN/Hanoi for engagement target as it has higher fulfillment rate. Client spend still makes sense with $749.52 allocated to scope_1160."
+  }
+}

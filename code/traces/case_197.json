@@ -1,0 +1,141 @@
+{
+  "case_id": "case_197",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1183,
+  "completion_tokens": 109,
+  "llm_latency_sec": 2.401,
+  "total_latency_sec": 2.415,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_197",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "allocation_usd": 69
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "allocation_usd": 86
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "spend_usd": 432.6,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 130,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 15.66,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 249
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "spend_usd": 432.6,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 100,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 15.31,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 196
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_197",
+        "detail": "Objective max_confirmed_outcomes, budget $155, cutoff 2026-04-24, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_417",
+        "detail": "Greater London (Instagram/instagram_stories): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_418",
+        "detail": "Lyon (Instagram/instagram_stories): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1938",
+        "detail": "ad_75 in scope_417: qualifying outcomes=130."
+      },
+      {
+        "source_id": "secondary-report_1018",
+        "detail": "ad_75 in scope_417: dealer_no_show_rate 39/249 (15.66%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_725",
+        "detail": "Signed indivisible booking for the next flight: $69 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "outcome-report_1940",
+        "detail": "ad_76 in scope_417: qualifying outcomes=100."
+      },
+      {
+        "source_id": "secondary-report_1019",
+        "detail": "ad_76 in scope_417: dealer_no_show_rate 30/196 (15.31%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_727",
+        "detail": "Signed indivisible booking for the next flight: $142 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      }
+    ],
+    "rationale": "Based on the signed booking windows, ad_75 in scope_417 has a lower dealer no-show rate (15.66%) compared to ad_76 (15.31%). Given the budget constraints and the need for one complete block at its full price, ad_75 is recommended as it aligns with the signed booking window of $69 per market and ad, which fits within the available budget and scope limits."
+  }
+}

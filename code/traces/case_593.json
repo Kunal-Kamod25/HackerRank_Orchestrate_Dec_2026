@@ -1,0 +1,130 @@
+{
+  "case_id": "case_593",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1187,
+  "completion_tokens": 122,
+  "llm_latency_sec": 2.612,
+  "total_latency_sec": 2.617,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_593",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1041"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1041"
+        },
+        "spend_usd": 248.28,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.76,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 10.22,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 411
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1041"
+        },
+        "spend_usd": 248.28,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.91,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 9.7,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 402
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_593",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-11-14, limit workflow_verification_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1041",
+        "detail": "Northeast (Facebook/app_acquisition): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_1042",
+        "detail": "Northeast (Facebook/app_acquisition): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_1043",
+        "detail": "West Coast (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_3982",
+        "detail": "ad_139 in scope_1041: qualifying outcomes=66."
+      },
+      {
+        "source_id": "secondary-report_1962",
+        "detail": "ad_139 in scope_1041: workflow_verification_failure_rate 42/411 (10.22%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3984",
+        "detail": "ad_140 in scope_1041: qualifying outcomes=42."
+      },
+      {
+        "source_id": "secondary-report_1963",
+        "detail": "ad_140 in scope_1041: workflow_verification_failure_rate 39/402 (9.7%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_140@scope_1041 has the lowest cost per outcome ($5.91) for Northeast scope with a workflow_verification_failure_rate of 9.7%, meeting the target failure rate of <=12%. Ad_139@scope_1041 is rejected due to exceeding budget and ad_139@scope_1042/139@scope_1043 are ineligible as they do not meet scope eligibility."
+  }
+}

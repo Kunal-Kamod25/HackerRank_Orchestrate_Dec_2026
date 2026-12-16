@@ -1,0 +1,171 @@
+{
+  "case_id": "case_250",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-16",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8279,
+  "completion_tokens": 1801,
+  "llm_latency_sec": 1.948,
+  "total_latency_sec": 32.843,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_250",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "spend_usd": 291.06,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.82,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 18.75,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 208
+        }
+      },
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "spend_usd": 291.06,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.88,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 19.09,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 110
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_161",
+        "element": "copy",
+        "proposed_change": "Change the copy to 'See which team owns a charge before your next AI-spend review.'",
+        "reference": "Ramp control in Northeast (ad_54)",
+        "reason": "The creative edit improved the CTA and aligned better with the account team's claim of improvement in attended qualified demos.",
+        "source_id": "ad_161"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "video_segment",
+        "proposed_change": "Use the video segment with higher click rate and better alignment with the new CTA.",
+        "reference": "Video segment metrics from ad_54 (Ramp control)",
+        "reason": "The video segment in ad_54 had a higher click rate, which could be leveraged to improve engagement.",
+        "source_id": "ad_54"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_250",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Ramp control in Northeast. The caption opens with “Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Ramp control ran on LinkedIn feed in Northeast on 2025-10-03."
+        ],
+        "finding": "arm_01 (ad_54) spent $291.06, 33 outcomes (CPO $8.82), secondary 18.75% (meets_limit=True); arm_02 (ad_161) spent $291.06, 75 outcomes (CPO $3.88), secondary 19.09% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_250",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-01-16, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_175",
+        "detail": "Northeast (LinkedIn/linkedin_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_176",
+        "detail": "West Coast (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1248",
+        "detail": "ad_54 in scope_175: qualifying outcomes=33."
+      },
+      {
+        "source_id": "secondary-report_688",
+        "detail": "ad_54 in scope_175: qualified_demo_no_show_rate 39/208 (18.75%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1250",
+        "detail": "ad_161 in scope_175: qualifying outcomes=75."
+      },
+      {
+        "source_id": "secondary-report_689",
+        "detail": "ad_161 in scope_175: qualified_demo_no_show_rate 21/110 (19.09%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_250",
+        "detail": "Completed A/B comparison reported 2025-10-12."
+      },
+      {
+        "source_id": "ad_161",
+        "detail": "The creative edit improved the CTA and aligned better with the account team's claim of improvement in attended qualified demos."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "The video segment in ad_54 had a higher click rate, which could be leveraged to improve engagement."
+      }
+    ],
+    "rationale": "The campaign allocated $130 to scope_175 (Northeast) for ad_161, which saw a significant improvement in the qualified demo no-show rate below 20%, leading to cost per outcome reduction. The creative edit of ad_161 is credited with this success and could be repeated by targeting finance and operations leads in the US Northeast for future campaigns focusing on AI spend management demos."
+  }
+}

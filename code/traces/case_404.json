@@ -1,0 +1,199 @@
+{
+  "case_id": "case_404",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1537,
+  "completion_tokens": 417,
+  "llm_latency_sec": 8.2,
+  "total_latency_sec": 8.204,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_404",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1427"
+        },
+        "allocation_usd": 87
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1428"
+        },
+        "allocation_usd": 58
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1427"
+        },
+        "spend_usd": 1137.92,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.77,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "percent",
+          "value": 5.33,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 600
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1428"
+        },
+        "spend_usd": 1137.92,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.16,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "percent",
+          "value": 4.88,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 656
+        }
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_1427"
+        },
+        "spend_usd": 1137.92,
+        "qualifying_outcomes": 232,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.9,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "percent",
+          "value": 13.04,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 120,
+          "denominator": 920
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "retailer availability",
+        "proposed_change": "Move retailer availability to after the festive montage",
+        "reference": "Frame 1: A man holding a cup of coffee is shown. The time stamp is 0.0.",
+        "reason": "To better highlight the featured Red Bull multipack's availability, which may be more engaging for viewers who are already familiar with the product and its benefits."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_67_new",
+          "ad_68_new"
+        ],
+        "varied": [
+          "retailer availability position, add a festive montage before the product details"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Compare cost per outcome to determine which ad performs better for the featured multipack orders."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_404",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-12-16, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1427",
+        "detail": "Greater London (Instagram/instagram_feed): eligible=1, cap=$145.0."
+      },
+      {
+        "source_id": "scope_1428",
+        "detail": "West Midlands (Instagram/instagram_feed): eligible=1, cap=$145.0."
+      },
+      {
+        "source_id": "outcome-report_5102",
+        "detail": "ad_67 in scope_1427: qualifying outcomes=168."
+      },
+      {
+        "source_id": "secondary-report_2444",
+        "detail": "ad_67 in scope_1427: stock_related_cancellation_rate 32/600 (5.33%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_578",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5104",
+        "detail": "ad_68 in scope_1428: qualifying outcomes=112."
+      },
+      {
+        "source_id": "secondary-report_2445",
+        "detail": "ad_68 in scope_1428: stock_related_cancellation_rate 32/656 (4.88%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_579",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5106",
+        "detail": "ad_70 in scope_1427: qualifying outcomes=232."
+      },
+      {
+        "source_id": "secondary-report_2446",
+        "detail": "ad_70 in scope_1427: stock_related_cancellation_rate 120/920 (13.04%, status=confirmed)."
+      }
+    ],
+    "rationale": "The current allocation of $87 in Greater London and $58 in West Midlands is maintained. A new creative test will be proposed to move retailer availability after the festive montage, with a total estimated cost of $290 for both arms. The deadline for this test is December 19th."
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "case_id": "case_355",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8141,
+  "completion_tokens": 1358,
+  "llm_latency_sec": 2.416,
+  "total_latency_sec": 26.661,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_355",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_248"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_248"
+        },
+        "spend_usd": 425.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 10.87,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 276
+        }
+      },
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_248"
+        },
+        "spend_usd": 425.85,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 10.48,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 525
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_139",
+        "element": "copy",
+        "proposed_change": "Add 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence.",
+        "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
+        "reason": "The new line improves verified completion for this cohort, but if evidence is inconclusive, change the opening line to include a verification step."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_355",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "arm_01 (ad_139) spent $425.85, 65 outcomes (CPO $6.55), secondary 10.87% (meets_limit=True); arm_02 (ad_187) spent $425.85, 120 outcomes (CPO $3.55), secondary 10.48% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_355",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-11-14, limit workflow_verification_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_248",
+        "detail": "Northeast (YouTube/youtube_in_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_249",
+        "detail": "West Coast (YouTube/youtube_in_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1470",
+        "detail": "ad_139 in scope_248: qualifying outcomes=65."
+      },
+      {
+        "source_id": "secondary-report_805",
+        "detail": "ad_139 in scope_248: workflow_verification_failure_rate 30/276 (10.87%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1472",
+        "detail": "ad_187 in scope_248: qualifying outcomes=120."
+      },
+      {
+        "source_id": "outcome-report_1474",
+        "detail": "ad_187 in scope_248: qualifying outcomes=120."
+      },
+      {
+        "source_id": "secondary-report_806",
+        "detail": "ad_187 in scope_248: workflow_verification_failure_rate 55/525 (10.48%, status=confirmed)."
+      },
+      {
+        "source_id": "secondary-report_807",
+        "detail": "ad_187 in scope_248: workflow_verification_failure_rate 55/525 (10.48%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_355",
+        "detail": "Completed A/B comparison reported 2026-11-14."
+      }
+    ],
+    "rationale": "For the Northeast GitHub exercise campaign, the initial allocation was $130 on ad_187 (video) targeting the Northeast scope. The cost per outcome for this ad was $3.55 with a workflow verification failure rate of 10.48%, meeting the qualifying objective of less than or equal to 12%. If further testing shows no improvement, changes could include adding a prompt about verifying the assigned workflow result before finishing the exercise in the ad copy."
+  }
+}

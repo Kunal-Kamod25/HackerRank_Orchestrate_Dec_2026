@@ -1,0 +1,151 @@
+{
+  "case_id": "case_304",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1401,
+  "completion_tokens": 411,
+  "llm_latency_sec": 7.768,
+  "total_latency_sec": 7.772,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_304",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1227"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1227"
+        },
+        "spend_usd": 395.22,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3132.78,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 5.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1227"
+        },
+        "spend_usd": 395.22,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3132.78,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 4.84,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 310
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "Collection message",
+        "proposed_change": "Place actual SKU availability before the collection message",
+        "reason": "Improves relevance and urgency for potential buyers by immediately addressing stock status."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_123",
+          "ad_124"
+        ],
+        "varied": [
+          "copy",
+          "visual"
+        ],
+        "held_fixed": [
+          "video_segment_metrics timestamps & click rates",
+          "peer ads"
+        ],
+        "decision_rule": "Improves net contribution by 5.0% (current: 8%, proposed: 13%)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_304",
+        "detail": "Objective net_value, budget $155, cutoff 2026-06-19, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1227",
+        "detail": "New York (Facebook/facebook_feed): eligible=1, cap=$155.0."
+      },
+      {
+        "source_id": "scope_1228",
+        "detail": "Massachusetts (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4544",
+        "detail": "ad_123 in scope_1227: qualifying outcomes=84."
+      },
+      {
+        "source_id": "secondary-report_2203",
+        "detail": "ad_123 in scope_1227: coastal_collection_return_rate 18/360 (5.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4546",
+        "detail": "ad_124 in scope_1227: qualifying outcomes=84."
+      },
+      {
+        "source_id": "secondary-report_2204",
+        "detail": "ad_124 in scope_1227: coastal_collection_return_rate 15/310 (4.84%, status=confirmed)."
+      }
+    ],
+    "rationale": "The current ad copy and visuals are effective but could be improved by placing actual SKU availability before the collection message to enhance relevance. A follow-up test is proposed with two arms: one using the existing ad copy and visuals, and another with a revised copy that includes actual stock information. The test will run until June 22nd."
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "case_id": "case_233",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1379,
+  "completion_tokens": 448,
+  "llm_latency_sec": 7.834,
+  "total_latency_sec": 7.838,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_233",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_301"
+        },
+        "allocation_usd": 96
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_302"
+        },
+        "allocation_usd": 75
+      }
+    ],
+    "unallocated_budget_usd": 44,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_301"
+        },
+        "spend_usd": 93,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.58,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 7.55,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 53
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_302"
+        },
+        "spend_usd": 93,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.43,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 7.84,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 51
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_301"
+        },
+        "spend_usd": 93,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.82,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 13.11,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 8,
+          "denominator": 61
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "cta",
+        "proposed_change": "Change 'Shop Now' to 'Learn More'",
+        "reason": "To better align with the video-based ad in Houston and maintain consistency across both ads.",
+        "source_id": "ad_28"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Dallas–Fort Worth (Facebook/facebook_feed, en-US) - ad_28",
+          "Houston (Facebook/facebook_feed, en-US) - ad_29"
+        ],
+        "varied": [
+          "CTA in ad_28 to 'Learn More' and video segment timing adjustments for consistency with Houston ad."
+        ],
+        "held_fixed": [
+          "Visual and copy of both ads remain unchanged."
+        ],
+        "decision_rule": "Primary metric improvement in cost per household with all eligible lines activated within seven days.",
+        "estimated_cost_usd": 64,
+        "available_for_test_usd": 44,
+        "fits_budget": false
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_233",
+        "detail": "Objective cost_per_outcome, budget $215, cutoff 2026-03-11, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_301",
+        "detail": "Dallas–Fort Worth (Facebook/facebook_feed): eligible=1, cap=$114.0."
+      },
+      {
+        "source_id": "scope_302",
+        "detail": "Houston (Facebook/facebook_feed): eligible=1, cap=$75.0."
+      },
+      {
+        "source_id": "outcome-report_1541",
+        "detail": "ad_28 in scope_301: qualifying outcomes=26."
+      },
+      {
+        "source_id": "secondary-report_840",
+        "detail": "ad_28 in scope_301: number_transfer_failure_rate 4/53 (7.55%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_31",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "outcome-report_1543",
+        "detail": "ad_29 in scope_302: qualifying outcomes=21."
+      },
+      {
+        "source_id": "secondary-report_841",
+        "detail": "ad_29 in scope_302: number_transfer_failure_rate 4/51 (7.84%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1545",
+        "detail": "ad_29 in scope_301: qualifying outcomes=33."
+      },
+      {
+        "source_id": "secondary-report_842",
+        "detail": "ad_29 in scope_301: number_transfer_failure_rate 8/61 (13.11%, status=confirmed)."
+      },
+      {
+        "source_id": "ad_28",
+        "detail": "To better align with the video-based ad in Houston and maintain consistency across both ads."
+      }
+    ],
+    "rationale": "The proposed test will maintain the current creative elements while changing the CTA to 'Learn More' for both ads. This change is expected to improve the primary metric of cost per household with all eligible lines activated within seven days, aligning with the rollout allocation and budget constraints."
+  }
+}

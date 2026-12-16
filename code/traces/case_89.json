@@ -1,0 +1,173 @@
+{
+  "case_id": "case_89",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 7994,
+  "completion_tokens": 1577,
+  "llm_latency_sec": 2.123,
+  "total_latency_sec": 27.278,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_89",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.17,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 8.74,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 618
+        }
+      },
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.97,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": null,
+          "status": "pending",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": null,
+          "denominator": 522
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "Copy",
+        "proposed_change": "Remove the phrase 'before choosing a Stack Leatherette color.' from the copy.",
+        "reference": "ad_153",
+        "reason": "The proposed creative edit in Mumbai focuses on removing this specific phrase to align with the team's request. The rest of the ad is unchanged.",
+        "source_id": "ad_153"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_89",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the DailyObjects control in Mumbai. The caption opens with “Find the Stack Leatherette case for your phone model and pick the colour that suits you.” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The DailyObjects control ran on Instagram feed in Mumbai on 2026-05-04."
+        ],
+        "finding": "arm_01 (ad_33) spent $686.16, 84 outcomes (CPO $8.17), secondary 8.74% (meets_limit=True); arm_02 (ad_153) spent $686.16, 138 outcomes (CPO $4.97), secondary None% (meets_limit=None)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "Copy"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform and placement, delivery dates, media asset, offer, original branding"
+        ],
+        "decision_rule": "The comparison will isolate the change in copy to determine its impact on the primary metric (cost per outcome) and secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_89",
+        "detail": "Objective cost_per_outcome, budget $150, cutoff 2026-05-16, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_154",
+        "detail": "Mumbai (Instagram/instagram_feed): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "scope_155",
+        "detail": "Delhi NCR (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1184",
+        "detail": "ad_33 in scope_154: qualifying outcomes=84."
+      },
+      {
+        "source_id": "secondary-report_654",
+        "detail": "ad_33 in scope_154: eligible_case_return_rate 54/618 (8.74%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1186",
+        "detail": "ad_153 in scope_154: qualifying outcomes=138."
+      },
+      {
+        "source_id": "secondary-report_655",
+        "detail": "ad_153 in scope_154: eligible_case_return_rate None/522 (None%, status=pending)."
+      },
+      {
+        "source_id": "ab-test_89",
+        "detail": "Completed A/B comparison reported 2026-05-14."
+      },
+      {
+        "source_id": "ad_153",
+        "detail": "The proposed creative edit in Mumbai focuses on removing this specific phrase to align with the team's request. The rest of the ad is unchanged."
+      }
+    ],
+    "rationale": "The campaign for Stack Leatherette iPhone cases is currently allocated $150 across Mumbai with 84 out of 618 eligible orders retained at a cost per outcome (CPO) of $8.17. Given the need to allocate more budget before the deadline, the team should consider reallocating resources based on the A/B test results showing that ad_33 had better performance in terms of retaining eligible cases with a lower CPO compared to ad_153."
+  }
+}

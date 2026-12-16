@@ -1,0 +1,196 @@
+{
+  "case_id": "case_183",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1202,
+  "completion_tokens": 110,
+  "llm_latency_sec": 2.365,
+  "total_latency_sec": 2.369,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_183",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_749"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_749"
+        },
+        "spend_usd": 606.42,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 2825.58,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percent",
+          "value": 3.57,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 336
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_749"
+        },
+        "spend_usd": 606.42,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 1577.58,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percent",
+          "value": 5.88,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 306
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_750"
+        },
+        "spend_usd": 606.42,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 1421.58,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percent",
+          "value": 6.02,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 996
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_750"
+        },
+        "spend_usd": 606.42,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3449.58,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percent",
+          "value": 4.55,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 396
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_183",
+        "detail": "Objective net_value, budget $125, cutoff 2026-12-19, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_749",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_750",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$0.0."
+      },
+      {
+        "source_id": "scope_751",
+        "detail": "Midwest (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_3074",
+        "detail": "ad_50 in scope_749: qualifying outcomes=132."
+      },
+      {
+        "source_id": "secondary-report_1530",
+        "detail": "ad_50 in scope_749: late_gift_delivery_rate 12/336 (3.57%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3076",
+        "detail": "ad_51 in scope_749: qualifying outcomes=84."
+      },
+      {
+        "source_id": "secondary-report_1531",
+        "detail": "ad_51 in scope_749: late_gift_delivery_rate 18/306 (5.88%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3078",
+        "detail": "ad_50 in scope_750: qualifying outcomes=78."
+      },
+      {
+        "source_id": "secondary-report_1532",
+        "detail": "ad_50 in scope_750: late_gift_delivery_rate 60/996 (6.02%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3080",
+        "detail": "ad_51 in scope_750: qualifying outcomes=156."
+      },
+      {
+        "source_id": "secondary-report_1533",
+        "detail": "ad_51 in scope_750: late_gift_delivery_rate 18/396 (4.55%, status=confirmed)."
+      }
+    ],
+    "rationale": "The next spend should be backed by ad_51@scope_749 with a net value of $3449.58, outperforming the other ads in terms of net contribution and late gift delivery rate (4.55% vs others). Scope 749 covers eligible Northeast regions, aligning perfectly with the target audience for adult gift shoppers."
+  }
+}

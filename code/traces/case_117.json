@@ -1,0 +1,196 @@
+{
+  "case_id": "case_117",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1200,
+  "completion_tokens": 106,
+  "llm_latency_sec": 2.364,
+  "total_latency_sec": 2.374,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_117",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_706"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_706"
+        },
+        "spend_usd": 627.75,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.1,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 4.92,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 488
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_706"
+        },
+        "spend_usd": 627.75,
+        "qualifying_outcomes": 81,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.75,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 3.45,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 261
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_707"
+        },
+        "spend_usd": 627.75,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.72,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 5.62,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 534
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_707"
+        },
+        "spend_usd": 627.75,
+        "qualifying_outcomes": 189,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.32,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 3.51,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 513
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_117",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-12-12, limit rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_706",
+        "detail": "Greater London (Facebook/facebook_feed): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "scope_707",
+        "detail": "Greater London (Facebook/facebook_feed): eligible=1, cap=$0.0."
+      },
+      {
+        "source_id": "scope_708",
+        "detail": "West Midlands (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2934",
+        "detail": "ad_21 in scope_706: qualifying outcomes=153."
+      },
+      {
+        "source_id": "secondary-report_1462",
+        "detail": "ad_21 in scope_706: rejected_eligible_area_claim_rate 24/488 (4.92%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2936",
+        "detail": "ad_23 in scope_706: qualifying outcomes=81."
+      },
+      {
+        "source_id": "secondary-report_1463",
+        "detail": "ad_23 in scope_706: rejected_eligible_area_claim_rate 9/261 (3.45%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2938",
+        "detail": "ad_21 in scope_707: qualifying outcomes=72."
+      },
+      {
+        "source_id": "secondary-report_1464",
+        "detail": "ad_21 in scope_707: rejected_eligible_area_claim_rate 30/534 (5.62%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2940",
+        "detail": "ad_23 in scope_707: qualifying outcomes=189."
+      },
+      {
+        "source_id": "secondary-report_1465",
+        "detail": "ad_23 in scope_707: rejected_eligible_area_claim_rate 18/513 (3.51%, status=confirmed)."
+      }
+    ],
+    "rationale": "The most efficient qualified delivery is backed by ad_21@scope_706 with a cost per outcome of $4.1 (rejected_eligible_area_claim_rate=4.92%). Ad_23@scope_706 has the second-best performance at $7.75, but it's in scope 707 for West Midlands where no bars are available. Other ads have higher costs or are ineligible."
+  }
+}

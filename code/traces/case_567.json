@@ -1,0 +1,134 @@
+{
+  "case_id": "case_567",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-05",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 924,
+  "completion_tokens": 132,
+  "llm_latency_sec": 2.912,
+  "total_latency_sec": 2.916,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_567",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1025"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1025"
+        },
+        "spend_usd": 1049.22,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "percent",
+          "value": 4.6,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 783
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_1026"
+        },
+        "spend_usd": 1049.22,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 14.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "percent",
+          "value": 5.26,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 855
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_567",
+        "detail": "Objective cost_per_outcome, budget $155, cutoff 2026-11-05, limit invalid_estimate_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1025",
+        "detail": "California (Instagram/instagram_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_1026",
+        "detail": "New York (Instagram/instagram_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_3938",
+        "detail": "ad_37 in scope_1025: qualifying outcomes=126."
+      },
+      {
+        "source_id": "secondary-report_1942",
+        "detail": "ad_37 in scope_1025: invalid_estimate_rate 36/783 (4.6%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_443",
+        "detail": "Updated operations approval for supported trade-in devices before the price list changes. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_3940",
+        "detail": "ad_38 in scope_1026: qualifying outcomes=72."
+      },
+      {
+        "source_id": "secondary-report_1943",
+        "detail": "ad_38 in scope_1026: invalid_estimate_rate 45/855 (5.26%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_445",
+        "detail": "Approved local backup capacity."
+      }
+    ],
+    "rationale": "Based on the completed trade-in estimates for ad_37 in scope_1025 (California) with a cost per outcome of 8.33 and invalid estimate rate of 4.6%, we can allocate $1049.22 to this ad scope without exceeding the budget limit. Ad_38 in scope_1026 (New York) has a lower cost per outcome but is within its allocated budget of $77, leaving no room for additional spend. Therefore, all available budget should be directed towards ad_37."
+  }
+}

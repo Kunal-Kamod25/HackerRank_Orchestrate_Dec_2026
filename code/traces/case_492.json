@@ -1,0 +1,134 @@
+{
+  "case_id": "case_492",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 954,
+  "completion_tokens": 128,
+  "llm_latency_sec": 2.797,
+  "total_latency_sec": 2.801,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_492",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_967"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 78,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_966"
+        },
+        "spend_usd": 943.32,
+        "qualifying_outcomes": 276,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 10648.68,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 4.76,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 504
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_967"
+        },
+        "spend_usd": 943.32,
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 7624.68,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 4.35,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 276
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_492",
+        "detail": "Objective net_value, budget $155, cutoff 2026-06-18, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_966",
+        "detail": "New York (Instagram/instagram_stories): eligible=1, cap=$155.0."
+      },
+      {
+        "source_id": "scope_967",
+        "detail": "Massachusetts (Instagram/instagram_stories): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "outcome-report_3754",
+        "detail": "ad_123 in scope_966: qualifying outcomes=276."
+      },
+      {
+        "source_id": "secondary-report_1856",
+        "detail": "ad_123 in scope_966: coastal_collection_return_rate 24/504 (4.76%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_387",
+        "detail": "Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_3756",
+        "detail": "ad_124 in scope_967: qualifying outcomes=204."
+      },
+      {
+        "source_id": "secondary-report_1857",
+        "detail": "ad_124 in scope_967: coastal_collection_return_rate 12/276 (4.35%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_389",
+        "detail": "Approved local backup capacity."
+      }
+    ],
+    "rationale": "The budget is fully allocated to ad_123@scope_966 with a net value of $10,648.68 and a coastal collection return rate of 4.76%. Ad_124@scope_967 has been capped at $77 due to operations approval for stock and contribution by Coastal Collection SKU. No additional spend is recommended as the budget is fully utilized."
+  }
+}

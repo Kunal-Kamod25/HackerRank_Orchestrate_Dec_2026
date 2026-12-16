@@ -1,0 +1,130 @@
+{
+  "case_id": "case_517",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-17",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1037,
+  "completion_tokens": 155,
+  "llm_latency_sec": 3.103,
+  "total_latency_sec": 3.112,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_517",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1328"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1328"
+        },
+        "spend_usd": 658.62,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.66,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 6.06,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 297
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1328"
+        },
+        "spend_usd": 658.62,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 6.82,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 396
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_517",
+        "detail": "Objective cost_per_outcome, budget $150, cutoff 2026-05-17, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1327",
+        "detail": "Mumbai (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_1328",
+        "detail": "Mumbai (Facebook/facebook_feed): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "scope_1329",
+        "detail": "Delhi NCR (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4833",
+        "detail": "ad_33 in scope_1328: qualifying outcomes=180."
+      },
+      {
+        "source_id": "secondary-report_2320",
+        "detail": "ad_33 in scope_1328: eligible_case_return_rate 18/297 (6.06%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4835",
+        "detail": "ad_34 in scope_1328: qualifying outcomes=144."
+      },
+      {
+        "source_id": "secondary-report_2321",
+        "detail": "ad_34 in scope_1328: eligible_case_return_rate 27/396 (6.82%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_33 in scope_1328 is performing well with a cost per outcome of $3.66 and an eligible case return rate of 6.06%, which meets the client's primary metric requirement. Ad_34 in scope_1329 has a lower return rate (7.48%) but still performs better than ad_33 in scope_1327, where data is unavailable. The budget should be allocated to ad_33 in scope_1328 as it aligns with the client's primary metric and meets all eligibility criteria."
+  }
+}

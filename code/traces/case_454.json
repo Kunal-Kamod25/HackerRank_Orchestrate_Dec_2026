@@ -1,0 +1,167 @@
+{
+  "case_id": "case_454",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-06",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 9078,
+  "completion_tokens": 1534,
+  "llm_latency_sec": 2.658,
+  "total_latency_sec": 26.476,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_454",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1299"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_214",
+        "scope": {
+          "scope_id": "scope_1299"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 74,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.51,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "percent",
+          "value": 4.76,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 504
+        }
+      },
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1299"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.04,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "percent",
+          "value": 5.97,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 536
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_214",
+        "element": "visual",
+        "proposed_change": "Change to a new render of a white iPhone with three cameras placed on top of it, facing towards the left side of the frame. The phone is positioned in such a way that its",
+        "reference": "The image shows a black iPhone with an Apple logo displayed at the top left corner. The phone is positioned in profile mode against a white background.",
+        "reason": "To align with the active inventory requirement and provide a fresh visual representation of an eligible trade-in model.",
+        "source_id": "ad_214"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_454",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_215) spent $703.52, 100 outcomes (CPO $7.04), secondary 5.97% (meets_limit=True); arm_02 (ad_214) spent $703.52, 74 outcomes (CPO $9.51), secondary 4.76% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_454",
+        "detail": "Objective cost_per_outcome, budget $155, cutoff 2026-11-06, limit invalid_estimate_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1299",
+        "detail": "California (Facebook/facebook_feed): eligible=1, cap=$155.0."
+      },
+      {
+        "source_id": "scope_1300",
+        "detail": "New York (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5264",
+        "detail": "ad_214 in scope_1299: qualifying outcomes=74."
+      },
+      {
+        "source_id": "secondary-report_2287",
+        "detail": "ad_214 in scope_1299: invalid_estimate_rate 24/504 (4.76%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_909",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "outcome-report_5265",
+        "detail": "ad_215 in scope_1299: qualifying outcomes=100."
+      },
+      {
+        "source_id": "secondary-report_2288",
+        "detail": "ad_215 in scope_1299: invalid_estimate_rate 32/536 (5.97%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_910",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "ab-test_454",
+        "detail": "Completed A/B comparison reported 2026-11-05."
+      },
+      {
+        "source_id": "ad_214",
+        "detail": "To align with the active inventory requirement and provide a fresh visual representation of an eligible trade-in model."
+      }
+    ],
+    "rationale": "For the campaign allocation decision in California, given a budget of $155 with a primary goal of minimizing invalid estimate rates below 8%, it was decided to allocate the full budget ($155) to ad_215, which had an invalid estimate rate of only 5.97% (32 out of 536), meeting the objective criteria and ensuring cost efficiency within the allocated budget. The controlled next test would involve running a follow-up A/B test comparing ad_214 with ad_215 to further refine the campaign's effectiveness in targeting eligible trade-in estimates."
+  }
+}

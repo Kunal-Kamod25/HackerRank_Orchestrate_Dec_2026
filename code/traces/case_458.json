@@ -1,0 +1,184 @@
+{
+  "case_id": "case_458",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8795,
+  "completion_tokens": 1788,
+  "llm_latency_sec": 2.249,
+  "total_latency_sec": 31.53,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_458",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_159",
+        "scope": {
+          "scope_id": "scope_169"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_169"
+        },
+        "spend_usd": 728.28,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 1819.72,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percent",
+          "value": 7.14,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 43,
+          "denominator": 602
+        }
+      },
+      {
+        "ad_variant_id": "ad_159",
+        "scope": {
+          "scope_id": "scope_169"
+        },
+        "spend_usd": 728.28,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3457.72,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percent",
+          "value": 7.08,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 678
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Added an opening line to the existing ad copy. The caption opens with “Sho,",
+        "reference": "ad_50",
+        "reason": "To align with the proposed creative edit in Northeast.",
+        "source_id": "ad_50"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "visual",
+        "proposed_change": "Added an opening line to the existing ad copy. The caption opens with “Sho,",
+        "reference": "ad_50",
+        "reason": "To align with the proposed creative edit in Northeast.",
+        "source_id": "ad_50"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_458",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Barnes & Noble control in Northeast. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery…” The button reads “Shop now”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Barnes & Noble control ran on Instagram feed in Northeast on 2026-12-02."
+        ],
+        "finding": "arm_01 (ad_50) spent $728.28, 98 outcomes (CPO $7.43), secondary 7.14% (meets_limit=True); arm_02 (ad_159) spent $728.28, 161 outcomes (CPO $4.52), secondary 7.08% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy",
+          "visual"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "plain-English switch rule with primary metric and secondary limit"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_458",
+        "detail": "Objective net_value, budget $125, cutoff 2026-12-19, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_169",
+        "detail": "Northeast (Instagram/instagram_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_170",
+        "detail": "Midwest (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1230",
+        "detail": "ad_50 in scope_169: qualifying outcomes=98."
+      },
+      {
+        "source_id": "secondary-report_678",
+        "detail": "ad_50 in scope_169: late_gift_delivery_rate 43/602 (7.14%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1232",
+        "detail": "ad_159 in scope_169: qualifying outcomes=161."
+      },
+      {
+        "source_id": "secondary-report_679",
+        "detail": "ad_159 in scope_169: late_gift_delivery_rate 48/678 (7.08%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_458",
+        "detail": "Completed A/B comparison reported 2026-12-11."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "To align with the proposed creative edit in Northeast."
+      }
+    ],
+    "rationale": "The campaign for net contribution from retained eligible playsets is currently allocated $125 to scope_169 (Northeast) with an unallocated budget. The baseline allocation shows that ad_159 in scope_169 has a net value of $3457.72 and meets the late gift delivery rate target of less than or equal to 8%. Given this performance, applying the proposed creative edit for Northeast before the next flight seems feasible as it aligns with the current successful strategy."
+  }
+}

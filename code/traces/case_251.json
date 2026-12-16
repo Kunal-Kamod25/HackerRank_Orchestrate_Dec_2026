@@ -1,0 +1,180 @@
+{
+  "case_id": "case_251",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8120,
+  "completion_tokens": 1249,
+  "llm_latency_sec": 2.245,
+  "total_latency_sec": 23.368,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_251",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "spend_usd": 596.4,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.09,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 8.79,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 455
+        }
+      },
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "spend_usd": 596.4,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.7,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 8.77,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 399
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "control",
+        "proposed_change": "Edit the caption to 'Look for the Affogato Creme Bar in your retailer’s current stock. Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.'",
+        "reference": "ad_127",
+        "reason": "The proposed creative edit aligns with the existing control ad and maintains the core message of finding the product.",
+        "source_id": "ad_127"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Hershey’s control in Northeast. The caption opens with “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s control ran on Facebook feed in Northeast on 2026-04-22."
+        ],
+        "finding": "arm_01 (ad_127) spent $596.4, 98 outcomes (CPO $6.09), secondary 8.79% (meets_limit=True); arm_02 (ad_183) spent $596.4, 161 outcomes (CPO $3.7), secondary 8.77% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "caption",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body text"
+        ],
+        "decision_rule": "The comparison will isolate the changes in caption and CTA to determine if they are responsible for any observed differences."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_251",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-05-08, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_235",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_236",
+        "detail": "Midwest (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1430",
+        "detail": "ad_127 in scope_235: qualifying outcomes=98."
+      },
+      {
+        "source_id": "secondary-report_784",
+        "detail": "ad_127 in scope_235: featured_bar_substitution_rate 40/455 (8.79%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1432",
+        "detail": "ad_183 in scope_235: qualifying outcomes=161."
+      },
+      {
+        "source_id": "secondary-report_785",
+        "detail": "ad_183 in scope_235: featured_bar_substitution_rate 35/399 (8.77%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_251",
+        "detail": "Completed A/B comparison reported 2026-05-01."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "The proposed creative edit aligns with the existing control ad and maintains the core message of finding the product."
+      }
+    ],
+    "rationale": "The campaign allocation decision focused on allocating $160 to either ad_127 or ad_183 within the scope of Northeast (Facebook/facebook_feed, en-US) with a cap of $160. Given that both ads met their cost per outcome target and the featured bar substitution rate requirement, the team decided to retain the current allocation strategy without making any changes, as no further creative edits were proposed for Northeast before the next flight."
+  }
+}

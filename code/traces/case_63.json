@@ -1,0 +1,141 @@
+{
+  "case_id": "case_63",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1178,
+  "completion_tokens": 103,
+  "llm_latency_sec": 2.257,
+  "total_latency_sec": 2.262,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_63",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "allocation_usd": 62
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "allocation_usd": 83
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 48,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 7.69,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 468
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 64,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 7.46,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 268
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_63",
+        "detail": "Objective max_confirmed_outcomes, budget $145, cutoff 2026-03-13, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_345",
+        "detail": "Dallas–Fort Worth (Instagram/instagram_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_346",
+        "detail": "Monterrey (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1682",
+        "detail": "ad_28 in scope_345: qualifying outcomes=48."
+      },
+      {
+        "source_id": "secondary-report_906",
+        "detail": "ad_28 in scope_345: number_transfer_failure_rate 36/468 (7.69%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_707",
+        "detail": "Signed indivisible booking for the next flight: $131 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "outcome-report_1681",
+        "detail": "ad_29 in scope_345: qualifying outcomes=64."
+      },
+      {
+        "source_id": "secondary-report_907",
+        "detail": "ad_29 in scope_345: number_transfer_failure_rate 20/268 (7.46%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_709",
+        "detail": "Signed indivisible booking for the next flight: $62 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      }
+    ],
+    "rationale": "The ad_29(video) in scope_345(Dallas–Fort Worth) has a lower number_transfer_failure_rate (7.46%) compared to ad_28(image), which is within the acceptable threshold of 10%. Therefore, it produces more completed four-line households before the cutoff for this offer and should be allocated the full budget."
+  }
+}

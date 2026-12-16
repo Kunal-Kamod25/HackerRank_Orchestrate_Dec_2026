@@ -1,0 +1,130 @@
+{
+  "case_id": "case_336",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-19",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1071,
+  "completion_tokens": 100,
+  "llm_latency_sec": 2.294,
+  "total_latency_sec": 2.299,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_336",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1246"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1246"
+        },
+        "spend_usd": 741.6,
+        "qualifying_outcomes": 171,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.34,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.56,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 351
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1246"
+        },
+        "spend_usd": 741.6,
+        "qualifying_outcomes": 135,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.49,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.08,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_336",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-09-19, limit install_eligibility_rejection_rate <= 5%."
+      },
+      {
+        "source_id": "scope_1245",
+        "detail": "designated area A (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_1246",
+        "detail": "designated area A (Facebook/facebook_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_1247",
+        "detail": "designated area B (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4597",
+        "detail": "ad_63 in scope_1246: qualifying outcomes=171."
+      },
+      {
+        "source_id": "secondary-report_2224",
+        "detail": "ad_63 in scope_1246: install_eligibility_rejection_rate 9/351 (2.56%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4599",
+        "detail": "ad_64 in scope_1246: qualifying outcomes=135."
+      },
+      {
+        "source_id": "secondary-report_2225",
+        "detail": "ad_64 in scope_1246: install_eligibility_rejection_rate 9/432 (2.08%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_63 in scope_1246 has a lower cost per outcome (4.34) compared to ad_64 (5.49), which is within budget and meets the install eligibility rejection rate requirement of 5%. Eligible ads are only allocated to scope_1246, thus holding all $140 budget for ad_63."
+  }
+}

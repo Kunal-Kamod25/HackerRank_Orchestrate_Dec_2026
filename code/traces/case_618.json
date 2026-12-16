@@ -1,0 +1,198 @@
+{
+  "case_id": "case_618",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1527,
+  "completion_tokens": 444,
+  "llm_latency_sec": 9.703,
+  "total_latency_sec": 9.718,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_618",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1447"
+        },
+        "allocation_usd": 95
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1448"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1447"
+        },
+        "spend_usd": 1671.74,
+        "qualifying_outcomes": 308,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.43,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 5.56,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 504
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1448"
+        },
+        "spend_usd": 1671.74,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.96,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 6.67,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 1050
+        }
+      },
+      {
+        "ad_variant_id": "ad_45",
+        "scope": {
+          "scope_id": "scope_1447"
+        },
+        "spend_usd": 1671.74,
+        "qualifying_outcomes": 420,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.98,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 15.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 168,
+          "denominator": 1120
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "visual",
+        "proposed_change": "Show exact workflow earlier in the video",
+        "reference": "Frame 1: A man holding a phone. Frame 2: A woman sitting down with her hands folded. Frame 3: A man sitting in a chair. Frame 4: A man sitting in a chair.",
+        "reason": "To address the question of whether showing the exact workflow earlier would change qualified orders, we recommend this creative edit."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_41_workflow",
+          "ad_42_workflow"
+        ],
+        "varied": [
+          "video_segment_metrics.timestamp"
+        ],
+        "held_fixed": [
+          "creative_elements"
+        ],
+        "decision_rule": "Primary metric improvement in cost per outcome for the arm with earlier workflow presentation."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_618",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-03-24, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1447",
+        "detail": "California (Instagram/instagram_stories): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_1448",
+        "detail": "Texas (Instagram/instagram_stories): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "outcome-report_5154",
+        "detail": "ad_41 in scope_1447: qualifying outcomes=308."
+      },
+      {
+        "source_id": "secondary-report_2470",
+        "detail": "ad_41 in scope_1447: eligible_fold8_return_rate 28/504 (5.56%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_614",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5156",
+        "detail": "ad_42 in scope_1448: qualifying outcomes=210."
+      },
+      {
+        "source_id": "secondary-report_2471",
+        "detail": "ad_42 in scope_1448: eligible_fold8_return_rate 70/1050 (6.67%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_615",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5158",
+        "detail": "ad_45 in scope_1447: qualifying outcomes=420."
+      },
+      {
+        "source_id": "secondary-report_2472",
+        "detail": "ad_45 in scope_1447: eligible_fold8_return_rate 168/1120 (15.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "The current allocation is $95 for California and $65 for Texas, totaling $160. We recommend showing the exact workflow earlier in the video to address the question of whether this would change qualified orders. The proposed A/B test will compare the two ads with an earlier workflow presentation, keeping all other creative elements constant. This test is within budget and deadline constraints."
+  }
+}

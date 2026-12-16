@@ -1,0 +1,167 @@
+{
+  "case_id": "case_412",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 7772,
+  "completion_tokens": 1650,
+  "llm_latency_sec": 2.498,
+  "total_latency_sec": 29.929,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_412",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_135"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_135"
+        },
+        "spend_usd": 880.16,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.46,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 8.73,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 88,
+          "denominator": 1008
+        }
+      },
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_135"
+        },
+        "spend_usd": 880.16,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.58,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 8.89,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 720
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_146",
+        "element": "caption",
+        "proposed_change": "Add 'Choose a pickup time in the Starbucks app before you leave.' to the beginning of the caption.",
+        "reference": "ad_13",
+        "reason": "The new opening is more engaging and aligns with the goal of promoting the feature of choosing a pickup time. The existing ad can be used for the next test, as it already includes the core message without needing further changes.",
+        "source_id": "ad_13"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_412",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "arm_01 (ad_13) spent $880.16, 104 outcomes (CPO $8.46), secondary 8.73% (meets_limit=True); arm_02 (ad_146) spent $880.16, 192 outcomes (CPO $4.58), secondary 8.89% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_412",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-06-05, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_135",
+        "detail": "Seattle (Facebook/facebook_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_136",
+        "detail": "Boston (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1126",
+        "detail": "ad_13 in scope_135: qualifying outcomes=104."
+      },
+      {
+        "source_id": "secondary-report_625",
+        "detail": "ad_13 in scope_135: seven_day_uninstall_rate 88/1008 (8.73%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1128",
+        "detail": "ad_146 in scope_135: qualifying outcomes=192."
+      },
+      {
+        "source_id": "outcome-report_1130",
+        "detail": "ad_146 in scope_135: qualifying outcomes=192."
+      },
+      {
+        "source_id": "secondary-report_626",
+        "detail": "ad_146 in scope_135: seven_day_uninstall_rate 64/720 (8.89%, status=confirmed)."
+      },
+      {
+        "source_id": "secondary-report_627",
+        "detail": "ad_146 in scope_135: seven_day_uninstall_rate 64/720 (8.89%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_412",
+        "detail": "Completed A/B comparison reported 2026-06-05."
+      },
+      {
+        "source_id": "ad_13",
+        "detail": "The new opening is more engaging and aligns with the goal of promoting the feature of choosing a pickup time. The existing ad can be used for the next test, as it already includes the core message without needing further changes."
+      }
+    ],
+    "rationale": "In the campaign allocation decision for the next booking, Seattle opted to allocate the full budget of $130 to the ad with a video (ad_146) in scope 135 (Seattle), which had a lower seven-day uninstall rate at 8.73% compared to the text-based ad (ad_13) at 8.89%. This decision was based on the goal of minimizing cost per outcome while meeting the objective of keeping the seven-day uninstall rate below 10%, as it met this criterion with a rate just above 8.5%."
+  }
+}

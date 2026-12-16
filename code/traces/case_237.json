@@ -1,0 +1,134 @@
+{
+  "case_id": "case_237",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1160,
+  "completion_tokens": 101,
+  "llm_latency_sec": 2.209,
+  "total_latency_sec": 2.213,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_237",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "spend_usd": 554.64,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 5.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "spend_usd": 554.64,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 4.55,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 264
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_237",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-12-11, limit rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1181",
+        "detail": "Greater London (Instagram/instagram_reels): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "scope_1182",
+        "detail": "West Midlands (Instagram/instagram_reels): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4412",
+        "detail": "ad_21 in scope_1181: qualifying outcomes=108."
+      },
+      {
+        "source_id": "secondary-report_2149",
+        "detail": "ad_21 in scope_1181: rejected_eligible_area_claim_rate 18/360 (5.0%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_677",
+        "detail": "Cross-check this unit against the same placement sign-off. Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking."
+      },
+      {
+        "source_id": "outcome-report_4414",
+        "detail": "ad_23 in scope_1181: qualifying outcomes=108."
+      },
+      {
+        "source_id": "secondary-report_2150",
+        "detail": "ad_23 in scope_1181: rejected_eligible_area_claim_rate 12/264 (4.55%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_674",
+        "detail": "Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_21 in scope_1181 is eligible and has a lower rejected_eligible_area_claim_rate. It meets all production notes requirements for the silent graphic cut with the gift promise and Cadbury Secret Santa search line during the first second. Ad_23 also meets the criteria but has a higher claim rate, making ad_21 the more suitable choice within budget constraints."
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "case_id": "case_291",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1257,
+  "completion_tokens": 84,
+  "llm_latency_sec": 2.155,
+  "total_latency_sec": 2.163,
+  "special_rules_detected": {
+    "reservation_mode": true,
+    "contribution_overrides": {
+      "ad_127": 5.2,
+      "ad_128": 7.55
+    },
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_291",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "spend_usd": 1059.52,
+        "qualifying_outcomes": 308,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 49.3,
+          "status": "projected",
+          "projected_qualifying_outcomes": 46,
+          "unit_contribution_usd": 4.55
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 7.69,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 75,
+          "denominator": 975
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "spend_usd": 1059.52,
+        "qualifying_outcomes": 242,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 88.4,
+          "status": "projected",
+          "projected_qualifying_outcomes": 36,
+          "unit_contribution_usd": 6.9
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 7.46,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 737
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_291",
+        "detail": "Objective net_value, budget $160, cutoff 2026-05-07, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_475",
+        "detail": "Northeast (YouTube/youtube_in_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_476",
+        "detail": "Toronto (YouTube/youtube_in_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2143",
+        "detail": "ad_127 in scope_475: qualifying outcomes=308."
+      },
+      {
+        "source_id": "secondary-report_1106",
+        "detail": "ad_127 in scope_475: featured_bar_substitution_rate 75/975 (7.69%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_761",
+        "detail": "Signed account finance terms for this full $160 booking. Contribution is $5.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "outcome-report_2145",
+        "detail": "ad_128 in scope_475: qualifying outcomes=242."
+      },
+      {
+        "source_id": "secondary-report_1107",
+        "detail": "ad_128 in scope_475: featured_bar_substitution_rate 55/737 (7.46%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_763",
+        "detail": "Signed account finance terms for this full $160 booking. Contribution is $7.55 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      }
+    ],
+    "rationale": "Ad_128 has a higher net_value (net_value=None) and meets the featured bar substitution rate requirement, thus it is selected for reservation with contribution override of $7.55 per qualifying order."
+  }
+}

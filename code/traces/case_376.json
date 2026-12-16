@@ -1,0 +1,195 @@
+{
+  "case_id": "case_376",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 11605,
+  "completion_tokens": 2266,
+  "llm_latency_sec": 3.284,
+  "total_latency_sec": 42.616,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_376",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_205",
+        "scope": {
+          "scope_id": "scope_1263"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_205",
+        "scope": {
+          "scope_id": "scope_1263"
+        },
+        "spend_usd": 362.2,
+        "qualifying_outcomes": 46,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.87,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 0.0,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 220
+        }
+      },
+      {
+        "ad_variant_id": "ad_204",
+        "scope": {
+          "scope_id": "scope_1263"
+        },
+        "spend_usd": 362.2,
+        "qualifying_outcomes": 34,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.65,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 0.0,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 275
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_204",
+        "element": "CTA",
+        "proposed_change": "Change CTA from 'Learn More' to 'Sign Up'",
+        "reference": "ad_178(campaign,video,Stripe)",
+        "reason": "To align with the audience's likely intent based on their engagement with the current creative and A/B test results.",
+        "source_id": "ad_204"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "Timestamps",
+        "proposed_change": "Remove timestamps 0.56 and 0.75 from the video segment",
+        "reference": "ad_178(campaign,video,Stripe)",
+        "reason": "To isolate the effect of a single element change.",
+        "source_id": "ad_178"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_376",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_204) spent $362.2, 34 outcomes (CPO $10.65), secondary 0.0% (meets_limit=True); arm_02 (ad_205) spent $362.2, 46 outcomes (CPO $7.87), secondary 0.0% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "CTA",
+          "Timestamps"
+        ],
+        "held_fixed": [
+          "Placement, Audience, Offer, Destination, CTA"
+        ],
+        "decision_rule": "The comparison will isolate the effect of changing the CTA and removing timestamps. The primary metric is video viewers received."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_376",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-10-23, limit live_mode_misrouting_rate <= 2%."
+      },
+      {
+        "source_id": "scope_1263",
+        "detail": "US Eastern (LinkedIn/linkedin_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_1264",
+        "detail": "US Pacific (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5242",
+        "detail": "ad_205 in scope_1263: qualifying outcomes=46."
+      },
+      {
+        "source_id": "secondary-report_2242",
+        "detail": "ad_205 in scope_1263: live_mode_misrouting_rate 0/220 (0.0%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_843",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "outcome-report_5243",
+        "detail": "ad_204 in scope_1263: qualifying outcomes=34."
+      },
+      {
+        "source_id": "secondary-report_2243",
+        "detail": "ad_204 in scope_1263: live_mode_misrouting_rate 0/275 (0.0%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_844",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_376",
+        "detail": "Completed A/B comparison reported 2026-10-22."
+      },
+      {
+        "source_id": "ad_204",
+        "detail": "To align with the audience's likely intent based on their engagement with the current creative and A/B test results."
+      },
+      {
+        "source_id": "ad_178",
+        "detail": "To isolate the effect of a single element change."
+      }
+    ],
+    "rationale": "The campaign allocation for the Stripe Payment Link placement in US Eastern time zone is $140 across two ads: ad_204 and ad_205. Both ads are currently running within their budget limit of $140, with live_mode_misrouting_rate meeting the 2% threshold. The cost per outcome for both ads is confirmed at $7.87 and $10.65 respectively. Given that the current ads meet the qualifying outcome criteria, Stripe can proceed to approve one of them for immediate rollout in test mode without any changes. The proposed follow-up A/B test will focus on a single element change within the approved creative."
+  }
+}

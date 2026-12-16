@@ -1,0 +1,170 @@
+{
+  "case_id": "case_442",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1321,
+  "completion_tokens": 75,
+  "llm_latency_sec": 1.961,
+  "total_latency_sec": 1.966,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_442",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "allocation_usd": 62
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_294"
+        },
+        "allocation_usd": 58
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "spend_usd": 105,
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 23,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 8.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 50
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_294"
+        },
+        "spend_usd": 105,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 8.33,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 48
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "spend_usd": 105,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 30,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 12.07,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 7,
+          "denominator": 58
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_442",
+        "detail": "Objective max_confirmed_outcomes, budget $120, cutoff 2026-06-02, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_293",
+        "detail": "Seattle (Facebook/facebook_feed): eligible=1, cap=$80.0."
+      },
+      {
+        "source_id": "scope_294",
+        "detail": "Boston (Facebook/facebook_feed): eligible=1, cap=$64.0."
+      },
+      {
+        "source_id": "outcome-report_1517",
+        "detail": "ad_13 in scope_293: qualifying outcomes=23."
+      },
+      {
+        "source_id": "secondary-report_828",
+        "detail": "ad_13 in scope_293: seven_day_uninstall_rate 4/50 (8.0%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_19",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "outcome-report_1519",
+        "detail": "ad_12 in scope_294: qualifying outcomes=18."
+      },
+      {
+        "source_id": "secondary-report_829",
+        "detail": "ad_12 in scope_294: seven_day_uninstall_rate 4/48 (8.33%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1521",
+        "detail": "ad_12 in scope_293: qualifying outcomes=30."
+      },
+      {
+        "source_id": "secondary-report_830",
+        "detail": "ad_12 in scope_293: seven_day_uninstall_rate 7/58 (12.07%, status=confirmed)."
+      }
+    ],
+    "rationale": "Seattle's ad_13 has a higher uninstall rate but lower spend. Boston's ad_12 is more cost-effective with 8 qualifying orders from 20 installs projected to uninstall at 1 expected level, aligning better with the 10% uninstall cap and secondary metric limit."
+  }
+}

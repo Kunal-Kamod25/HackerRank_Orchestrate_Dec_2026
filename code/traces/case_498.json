@@ -1,0 +1,126 @@
+{
+  "case_id": "case_498",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 875,
+  "completion_tokens": 110,
+  "llm_latency_sec": 2.202,
+  "total_latency_sec": 2.205,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_498",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "allocation_usd": 72
+      }
+    ],
+    "unallocated_budget_usd": 73,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "spend_usd": 111.76,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "percent",
+          "value": 6.25,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 80
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "spend_usd": 111.76,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.6,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "percent",
+          "value": 5.41,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 74
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_498",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-12-16, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_583",
+        "detail": "Greater London (Facebook/facebook_stories): eligible=1, cap=$145.0."
+      },
+      {
+        "source_id": "outcome-report_2514",
+        "detail": "ad_67 in scope_583: qualifying outcomes=None."
+      },
+      {
+        "source_id": "secondary-report_1270",
+        "detail": "ad_67 in scope_583: stock_related_cancellation_rate 5/80 (6.25%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2513",
+        "detail": "ad_68 in scope_583: qualifying outcomes=13."
+      },
+      {
+        "source_id": "secondary-report_1271",
+        "detail": "ad_68 in scope_583: stock_related_cancellation_rate 4/74 (5.41%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_115",
+        "detail": "Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "Based on the current ad_68 performance with a cost per outcome of 8.6 and stock related cancellation rate at 5.41%, which meets the qualifying threshold of 8% without exceeding the budget, we recommend holding all $145 for ad_68 in scope_583 (Greater London). Ad_67 is pending with a cost per outcome of None, making it ineligible."
+  }
+}

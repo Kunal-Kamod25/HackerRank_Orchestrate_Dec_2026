@@ -1,0 +1,170 @@
+{
+  "case_id": "case_207",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1409,
+  "completion_tokens": 443,
+  "llm_latency_sec": 8.311,
+  "total_latency_sec": 8.315,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_207",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1394"
+        },
+        "allocation_usd": 70
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1395"
+        },
+        "allocation_usd": 50
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1394"
+        },
+        "spend_usd": 733.8,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.82,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 8.33,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1395"
+        },
+        "spend_usd": 733.8,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.15,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 6.94,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "draft-to-publish step",
+        "proposed_change": "Move the 'draft-to-publish' step before the high-level benefit",
+        "reference": "ad_131(campaign,image,LinkedIn): copy=\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\" | cta=\"Learn More\"",
+        "reason": "Improve clarity for users by presenting the key steps upfront",
+        "source_id": "ad_131"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Ad 132: Current creative",
+          "Ad 132: Proposed change"
+        ],
+        "varied": [
+          "draft-to-publish step position"
+        ],
+        "held_fixed": [
+          "All other elements remain unchanged"
+        ],
+        "decision_rule": "Compare the first sandbox publish failure rate to determine which variant is more effective"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_207",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-08-25, limit first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1394",
+        "detail": "Texas (LinkedIn/linkedin_feed): eligible=1, cap=$105.0."
+      },
+      {
+        "source_id": "scope_1395",
+        "detail": "New York (LinkedIn/linkedin_feed): eligible=1, cap=$85.0."
+      },
+      {
+        "source_id": "outcome-report_5022",
+        "detail": "ad_131 in scope_1394: qualifying outcomes=126."
+      },
+      {
+        "source_id": "secondary-report_2404",
+        "detail": "ad_131 in scope_1394: first_sandbox_publish_failure_rate 30/360 (8.33%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_514",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5024",
+        "detail": "ad_132 in scope_1395: qualifying outcomes=90."
+      },
+      {
+        "source_id": "secondary-report_2405",
+        "detail": "ad_132 in scope_1395: first_sandbox_publish_failure_rate 30/432 (6.94%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_515",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "ad_131",
+        "detail": "Improve clarity for users by presenting the key steps upfront"
+      }
+    ],
+    "rationale": "The current allocation of $70 for ad_131 and $50 for ad_132 covers the remaining budget. The proposed test will compare two variants of the same creative to determine if moving the 'draft-to-publish' step before the high-level benefit improves first sandbox publish failure rate, which is a key metric for this campaign."
+  }
+}

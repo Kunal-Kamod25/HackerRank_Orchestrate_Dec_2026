@@ -1,0 +1,134 @@
+{
+  "case_id": "case_488",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-23",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 962,
+  "completion_tokens": 70,
+  "llm_latency_sec": 1.588,
+  "total_latency_sec": 1.594,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_488",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_961"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_961"
+        },
+        "spend_usd": 283.92,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.23,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 15.62,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 352
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_962"
+        },
+        "spend_usd": 283.92,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.44,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 15.07,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 292
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_488",
+        "detail": "Objective cost_per_outcome, budget $155, cutoff 2026-04-23, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_961",
+        "detail": "Greater London (Instagram/instagram_stories): eligible=1, cap=$155.0."
+      },
+      {
+        "source_id": "scope_962",
+        "detail": "West Midlands (Instagram/instagram_stories): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "outcome-report_3738",
+        "detail": "ad_75 in scope_961: qualifying outcomes=88."
+      },
+      {
+        "source_id": "secondary-report_1848",
+        "detail": "ad_75 in scope_961: dealer_no_show_rate 55/352 (15.62%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_383",
+        "detail": "Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_3740",
+        "detail": "ad_76 in scope_962: qualifying outcomes=64."
+      },
+      {
+        "source_id": "secondary-report_1849",
+        "detail": "ad_76 in scope_962: dealer_no_show_rate 44/292 (15.07%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_385",
+        "detail": "Approved local backup capacity."
+      }
+    ],
+    "rationale": "Hold all budget as Greater London scope is fully allocated ($155), while West Midlands scope has $77 remaining. Focus on optimizing Greater London ads for better cost per outcome, pending further analysis of West Midlands performance."
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "case_id": "case_503",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8869,
+  "completion_tokens": 1953,
+  "llm_latency_sec": 2.611,
+  "total_latency_sec": 35.808,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_503",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_186",
+        "scope": {
+          "scope_id": "scope_246"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_246"
+        },
+        "spend_usd": 324.68,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.76,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 10.68,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 309
+        }
+      },
+      {
+        "ad_variant_id": "ad_186",
+        "scope": {
+          "scope_id": "scope_246"
+        },
+        "spend_usd": 324.68,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.12,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 11.46,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 384
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Replace the existing copy with 'Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster.'",
+        "reference": "ad_135",
+        "reason": "The proposed change is based on the successful A/B test where ad_186 outperformed ad_135 in terms of first submitted reviews passing tests.",
+        "source_id": "ad_135"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_503",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Cursor control in Northeast. The caption opens with “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work…” The button reads “Open the starter exercise”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Open the starter exercise” to “Learn More”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cursor control ran on LinkedIn feed in Northeast on 2026-08-03."
+        ],
+        "finding": "arm_01 (ad_135) spent $324.68, 48 outcomes (CPO $6.76), secondary 10.68% (meets_limit=True); arm_02 (ad_186) spent $324.68, 104 outcomes (CPO $3.12), secondary 11.46% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_503",
+        "detail": "Objective cost_per_outcome, budget $125, cutoff 2026-10-09, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_246",
+        "detail": "Northeast (LinkedIn/linkedin_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_247",
+        "detail": "West Coast (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1464",
+        "detail": "ad_135 in scope_246: qualifying outcomes=48."
+      },
+      {
+        "source_id": "secondary-report_802",
+        "detail": "ad_135 in scope_246: first_exercise_test_failure_rate 33/309 (10.68%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1466",
+        "detail": "ad_186 in scope_246: qualifying outcomes=104."
+      },
+      {
+        "source_id": "secondary-report_803",
+        "detail": "ad_186 in scope_246: first_exercise_test_failure_rate 44/384 (11.46%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_503",
+        "detail": "Completed A/B comparison reported 2026-08-12."
+      },
+      {
+        "source_id": "ad_135",
+        "detail": "The proposed change is based on the successful A/B test where ad_186 outperformed ad_135 in terms of first submitted reviews passing tests."
+      }
+    ],
+    "rationale": "The campaign team allocated $125 to run ads targeting developers in the Northeast US for a video ad (ad_186) within scope 246. This allocation resulted in a cost per outcome of $3.12 and met the qualifying outcome with an acceptable first exercise test failure rate of 11.46%. The team can claim that this creative edit improved review submission rates by crediting one review per eligible developer once their assigned change passes tests, which aligns with the account's objective to reduce cost per outcome while maintaining a manageable first exercise test failure rate."
+  }
+}

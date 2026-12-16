@@ -1,0 +1,126 @@
+{
+  "case_id": "case_111",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 953,
+  "completion_tokens": 90,
+  "llm_latency_sec": 2.0,
+  "total_latency_sec": 2.004,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_111",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "spend_usd": 440.05,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.19,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 13.0,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 39,
+          "denominator": 300
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "spend_usd": 440.05,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.5,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 10.0,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 420
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_111",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-11-15, limit workflow_verification_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_370",
+        "detail": "Northeast (YouTube/youtube_in_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_371",
+        "detail": "West Coast (YouTube/youtube_in_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1774",
+        "detail": "ad_139 in scope_370: qualifying outcomes=105."
+      },
+      {
+        "source_id": "secondary-report_946",
+        "detail": "ad_139 in scope_370: workflow_verification_failure_rate 39/300 (13.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1776",
+        "detail": "ad_140 in scope_370: qualifying outcomes=80."
+      },
+      {
+        "source_id": "secondary-report_947",
+        "detail": "ad_140 in scope_370: workflow_verification_failure_rate 42/420 (10.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "ad_140 in scope_370(Northeast) meets the cost per outcome target of $5.5 with a workflow verification failure rate of 10%, which is within the acceptable range (12%) and has settled status, while ad_140@scope_371 is ineligible due to its scope not meeting eligibility criteria."
+  }
+}

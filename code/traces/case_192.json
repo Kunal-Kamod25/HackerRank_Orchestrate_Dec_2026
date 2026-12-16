@@ -1,0 +1,182 @@
+{
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 10781,
+  "completion_tokens": 1611,
+  "llm_latency_sec": 3.306,
+  "total_latency_sec": 29.683,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_192",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 13.45,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 6.67,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 300
+        }
+      },
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.94,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 6.35,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 315
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "visual",
+        "proposed_change": "Replace the woman's clothing with JBL Soundgear Clips to show how they sit on the ear during an everyday workout.",
+        "reference": "Frame 1: Woman holding a camera, wearing pink top and black pants.",
+        "reason": "The current ad uses a generic image of a woman in casual clothes. A more specific image showing actual product use would be more engaging and relevant for the placement.",
+        "source_id": "ad_201"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_192",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_201) spent $685.71, 69 outcomes (CPO $9.94), secondary 6.35% (meets_limit=True); arm_02 (ad_200) spent $685.71, 51 outcomes (CPO $13.45), secondary 6.67% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_201 with current creative",
+          "Arm B: ad_200 with updated creative"
+        ],
+        "varied": [
+          "visual (image of JBL Soundgear Clips)"
+        ],
+        "held_fixed": [
+          "eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held"
+        ],
+        "decision_rule": "plain-English switch rule with primary metric being CTA click-through rate (CTR) and secondary limit being the budget"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_192",
+        "detail": "Objective cost_per_outcome, budget $150, cutoff 2026-07-16, limit eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1161",
+        "detail": "California (Instagram/instagram_feed): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "scope_1162",
+        "detail": "Florida (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5236",
+        "detail": "ad_200 in scope_1161: qualifying outcomes=51."
+      },
+      {
+        "source_id": "secondary-report_2125",
+        "detail": "ad_200 in scope_1161: eligible_soundgear_clips_return_rate 20/300 (6.67%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_825",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "outcome-report_5237",
+        "detail": "ad_201 in scope_1161: qualifying outcomes=69."
+      },
+      {
+        "source_id": "secondary-report_2126",
+        "detail": "ad_201 in scope_1161: eligible_soundgear_clips_return_rate 20/315 (6.35%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_826",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_192",
+        "detail": "Completed A/B comparison reported 2026-07-15."
+      },
+      {
+        "source_id": "ad_201",
+        "detail": "The current ad uses a generic image of a woman in casual clothes. A more specific image showing actual product use would be more engaging and relevant for the placement."
+      }
+    ],
+    "rationale": "The campaign allocation for the California scope is $150 out of a total budget of $150, with ad_201 (video) in scope_1161 dominating at $685.71 and 69 impressions. The completed trial established that ad_201 had an eligible Soundgear Clips return rate of 6.35%, meeting the qualifying outcome. To test a single creative edit, JBL could run a follow-up A/B test comparing ad_201 to another version while keeping other elements fixed. One potential test would involve changing the visual focus from a woman wearing pink and black pants to one showing a man holding a camera, maintaining all other variables constant."
+  }
+}

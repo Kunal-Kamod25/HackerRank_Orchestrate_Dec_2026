@@ -1,0 +1,134 @@
+{
+  "case_id": "case_434",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-18",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1094,
+  "completion_tokens": 69,
+  "llm_latency_sec": 1.503,
+  "total_latency_sec": 1.506,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_434",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_918"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_916"
+        },
+        "spend_usd": 1107.47,
+        "qualifying_outcomes": 117,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.47,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.38,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 13,
+          "denominator": 546
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_918"
+        },
+        "spend_usd": 1107.47,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.68,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.63,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 13,
+          "denominator": 494
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_434",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-09-18, limit install_eligibility_rejection_rate <= 5%."
+      },
+      {
+        "source_id": "scope_915",
+        "detail": "designated area A (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_916",
+        "detail": "designated area A (Facebook/facebook_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_917",
+        "detail": "designated area B (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_918",
+        "detail": "designated area B (Facebook/facebook_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "outcome-report_3609",
+        "detail": "ad_63 in scope_916: qualifying outcomes=117."
+      },
+      {
+        "source_id": "secondary-report_1786",
+        "detail": "ad_63 in scope_916: install_eligibility_rejection_rate 13/546 (2.38%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3613",
+        "detail": "ad_64 in scope_918: qualifying outcomes=195."
+      },
+      {
+        "source_id": "secondary-report_1788",
+        "detail": "ad_64 in scope_918: install_eligibility_rejection_rate 13/494 (2.63%, status=confirmed)."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_64@scope_918 with a cost per outcome of $5.68, which is the lowest among eligible ads. This allocation meets the budget and scope constraints while minimizing costs for the most efficient delivery."
+  }
+}

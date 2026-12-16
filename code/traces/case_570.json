@@ -1,0 +1,134 @@
+{
+  "case_id": "case_570",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1118,
+  "completion_tokens": 125,
+  "llm_latency_sec": 3.19,
+  "total_latency_sec": 3.204,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_570",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "spend_usd": 732.08,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.04,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 7.84,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 306
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "spend_usd": 732.08,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.04,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 6.52,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 322
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_570",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-06-04, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1335",
+        "detail": "Seattle (Facebook/facebook_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_1336",
+        "detail": "Boston (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4857",
+        "detail": "ad_13 in scope_1335: qualifying outcomes=104."
+      },
+      {
+        "source_id": "secondary-report_2329",
+        "detail": "ad_13 in scope_1335: seven_day_uninstall_rate 24/306 (7.84%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_635",
+        "detail": "Cross-check this unit against the same placement sign-off. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video."
+      },
+      {
+        "source_id": "outcome-report_4859",
+        "detail": "ad_12 in scope_1335: qualifying outcomes=104."
+      },
+      {
+        "source_id": "secondary-report_2330",
+        "detail": "ad_12 in scope_1335: seven_day_uninstall_rate 21/322 (6.52%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_632",
+        "detail": "Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_12 in scope_1335 meets the placement note with a lower cost per outcome of 7.04 compared to ad_13 which has a higher rate of 7.04. Since ad_12 is already within budget and eligible for Seattle, it is recommended to use this version without commissioning a new asset. A suggested wording change for testing purposes could be: 'On a tight break? Order in the Starbucks app and choose your pickup time at a participating store.'"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "case_id": "case_171",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-18",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1415,
+  "completion_tokens": 403,
+  "llm_latency_sec": 7.419,
+  "total_latency_sec": 7.422,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_171",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1151"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1151"
+        },
+        "spend_usd": 546.98,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.6,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "percent",
+          "value": 5.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 420
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1151"
+        },
+        "spend_usd": 546.98,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.6,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "percent",
+          "value": 6.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 350
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "retailer availability multipack video",
+        "proposed_change": "Ensure retailer availability is visible before the festive montage.",
+        "reason": "Retailer availability must be used in the weekend multipack video as per placement approval requirements.",
+        "source_id": "ad_67"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_67",
+          "ad_68"
+        ],
+        "varied": [
+          "video_segment_metrics.timestamp",
+          "video_segment_metrics.click_rate"
+        ],
+        "held_fixed": [
+          "creative copy, CTA, and VLM-inspected image/video details"
+        ],
+        "decision_rule": "Compare cost per verified multipack order improvement between the two ads."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_171",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-12-18, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1151",
+        "detail": "Greater London (Facebook/facebook_feed): eligible=1, cap=$145.0."
+      },
+      {
+        "source_id": "scope_1152",
+        "detail": "West Midlands (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4325",
+        "detail": "ad_67 in scope_1151: qualifying outcomes=119."
+      },
+      {
+        "source_id": "secondary-report_2113",
+        "detail": "ad_67 in scope_1151: stock_related_cancellation_rate 21/420 (5.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4327",
+        "detail": "ad_68 in scope_1151: qualifying outcomes=119."
+      },
+      {
+        "source_id": "secondary-report_2114",
+        "detail": "ad_68 in scope_1151: stock_related_cancellation_rate 21/350 (6.0%, status=confirmed)."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Retailer availability must be used in the weekend multipack video as per placement approval requirements."
+      }
+    ],
+    "rationale": "The existing ad_67 is recommended for funding as it meets all placement and creative requirements. A follow-up test comparing cost per verified multipack order between ad_67 and ad_68 will be proposed to ensure the best allocation of the budget, with a deadline set by the client."
+  }
+}

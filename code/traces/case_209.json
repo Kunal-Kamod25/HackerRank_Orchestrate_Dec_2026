@@ -1,0 +1,126 @@
+{
+  "case_id": "case_209",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1003,
+  "completion_tokens": 90,
+  "llm_latency_sec": 2.618,
+  "total_latency_sec": 2.627,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_209",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "spend_usd": 425.46,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "unit": "percent",
+          "value": 77.5,
+          "status": "confirmed",
+          "limit": 80.0,
+          "operator": ">=",
+          "meets_limit": false,
+          "numerator": 93,
+          "denominator": 120
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "spend_usd": 425.46,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.73,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "unit": "percent",
+          "value": 82.5,
+          "status": "confirmed",
+          "limit": 80.0,
+          "operator": ">=",
+          "meets_limit": true,
+          "numerator": 99,
+          "denominator": 120
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_209",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-01-15, limit target_company_share_of_booked_demos >= 80%."
+      },
+      {
+        "source_id": "scope_425",
+        "detail": "Northeast (LinkedIn/linkedin_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_426",
+        "detail": "Singapore (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1966",
+        "detail": "ad_54 in scope_425: qualifying outcomes=150."
+      },
+      {
+        "source_id": "secondary-report_2506",
+        "detail": "ad_54 in scope_425: target_company_share_of_booked_demos 93/120 (77.5%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1968",
+        "detail": "ad_55 in scope_425: qualifying outcomes=114."
+      },
+      {
+        "source_id": "secondary-report_2508",
+        "detail": "ad_55 in scope_425: target_company_share_of_booked_demos 99/120 (82.5%, status=confirmed)."
+      }
+    ],
+    "rationale": "Hold all budget as ad_55 in scope_425 meets the target_company_share_of_booked_demos requirement with a share of 82.5%, exceeding the minimum 80% threshold and outperforming ad_54 which only reaches 77.5%. No other ads or scopes meet the criteria."
+  }
+}

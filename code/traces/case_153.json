@@ -1,0 +1,205 @@
+{
+  "case_id": "case_153",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1392,
+  "completion_tokens": 514,
+  "llm_latency_sec": 9.227,
+  "total_latency_sec": 9.23,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_153",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_309"
+        },
+        "allocation_usd": 80
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_310"
+        },
+        "allocation_usd": 73
+      }
+    ],
+    "unallocated_budget_usd": 43,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_309"
+        },
+        "spend_usd": 102,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.08,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 17.31,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 52
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_310"
+        },
+        "spend_usd": 102,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.1,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 18.0,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 50
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_309"
+        },
+        "spend_usd": 102,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.19,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 23.33,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 14,
+          "denominator": 60
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Replace with a concrete cost-ownership example, e.g., 'Ramp Token Spend Management shows you exactly who pays for each AI project.'",
+        "reference": "Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+        "reason": "To make the offer clearer and more compelling."
+      },
+      {
+        "ad_variant_id": null,
+        "element": "cta",
+        "proposed_change": "Request a demo to see how Ramp Token Spend Management works for your finance team.",
+        "reference": "Learn More",
+        "reason": "To encourage immediate action and provide more detail on the offer."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_54@scope_309",
+          "ad_55@scope_309"
+        ],
+        "varied": [
+          "copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "visual"
+        ],
+        "decision_rule": "Primary metric (qualified_demo_no_show_rate) improvement with a concrete cost-ownership example.",
+        "estimated_cost_usd": 24,
+        "available_for_test_usd": 43,
+        "fits_budget": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_153",
+        "detail": "Objective cost_per_outcome, budget $196, cutoff 2026-01-13, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_309",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$98.0."
+      },
+      {
+        "source_id": "scope_310",
+        "detail": "West Coast (Facebook/facebook_feed): eligible=1, cap=$73.0."
+      },
+      {
+        "source_id": "outcome-report_1565",
+        "detail": "ad_54 in scope_309: qualifying outcomes=25."
+      },
+      {
+        "source_id": "secondary-report_852",
+        "detail": "ad_54 in scope_309: qualified_demo_no_show_rate 9/52 (17.31%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_43",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "outcome-report_1567",
+        "detail": "ad_55 in scope_310: qualifying outcomes=20."
+      },
+      {
+        "source_id": "secondary-report_853",
+        "detail": "ad_55 in scope_310: qualified_demo_no_show_rate 9/50 (18.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1569",
+        "detail": "ad_55 in scope_309: qualifying outcomes=32."
+      },
+      {
+        "source_id": "secondary-report_854",
+        "detail": "ad_55 in scope_309: qualified_demo_no_show_rate 14/60 (23.33%, status=confirmed)."
+      }
+    ],
+    "rationale": "The proposed test will replace the current copy and CTA in both Northeast ads, keeping the visual element constant. This change is expected to improve the qualified demo no-show rate by making the offer clearer with a concrete cost-ownership example. The budget allocation allows for this test within the existing rollout allocations."
+  }
+}

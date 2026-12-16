@@ -1,0 +1,130 @@
+{
+  "case_id": "case_350",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1028,
+  "completion_tokens": 113,
+  "llm_latency_sec": 2.519,
+  "total_latency_sec": 2.524,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_350",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1249"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1249"
+        },
+        "spend_usd": 960.57,
+        "qualifying_outcomes": 273,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.52,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": 6.25,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 416
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1249"
+        },
+        "spend_usd": 960.57,
+        "qualifying_outcomes": 221,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.35,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": 7.94,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 819
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_350",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-07-05, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1248",
+        "detail": "Atlanta (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_1249",
+        "detail": "Atlanta (Facebook/facebook_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_1250",
+        "detail": "Chicago (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4606",
+        "detail": "ad_81 in scope_1249: qualifying outcomes=273."
+      },
+      {
+        "source_id": "secondary-report_2227",
+        "detail": "ad_81 in scope_1249: substitution_rate 26/416 (6.25%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4608",
+        "detail": "ad_82 in scope_1249: qualifying outcomes=221."
+      },
+      {
+        "source_id": "secondary-report_2228",
+        "detail": "ad_82 in scope_1249: substitution_rate 65/819 (7.94%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the past campaign report, ad_81 in scope_1249 (Atlanta) performed better with a cost per outcome of $3.52 and a substitution rate of 6.25%, which is within the acceptable range of 0-10%. The budget allocation for this scope is fully utilized at $160, leaving no room to allocate additional funds without exceeding the budget or scope limits."
+  }
+}

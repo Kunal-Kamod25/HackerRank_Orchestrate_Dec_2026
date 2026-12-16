@@ -1,0 +1,126 @@
+{
+  "case_id": "case_118",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-04",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 861,
+  "completion_tokens": 102,
+  "llm_latency_sec": 2.132,
+  "total_latency_sec": 2.135,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_118",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 78,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "spend_usd": 103.95,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "percent",
+          "value": 6.19,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 97
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "spend_usd": 103.95,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.39,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "percent",
+          "value": 5.49,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 91
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_118",
+        "detail": "Objective cost_per_outcome, budget $155, cutoff 2026-11-04, limit invalid_estimate_rate <= 8%."
+      },
+      {
+        "source_id": "scope_376",
+        "detail": "California (Google Ads/google_display): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1793",
+        "detail": "ad_37 in scope_376: qualifying outcomes=None."
+      },
+      {
+        "source_id": "secondary-report_954",
+        "detail": "ad_37 in scope_376: invalid_estimate_rate 6/97 (6.19%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1792",
+        "detail": "ad_38 in scope_376: qualifying outcomes=10."
+      },
+      {
+        "source_id": "secondary-report_955",
+        "detail": "ad_38 in scope_376: invalid_estimate_rate 5/91 (5.49%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_81",
+        "detail": "Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "Based on the completed ad_38 with a cost per outcome of 10.39 and an invalid estimate rate of 5.49%, which meets the requirement of at least 8 confirmed outcomes, we can allocate the remaining $78 to this campaign before the deadline. Ad_37 is pending and ineligible due to its higher spend ($103.95) compared to ad_38."
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "case_id": "case_38",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 941,
+  "completion_tokens": 64,
+  "llm_latency_sec": 1.321,
+  "total_latency_sec": 1.323,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_38",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "spend_usd": 1007.36,
+        "qualifying_outcomes": 384,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.62,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "percent",
+          "value": 8.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 82,
+          "denominator": 1025
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "spend_usd": 1007.36,
+        "qualifying_outcomes": 304,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.31,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "percent",
+          "value": 6.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 800
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_38",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-12-20, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_329",
+        "detail": "Greater London (YouTube/youtube_in_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_330",
+        "detail": "West Midlands (YouTube/youtube_in_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1628",
+        "detail": "ad_67 in scope_329: qualifying outcomes=384."
+      },
+      {
+        "source_id": "secondary-report_883",
+        "detail": "ad_67 in scope_329: stock_related_cancellation_rate 82/1025 (8.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1630",
+        "detail": "ad_68 in scope_329: qualifying outcomes=304."
+      },
+      {
+        "source_id": "secondary-report_884",
+        "detail": "ad_68 in scope_329: stock_related_cancellation_rate 48/800 (6.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "ad_67 in scope_329 is the winner as it meets the cost per outcome of $2.62 and has a stock-related cancellation rate within the 8% cap, while ad_68 exceeds both criteria."
+  }
+}

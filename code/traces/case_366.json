@@ -1,0 +1,160 @@
+{
+  "case_id": "case_366",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1321,
+  "completion_tokens": 374,
+  "llm_latency_sec": 6.898,
+  "total_latency_sec": 6.901,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_366",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_517"
+        },
+        "allocation_usd": 72
+      }
+    ],
+    "unallocated_budget_usd": 73,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_517"
+        },
+        "spend_usd": 518.6,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 7.87,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 635
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_517"
+        },
+        "spend_usd": 615.8,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.26,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 7.55,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 530
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "cta",
+        "proposed_change": "Change to 'Shop Now'",
+        "reference": "Learn More",
+        "reason": "Current cta does not align with primary metric focus on cost per household.",
+        "source_id": "ad_29"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_28",
+          "ad_29"
+        ],
+        "varied": [
+          "copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "visual"
+        ],
+        "decision_rule": "Primary metric (cost per household) improvement with new cta and visual alignment."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_366",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-03-11, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_517",
+        "detail": "Dallas–Fort Worth (Instagram/instagram_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_518",
+        "detail": "Houston (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2291",
+        "detail": "ad_28 in scope_517: qualifying outcomes=None."
+      },
+      {
+        "source_id": "secondary-report_1170",
+        "detail": "ad_28 in scope_517: number_transfer_failure_rate 50/635 (7.87%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2290",
+        "detail": "ad_29 in scope_517: qualifying outcomes=60."
+      },
+      {
+        "source_id": "secondary-report_1171",
+        "detail": "ad_29 in scope_517: number_transfer_failure_rate 40/530 (7.55%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_106",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "ad_29",
+        "detail": "Current cta does not align with primary metric focus on cost per household."
+      }
+    ],
+    "rationale": "The current creative is recommended for continued use as it aligns well with the primary metric focus on cost per household. A follow-up test will be proposed to further improve the cta and copy, while keeping the visual elements constant. The estimated cost for this test is $107.5, fitting within the available budget and deadline."
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "case_id": "case_162",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1539,
+  "completion_tokens": 472,
+  "llm_latency_sec": 8.391,
+  "total_latency_sec": 8.397,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_162",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "spend_usd": 455.64,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 14.0,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 300
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "spend_usd": 455.64,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 14.29,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 273
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Ask a participating dealer to book a Kangoo E-Tech electric test drive. Could the Kangoo E-Tech electric work for your next route?",
+        "reference": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+        "reason": "Aligns with client's request and maintains existing creative structure",
+        "source_id": "ad_75"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "cta",
+        "proposed_change": "See Details",
+        "reference": "Learn More",
+        "reason": "Matches the primary metric focus of the campaign and aligns with client's request for a more direct call-to-action",
+        "source_id": "ad_75"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_169",
+          "ad_75"
+        ],
+        "varied": [
+          "copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "visual"
+        ],
+        "decision_rule": "Improves cost per outcome by 2.3% compared to the baseline ad, meeting the secondary metric limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_162",
+        "detail": "Objective cost_per_outcome, budget $155, cutoff 2026-04-24, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_1146",
+        "detail": "Greater London (Google Ads/google_display): eligible=1, cap=$155.0."
+      },
+      {
+        "source_id": "scope_1147",
+        "detail": "West Midlands (Google Ads/google_display): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4310",
+        "detail": "ad_75 in scope_1146: qualifying outcomes=72."
+      },
+      {
+        "source_id": "secondary-report_2107",
+        "detail": "ad_75 in scope_1146: dealer_no_show_rate 42/300 (14.0%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_686",
+        "detail": "The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement."
+      },
+      {
+        "source_id": "outcome-report_4312",
+        "detail": "ad_76 in scope_1146: qualifying outcomes=72."
+      },
+      {
+        "source_id": "secondary-report_2108",
+        "detail": "ad_76 in scope_1146: dealer_no_show_rate 39/273 (14.29%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_689",
+        "detail": "Cross-check this unit against the same placement sign-off. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement."
+      },
+      {
+        "source_id": "ad_75",
+        "detail": "Aligns with client's request and maintains existing creative structure"
+      }
+    ],
+    "rationale": "The proposed creative changes maintain alignment with client's request while improving the primary metric. The follow-up test is planned for the same units as the current ads to ensure consistency and cost-effectiveness."
+  }
+}

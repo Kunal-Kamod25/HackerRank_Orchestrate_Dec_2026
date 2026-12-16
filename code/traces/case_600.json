@@ -1,0 +1,204 @@
+{
+  "case_id": "case_600",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1526,
+  "completion_tokens": 407,
+  "llm_latency_sec": 8.704,
+  "total_latency_sec": 8.71,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_600",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "allocation_usd": 50
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1446"
+        },
+        "allocation_usd": 80
+      }
+    ],
+    "unallocated_budget_usd": 10,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 325,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.03,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.8,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 749
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1446"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 234,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.65,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 678
+        }
+      },
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 429,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.29,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 9.57,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 45,
+          "denominator": 470
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "cta",
+        "proposed_change": "plain explanation of first session format",
+        "reference": "Install Now",
+        "reason": "improve clarity for eligible users",
+        "source_id": "ad_164"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Current Allocation",
+          "Proposed Allocation"
+        ],
+        "varied": [
+          "copy of ad_164 to explain first session format",
+          "video_segment_metrics of video-segment_02 for clarity"
+        ],
+        "held_fixed": [
+          "ad_164 visual, cta, and copy"
+        ],
+        "decision_rule": "Primary metric improvement in cost per outcome with install_eligibility_rejection_rate < 5%"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_600",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-09-15, limit install_eligibility_rejection_rate <= 5%."
+      },
+      {
+        "source_id": "scope_1445",
+        "detail": "designated area A (Facebook/facebook_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_1446",
+        "detail": "designated area B (Facebook/facebook_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5148",
+        "detail": "ad_63 in scope_1445: qualifying outcomes=325."
+      },
+      {
+        "source_id": "secondary-report_2467",
+        "detail": "ad_63 in scope_1445: install_eligibility_rejection_rate 21/749 (2.8%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_610",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5150",
+        "detail": "ad_64 in scope_1446: qualifying outcomes=234."
+      },
+      {
+        "source_id": "secondary-report_2468",
+        "detail": "ad_64 in scope_1446: install_eligibility_rejection_rate 18/678 (2.65%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_611",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5152",
+        "detail": "ad_164 in scope_1445: qualifying outcomes=429."
+      },
+      {
+        "source_id": "secondary-report_2469",
+        "detail": "ad_164 in scope_1445: install_eligibility_rejection_rate 45/470 (9.57%, status=confirmed)."
+      },
+      {
+        "source_id": "ad_164",
+        "detail": "improve clarity for eligible users"
+      }
+    ],
+    "rationale": "The current allocation is based on the highest cost-per-outcome for each market. The proposed test will compare two variations of ad_164 with a new video segment to explain the first session format, aiming to improve clarity and reduce rejection rates while maintaining the existing visuals and CTA."
+  }
+}

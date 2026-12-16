@@ -1,0 +1,126 @@
+{
+  "case_id": "case_590",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 949,
+  "completion_tokens": 81,
+  "llm_latency_sec": 1.997,
+  "total_latency_sec": 2.009,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_590",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_640"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_640"
+        },
+        "spend_usd": 397.12,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.96,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 10.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 210
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_640"
+        },
+        "spend_usd": 397.12,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.62,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 8.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 400
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_590",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-08-29, limit first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_640",
+        "detail": "Texas (LinkedIn/linkedin_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_641",
+        "detail": "New York (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2712",
+        "detail": "ad_131 in scope_640: qualifying outcomes=80."
+      },
+      {
+        "source_id": "secondary-report_1359",
+        "detail": "ad_131 in scope_640: first_sandbox_publish_failure_rate 21/210 (10.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2714",
+        "detail": "ad_132 in scope_640: qualifying outcomes=60."
+      },
+      {
+        "source_id": "secondary-report_1360",
+        "detail": "ad_132 in scope_640: first_sandbox_publish_failure_rate 32/400 (8.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "ad_131 in scope_640 is the only eligible ad with a first sandbox publish failure rate of 10% or less. It spent $397.12 on 80 outcomes, resulting in a cost per outcome of $4.96, meeting the budget and metric requirements."
+  }
+}

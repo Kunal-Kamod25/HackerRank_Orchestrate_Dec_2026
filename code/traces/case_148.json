@@ -1,0 +1,134 @@
+{
+  "case_id": "case_148",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 930,
+  "completion_tokens": 106,
+  "llm_latency_sec": 2.104,
+  "total_latency_sec": 2.108,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_148",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_722"
+        },
+        "allocation_usd": 60
+      }
+    ],
+    "unallocated_budget_usd": 60,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_721"
+        },
+        "spend_usd": 496.85,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.52,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.56,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 324
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_722"
+        },
+        "spend_usd": 496.85,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.73,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 384
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_148",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-08-20, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_721",
+        "detail": "Northeast (LinkedIn/linkedin_feed): eligible=1, cap=$80.0."
+      },
+      {
+        "source_id": "scope_722",
+        "detail": "West Coast (LinkedIn/linkedin_feed): eligible=1, cap=$95.0."
+      },
+      {
+        "source_id": "outcome-report_2973",
+        "detail": "ad_46 in scope_721: qualifying outcomes=90."
+      },
+      {
+        "source_id": "secondary-report_1481",
+        "detail": "ad_46 in scope_721: failed_guide_delivery_rate 18/324 (5.56%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_181",
+        "detail": "Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_2975",
+        "detail": "ad_47 in scope_722: qualifying outcomes=60."
+      },
+      {
+        "source_id": "secondary-report_1482",
+        "detail": "ad_47 in scope_722: failed_guide_delivery_rate 22/384 (5.73%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_183",
+        "detail": "Approved local backup capacity."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_47@scope_722 has spent $496.85 for 60 confirmed downloads at a cost per outcome of $8.28, meeting the budget and scope limits. Ad_46@scope_721 is ineligible as it exceeds its cap with a spend of $496.85. No other ads or scopes are eligible within the given constraints."
+  }
+}

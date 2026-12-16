@@ -1,0 +1,130 @@
+{
+  "case_id": "case_354",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1047,
+  "completion_tokens": 135,
+  "llm_latency_sec": 2.918,
+  "total_latency_sec": 2.924,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_354",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "spend_usd": 394.4,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.93,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 18.42,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 152
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "spend_usd": 394.4,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.16,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 15.69,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 204
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_354",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-01-17, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_1251",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_1252",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_1253",
+        "detail": "West Coast (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4614",
+        "detail": "ad_54 in scope_1252: qualifying outcomes=80."
+      },
+      {
+        "source_id": "secondary-report_2230",
+        "detail": "ad_54 in scope_1252: qualified_demo_no_show_rate 28/152 (18.42%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4616",
+        "detail": "ad_55 in scope_1252: qualifying outcomes=64."
+      },
+      {
+        "source_id": "secondary-report_2231",
+        "detail": "ad_55 in scope_1252: qualified_demo_no_show_rate 32/204 (15.69%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_54 in scope_1252 is the most effective with a cost per outcome of $4.93 and a qualified demo no show rate of 18.42%, which meets the client's requirement for an attended qualified demo. Ad_55 in scope_1253 also performs well, but its cost per outcome is higher at $6.16. The budget allocation should focus on ad_54 to ensure we meet the goal of one attended qualified demo."
+  }
+}

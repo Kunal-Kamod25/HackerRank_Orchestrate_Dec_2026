@@ -1,0 +1,126 @@
+{
+  "case_id": "case_422",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-27",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 888,
+  "completion_tokens": 101,
+  "llm_latency_sec": 2.122,
+  "total_latency_sec": 2.125,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_422",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_547"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_547"
+        },
+        "spend_usd": 83.53,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 9.52,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 105
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_547"
+        },
+        "spend_usd": 83.53,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.59,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 9.88,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 81
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_422",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-01-27, limit kit_eligibility_rejection_rate <= 12%."
+      },
+      {
+        "source_id": "scope_547",
+        "detail": "New York City (Facebook/facebook_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2393",
+        "detail": "ad_01 in scope_547: qualifying outcomes=20."
+      },
+      {
+        "source_id": "secondary-report_1215",
+        "detail": "ad_01 in scope_547: kit_eligibility_rejection_rate 10/105 (9.52%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2391",
+        "detail": "ad_05 in scope_547: qualifying outcomes=11."
+      },
+      {
+        "source_id": "secondary-report_1216",
+        "detail": "ad_05 in scope_547: kit_eligibility_rejection_rate 8/81 (9.88%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_111",
+        "detail": "Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_01 in scope_547 has a confirmed cost per outcome of $4.18 with a rejection rate of 9.52%, meeting the requirement for at least 9 confirmed outcomes. Ad_05 is pending and does not meet the criteria. The budget can be allocated to ad_01, as it aligns with the client's needs and metrics."
+  }
+}

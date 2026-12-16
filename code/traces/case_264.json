@@ -1,0 +1,166 @@
+{
+  "case_id": "case_264",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1399,
+  "completion_tokens": 417,
+  "llm_latency_sec": 8.953,
+  "total_latency_sec": 8.96,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_264",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1400"
+        },
+        "allocation_usd": 80
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1401"
+        },
+        "allocation_usd": 60
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1400"
+        },
+        "spend_usd": 336.12,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.6,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 4.6,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 261
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1401"
+        },
+        "spend_usd": 336.12,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.68,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 264
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "image",
+        "proposed_change": "Replace the current image with one featuring finance-specific examples.",
+        "reference": "The image shows a marketing ad for Postman. The main focus is an orange banner with black text that reads \"A FASTER WAY TO TAME API SPAWL. PLATFORM ENGINEERING\"",
+        "reason": "To make the guide easier to recognize by platform engineers and financial-services teams."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_24",
+          "ad_25"
+        ],
+        "varied": [
+          "copy",
+          "image"
+        ],
+        "held_fixed": [
+          "cta"
+        ],
+        "decision_rule": "Primary metric improvement in cost per unique confirmed guide download, with secondary limit of $100 for both arms."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_264",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-02-18, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1400",
+        "detail": "United States (LinkedIn/linkedin_feed): eligible=1, cap=$115.0."
+      },
+      {
+        "source_id": "scope_1401",
+        "detail": "Canada (LinkedIn/linkedin_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "outcome-report_5036",
+        "detail": "ad_24 in scope_1400: qualifying outcomes=60."
+      },
+      {
+        "source_id": "secondary-report_2411",
+        "detail": "ad_24 in scope_1400: failed_guide_delivery_rate 12/261 (4.6%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_526",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5038",
+        "detail": "ad_25 in scope_1401: qualifying outcomes=42."
+      },
+      {
+        "source_id": "secondary-report_2412",
+        "detail": "ad_25 in scope_1401: failed_guide_delivery_rate 15/264 (5.68%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_527",
+        "detail": "Current signed spend clearance for this placement."
+      }
+    ],
+    "rationale": "The current allocation is split between ad_24 and ad_25. A proposed test will compare the two ads, with a focus on changing the copy and image to better address platform engineers and financial-services teams. The cost for this test is $100 per arm, fitting within the remaining budget of $140."
+  }
+}

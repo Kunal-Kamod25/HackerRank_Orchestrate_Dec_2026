@@ -1,0 +1,167 @@
+{
+  "case_id": "case_216",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 11256,
+  "completion_tokens": 1980,
+  "llm_latency_sec": 3.138,
+  "total_latency_sec": 34.429,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_216",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1169"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1169"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.34,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 6.56,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 427
+        }
+      },
+      {
+        "ad_variant_id": "ad_194",
+        "scope": {
+          "scope_id": "scope_1169"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.24,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 7.46,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 536
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_194",
+        "element": "copy, cta, visual details",
+        "proposed_change": "Change the copy to 'Explore what you can do on the Galaxy Z Fold8.' and keep the existing image detail.",
+        "reference": "video-segment_524(ad=ad_195)",
+        "reason": "The current brief for the placement is already aligned with the proposed change. The video segment 524 shows a man sitting down while a woman sits next to him, which aligns with the current creative. No other changes are needed as per the request.",
+        "source_id": "ad_194"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_216",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_194) spent $775.44, 69 outcomes (CPO $11.24), secondary 7.46% (meets_limit=True); arm_02 (ad_195) spent $775.44, 93 outcomes (CPO $8.34), secondary 6.56% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_216",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-03-26, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1169",
+        "detail": "California (Facebook/facebook_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_1170",
+        "detail": "Texas (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5222",
+        "detail": "ad_195 in scope_1169: qualifying outcomes=93."
+      },
+      {
+        "source_id": "secondary-report_2134",
+        "detail": "ad_195 in scope_1169: eligible_fold8_return_rate 28/427 (6.56%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_783",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "outcome-report_5223",
+        "detail": "ad_194 in scope_1169: qualifying outcomes=69."
+      },
+      {
+        "source_id": "secondary-report_2135",
+        "detail": "ad_194 in scope_1169: eligible_fold8_return_rate 40/536 (7.46%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_784",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_216",
+        "detail": "Completed A/B comparison reported 2026-03-25."
+      },
+      {
+        "source_id": "ad_194",
+        "detail": "The current brief for the placement is already aligned with the proposed change. The video segment 524 shows a man sitting down while a woman sits next to him, which aligns with the current creative. No other changes are needed as per the request."
+      }
+    ],
+    "rationale": "The campaign has allocated $160 to scope_1169 (California), with ads ad_194 and ad_195 both spending the full budget of $160. The current allocation is based on a cost per outcome metric, with each ad achieving its respective cost-per-outcome target. For ad_195, which has an eligible fold8 return rate of 6.56%, the team can use up to 28 out of 427 observed lift as their allocated budget allows. The proposed follow-up A/B test will focus on a single change in the creative for the currently approved cast-led opening in the teaser slot, keeping all other elements fixed."
+  }
+}

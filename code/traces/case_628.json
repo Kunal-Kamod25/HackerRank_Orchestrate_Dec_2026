@@ -1,0 +1,198 @@
+{
+  "case_id": "case_628",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1490,
+  "completion_tokens": 354,
+  "llm_latency_sec": 7.938,
+  "total_latency_sec": 7.948,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_628",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1449"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1450"
+        },
+        "allocation_usd": 90
+      }
+    ],
+    "unallocated_budget_usd": 10,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1449"
+        },
+        "spend_usd": 898.9,
+        "qualifying_outcomes": 230,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.91,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": 6.67,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 525
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1450"
+        },
+        "spend_usd": 898.9,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.62,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": 7.89,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 608
+        }
+      },
+      {
+        "ad_variant_id": "ad_84",
+        "scope": {
+          "scope_id": "scope_1449"
+        },
+        "spend_usd": 898.9,
+        "qualifying_outcomes": 310,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.9,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": 14.95,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 80,
+          "denominator": 535
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "ZIP availability check",
+        "proposed_change": "Move before basket example",
+        "reference": "00:04-00:07.8",
+        "reason": "Optimizes relevance for new shoppers in eligible ZIP codes"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Current allocation",
+          "Proposed allocation"
+        ],
+        "varied": [
+          "ZIP availability check position"
+        ],
+        "held_fixed": [
+          "Other elements remain unchanged"
+        ],
+        "decision_rule": "Improves cost per fulfilled first grocery order by 10% or more compared to current allocation"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_628",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-07-01, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1449",
+        "detail": "Atlanta (Instagram/instagram_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_1450",
+        "detail": "Chicago (Instagram/instagram_feed): eligible=1, cap=$100.0."
+      },
+      {
+        "source_id": "outcome-report_5160",
+        "detail": "ad_81 in scope_1449: qualifying outcomes=230."
+      },
+      {
+        "source_id": "secondary-report_2473",
+        "detail": "ad_81 in scope_1449: substitution_rate 35/525 (6.67%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_618",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5162",
+        "detail": "ad_82 in scope_1450: qualifying outcomes=160."
+      },
+      {
+        "source_id": "secondary-report_2474",
+        "detail": "ad_82 in scope_1450: substitution_rate 48/608 (7.89%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_619",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5164",
+        "detail": "ad_84 in scope_1449: qualifying outcomes=310."
+      },
+      {
+        "source_id": "secondary-report_2475",
+        "detail": "ad_84 in scope_1449: substitution_rate 80/535 (14.95%, status=confirmed)."
+      }
+    ],
+    "rationale": "The proposed creative change will maintain the current rollout allocation while optimizing for new shoppers in eligible ZIP codes. The follow-up A/B test aims to validate this optimization, with a deadline of July 5th."
+  }
+}

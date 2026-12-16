@@ -1,0 +1,150 @@
+{
+  "case_id": "case_610",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1404,
+  "completion_tokens": 409,
+  "llm_latency_sec": 8.89,
+  "total_latency_sec": 8.897,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_610",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1369"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1369"
+        },
+        "spend_usd": 518.72,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 4185.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 5.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1369"
+        },
+        "spend_usd": 518.72,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 4185.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 4.84,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 248
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "cta",
+        "proposed_change": "Remove 'Shop Now' and replace with 'Learn More'",
+        "reason": "To better align with the product's limited-edition nature and emphasize availability over immediate purchase."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_123",
+          "ad_124"
+        ],
+        "varied": [
+          "copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "visual"
+        ],
+        "decision_rule": "Net contribution from eligible orders after returns and ad spend will improve by at least 5% with the new copy and cta compared to the current ads."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_610",
+        "detail": "Objective net_value, budget $155, cutoff 2026-06-19, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1369",
+        "detail": "New York (Facebook/facebook_feed): eligible=1, cap=$155.0."
+      },
+      {
+        "source_id": "scope_1370",
+        "detail": "Massachusetts (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4950",
+        "detail": "ad_123 in scope_1369: qualifying outcomes=112."
+      },
+      {
+        "source_id": "secondary-report_2368",
+        "detail": "ad_123 in scope_1369: coastal_collection_return_rate 18/360 (5.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4952",
+        "detail": "ad_124 in scope_1369: qualifying outcomes=112."
+      },
+      {
+        "source_id": "secondary-report_2369",
+        "detail": "ad_124 in scope_1369: coastal_collection_return_rate 12/248 (4.84%, status=confirmed)."
+      }
+    ],
+    "rationale": "The proposed changes include removing 'Shop Now' from the cta and replacing it with 'Learn More', which better aligns with the product's limited-edition nature. The creative test will compare two ads, one with updated copy and cta while keeping visual elements constant. This test is within budget and deadline constraints."
+  }
+}

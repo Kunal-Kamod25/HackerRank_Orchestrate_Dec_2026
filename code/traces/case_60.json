@@ -1,0 +1,130 @@
+{
+  "case_id": "case_60",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 975,
+  "completion_tokens": 82,
+  "llm_latency_sec": 1.844,
+  "total_latency_sec": 1.85,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_60",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_343"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_342"
+        },
+        "spend_usd": 373.48,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.22,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 11.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 44,
+          "denominator": 400
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_343"
+        },
+        "spend_usd": 373.48,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.34,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 8.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 400
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_60",
+        "detail": "Objective cost_per_outcome, budget $150, cutoff 2026-05-23, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_342",
+        "detail": "Parbhani (Facebook/facebook_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_343",
+        "detail": "Nashik (Facebook/facebook_feed): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "scope_344",
+        "detail": "Nashik (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1673",
+        "detail": "ad_72 in scope_342: qualifying outcomes=60."
+      },
+      {
+        "source_id": "secondary-report_903",
+        "detail": "ad_72 in scope_342: invalid_campaign_code_rate 44/400 (11.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1675",
+        "detail": "ad_71 in scope_343: qualifying outcomes=40."
+      },
+      {
+        "source_id": "secondary-report_904",
+        "detail": "ad_71 in scope_343: invalid_campaign_code_rate 32/400 (8.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "ad_71 in scope_343 is the only eligible ad with a valid cost per outcome of 9.34, meeting the invalid campaign code rate cap at 8%. Ad_72 in scope_344 exceeds the budget and has an invalid campaign code rate of 9%, making it ineligible."
+  }
+}

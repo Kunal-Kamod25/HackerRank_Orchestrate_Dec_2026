@@ -1,0 +1,126 @@
+{
+  "case_id": "case_521",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 965,
+  "completion_tokens": 94,
+  "llm_latency_sec": 2.111,
+  "total_latency_sec": 2.117,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_521",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_598"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_598"
+        },
+        "spend_usd": 484.15,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 18.0,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 90,
+          "denominator": 500
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_598"
+        },
+        "spend_usd": 484.15,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.7,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 16.0,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 68,
+          "denominator": 425
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_521",
+        "detail": "Objective cost_per_outcome, budget $155, cutoff 2026-04-26, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_598",
+        "detail": "Greater London (Google Ads/google_display): eligible=1, cap=$155.0."
+      },
+      {
+        "source_id": "scope_599",
+        "detail": "West Midlands (Google Ads/google_display): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2562",
+        "detail": "ad_75 in scope_598: qualifying outcomes=110."
+      },
+      {
+        "source_id": "secondary-report_1293",
+        "detail": "ad_75 in scope_598: dealer_no_show_rate 90/500 (18.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2564",
+        "detail": "ad_76 in scope_598: qualifying outcomes=85."
+      },
+      {
+        "source_id": "secondary-report_1294",
+        "detail": "ad_76 in scope_598: dealer_no_show_rate 68/425 (16.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "The winning ad is `ad_76` in scope `scope_598`, which spent $484.15 on 85 attended test drives with a dealer no-show rate of 16%, meeting the client's criteria for an eligible business and cost per outcome of $5.70, thus earning the next $155 within the budget constraints."
+  }
+}

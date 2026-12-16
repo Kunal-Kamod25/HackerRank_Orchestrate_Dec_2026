@@ -1,0 +1,158 @@
+{
+  "case_id": "case_639",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "qwen2.5:3b",
+  "llm_calls": 3,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 5436,
+  "completion_tokens": 553,
+  "llm_latency_sec": 4.51,
+  "total_latency_sec": 12.213,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_639",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.23,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 9.17,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 109
+        }
+      },
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 8.41,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 107
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_639",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Amul control in Nashik. Arm B contains the change. Primary ad copy language from English to Marathi. The caption opens with “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” The button reads “Learn more”."
+        ],
+        "held_fixed": [
+          "The Amul control ran on Facebook feed in Nashik on 2026-05-11. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend."
+        ],
+        "finding": "arm_01 (ad_71) spent $115.62, 16 outcomes (CPO $7.23), secondary 9.17% (meets_limit=True); arm_02 (ad_188) spent $115.62, 27 outcomes (CPO $4.28), secondary 8.41% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_639",
+        "detail": "Objective cost_per_outcome, budget $150, cutoff 2026-05-22, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1455",
+        "detail": "Nashik (Facebook/facebook_feed): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "scope_1456",
+        "detail": "Parbhani (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_1457",
+        "detail": "Nashik (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5180",
+        "detail": "ad_71 in scope_1455: qualifying outcomes=16."
+      },
+      {
+        "source_id": "secondary-report_2483",
+        "detail": "ad_71 in scope_1455: invalid_campaign_code_rate 10/109 (9.17%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_5182",
+        "detail": "ad_188 in scope_1455: qualifying outcomes=27."
+      },
+      {
+        "source_id": "outcome-report_5186",
+        "detail": "ad_188 in scope_1455: qualifying outcomes=27."
+      },
+      {
+        "source_id": "secondary-report_2484",
+        "detail": "ad_188 in scope_1455: invalid_campaign_code_rate 9/107 (8.41%, status=confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2486",
+        "detail": "ad_188 in scope_1455: invalid_campaign_code_rate 9/107 (8.41%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_639",
+        "detail": "Completed A/B comparison reported 2026-05-20."
+      }
+    ],
+    "rationale": "The completed A/B test isolates the change in primary ad copy language from English to Marathi. Arm B (ad_188) had a lower cost per outcome compared to Arm A (ad_71), indicating that the Marathi version was more effective."
+  }
+}

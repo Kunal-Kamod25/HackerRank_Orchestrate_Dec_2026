@@ -1,0 +1,151 @@
+{
+  "case_id": "case_326",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1281,
+  "completion_tokens": 398,
+  "llm_latency_sec": 7.364,
+  "total_latency_sec": 7.37,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_326",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1240"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1240"
+        },
+        "spend_usd": 216.54,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.81,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 9.68,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 186
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1240"
+        },
+        "spend_usd": 216.54,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.81,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 8.2,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 183
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "Scheduling checklist",
+        "proposed_change": "Remove scheduling checklist from ad copy and add to CTA text.",
+        "reference": "00:04-00:07.8",
+        "reason": "Optimize for brevity and clarity, aligning with Fanout's scheduled-post preview wording requirement."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_58",
+          "ad_61"
+        ],
+        "varied": [
+          "copy",
+          "CTA text"
+        ],
+        "held_fixed": [
+          "image or video content"
+        ],
+        "decision_rule": "Compare cost per outcome between ad variants to ensure the lowest possible cost and test for further optimization."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_326",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-04-09, limit two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1240",
+        "detail": "US Eastern (Fanout/workspace_prompt): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "scope_1241",
+        "detail": "US Pacific (Fanout/workspace_prompt): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4582",
+        "detail": "ad_58 in scope_1240: qualifying outcomes=45."
+      },
+      {
+        "source_id": "secondary-report_2218",
+        "detail": "ad_58 in scope_1240: two_channel_publication_failure_rate 18/186 (9.68%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4584",
+        "detail": "ad_61 in scope_1240: qualifying outcomes=45."
+      },
+      {
+        "source_id": "secondary-report_2219",
+        "detail": "ad_61 in scope_1240: two_channel_publication_failure_rate 15/183 (8.2%, status=confirmed)."
+      }
+    ],
+    "rationale": "The existing ads are similar in structure but differ slightly in copy. A follow-up AB test will be proposed to determine which variant performs better in terms of cost per outcome, with a deadline set for April 15th."
+  }
+}

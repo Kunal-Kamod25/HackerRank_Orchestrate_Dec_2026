@@ -1,0 +1,172 @@
+{
+  "case_id": "case_332",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1390,
+  "completion_tokens": 548,
+  "llm_latency_sec": 9.868,
+  "total_latency_sec": 9.871,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_332",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1411"
+        },
+        "allocation_usd": 70
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1412"
+        },
+        "allocation_usd": 50
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1411"
+        },
+        "spend_usd": 464.12,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 3.03,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 132
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1412"
+        },
+        "spend_usd": 464.12,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.45,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.26,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 380
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Add a call-to-action (CTA) encouraging immediate download, e.g., 'Download now'",
+        "reference": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+        "reason": "Improve click-through rate"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "visual",
+        "proposed_change": "Replace the current visual with one that highlights the benefits of AI infrastructure more explicitly (e.g., 'Transform your business with NVIDIA DGX')",
+        "reference": "The image shows a row of black servers with tan panels lining up against each other in a server room. The servers appear to be part of a large data center, poss",
+        "reason": "Improve engagement and guide download rate"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_46",
+          "ad_47"
+        ],
+        "varied": [
+          "copy, visual, and CTA"
+        ],
+        "held_fixed": [
+          "creative elements, other details remain unchanged"
+        ],
+        "decision_rule": "Primary metric (Cost per unique confirmed AI factory guide download) improvement with explicit benefits highlighted"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_332",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-08-19, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1411",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_1412",
+        "detail": "West Coast (Facebook/facebook_feed): eligible=1, cap=$85.0."
+      },
+      {
+        "source_id": "outcome-report_5068",
+        "detail": "ad_46 in scope_1411: qualifying outcomes=96."
+      },
+      {
+        "source_id": "secondary-report_2427",
+        "detail": "ad_46 in scope_1411: failed_guide_delivery_rate 4/132 (3.03%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_546",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5070",
+        "detail": "ad_47 in scope_1412: qualifying outcomes=72."
+      },
+      {
+        "source_id": "secondary-report_2428",
+        "detail": "ad_47 in scope_1412: failed_guide_delivery_rate 20/380 (5.26%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_547",
+        "detail": "Current signed spend clearance for this placement."
+      }
+    ],
+    "rationale": "The current allocation of $70 for ad_46 and $50 for ad_47 is within the budget. A follow-up test will be proposed to further improve engagement by adding a CTA encouraging immediate download and highlighting explicit benefits in the visual. The estimated cost for this test is $105, fitting within the remaining budget of $120 and the deadline set for August 22nd."
+  }
+}

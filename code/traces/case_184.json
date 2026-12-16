@@ -1,0 +1,171 @@
+{
+  "case_id": "case_184",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8323,
+  "completion_tokens": 1536,
+  "llm_latency_sec": 2.142,
+  "total_latency_sec": 27.771,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_184",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 16.67,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.71,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 17.36,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 105,
+          "denominator": 605
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Open with 'Could the Kangoo E-Tech electric work for your next route? Get a closer look at'",
+        "reference": "ad_75",
+        "reason": "The control arm (ad_75) performed better in terms of CPO and attended test drives.",
+        "source_id": "ad_75"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "cta",
+        "proposed_change": "Change 'Ask a participating dealer to book' to 'Run a small fleet? Book'",
+        "reference": "ad_169",
+        "reason": "The treatment arm (ad_169) performed better in terms of CPO and attended test drives.",
+        "source_id": "ad_169"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_184",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Renault control in Greater London. The caption opens with “Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Renault control ran on Instagram feed in Greater London on 2025-07-19."
+        ],
+        "finding": "arm_01 (ad_75) spent $734.34, 72 outcomes (CPO $10.2), secondary 16.67% (meets_limit=True); arm_02 (ad_169) spent $734.34, 156 outcomes (CPO $4.71), secondary 17.36% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_184",
+        "detail": "Objective cost_per_outcome, budget $155, cutoff 2026-04-25, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_196",
+        "detail": "Greater London (Instagram/instagram_feed): eligible=1, cap=$155.0."
+      },
+      {
+        "source_id": "scope_197",
+        "detail": "West Midlands (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1312",
+        "detail": "ad_75 in scope_196: qualifying outcomes=72."
+      },
+      {
+        "source_id": "secondary-report_721",
+        "detail": "ad_75 in scope_196: dealer_no_show_rate 80/480 (16.67%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1314",
+        "detail": "ad_169 in scope_196: qualifying outcomes=156."
+      },
+      {
+        "source_id": "secondary-report_722",
+        "detail": "ad_169 in scope_196: dealer_no_show_rate 105/605 (17.36%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_184",
+        "detail": "Completed A/B comparison reported 2025-07-28."
+      },
+      {
+        "source_id": "ad_75",
+        "detail": "The control arm (ad_75) performed better in terms of CPO and attended test drives."
+      },
+      {
+        "source_id": "ad_169",
+        "detail": "The treatment arm (ad_169) performed better in terms of CPO and attended test drives."
+      }
+    ],
+    "rationale": "The campaign allocated $155 to scope_196 (Greater London) for the ad_169 creative edit, which showed a 4.71 cost per outcome (attended eligible test drive) with a dealer no-show rate of 17.36%, meeting the qualifying threshold of less than or equal to 18%. This allocation credits the single creative edit as the reason for improved performance in attended Kangoo E-Tech test drives."
+  }
+}

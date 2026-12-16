@@ -1,0 +1,196 @@
+{
+  "case_id": "case_611",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1211,
+  "completion_tokens": 137,
+  "llm_latency_sec": 3.26,
+  "total_latency_sec": 3.264,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_611",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.71,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 10.34,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 116
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.19,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 9.52,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 336
+        }
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1059"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.75,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 9.84,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 244
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1059"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.1,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 9.41,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 340
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_611",
+        "detail": "Objective cost_per_outcome, budget $125, cutoff 2026-10-09, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1058",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_1059",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$0.0."
+      },
+      {
+        "source_id": "scope_1060",
+        "detail": "West Coast (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4049",
+        "detail": "ad_135 in scope_1058: qualifying outcomes=80."
+      },
+      {
+        "source_id": "secondary-report_1995",
+        "detail": "ad_135 in scope_1058: first_exercise_test_failure_rate 12/116 (10.34%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4051",
+        "detail": "ad_136 in scope_1058: qualifying outcomes=48."
+      },
+      {
+        "source_id": "secondary-report_1996",
+        "detail": "ad_136 in scope_1058: first_exercise_test_failure_rate 32/336 (9.52%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4053",
+        "detail": "ad_135 in scope_1059: qualifying outcomes=44."
+      },
+      {
+        "source_id": "secondary-report_1997",
+        "detail": "ad_135 in scope_1059: first_exercise_test_failure_rate 24/244 (9.84%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4055",
+        "detail": "ad_136 in scope_1059: qualifying outcomes=96."
+      },
+      {
+        "source_id": "secondary-report_1998",
+        "detail": "ad_136 in scope_1059: first_exercise_test_failure_rate 32/340 (9.41%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_136@scope_1058 has the lowest cost per outcome ($6.19) for the qualifying first_exercise_test_failure_rate of 9.52%, which meets the requirement. Ad_135@scope_1058 and scope_1059 are ineligible due to their higher costs, and ad_135@scope_1060 is excluded as it's not eligible. The most efficient delivery for qualifying outcomes is provided by ad_136@scope_1058."
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "case_id": "case_325",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-23",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1037,
+  "completion_tokens": 128,
+  "llm_latency_sec": 2.667,
+  "total_latency_sec": 2.673,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_325",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1238"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1238"
+        },
+        "spend_usd": 291.36,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.86,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 4.08,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 98
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1238"
+        },
+        "spend_usd": 291.36,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 6.12,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 147
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_325",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-08-23, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1237",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_1238",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_1239",
+        "detail": "West Coast (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4573",
+        "detail": "ad_46 in scope_1238: qualifying outcomes=60."
+      },
+      {
+        "source_id": "secondary-report_2215",
+        "detail": "ad_46 in scope_1238: failed_guide_delivery_rate 4/98 (4.08%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4575",
+        "detail": "ad_47 in scope_1238: qualifying outcomes=48."
+      },
+      {
+        "source_id": "secondary-report_2216",
+        "detail": "ad_47 in scope_1238: failed_guide_delivery_rate 9/147 (6.12%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_46@scope_1238 is the only eligible ad that delivered confirmed AI factory guide downloads. It spent $291.36 for 60 deliveries at a cost per outcome of $4.86, meeting the client's primary metric requirement. Ad_47@scope_1239 and ad_46@scope_1237 are ineligible or have no data available. The budget is fully allocated to ad_46@scope_1238."
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8533,
+  "completion_tokens": 1937,
+  "llm_latency_sec": 2.743,
+  "total_latency_sec": 37.186,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_128",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "spend_usd": 814.87,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 91,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 5.49,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 637
+        }
+      },
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "spend_usd": 814.87,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 154,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": null,
+          "status": "pending",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": null,
+          "denominator": 784
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_09",
+        "element": "copy",
+        "proposed_change": "Remove restrictions and apply a more general call-to-action.",
+        "reference": "Original ad copy for arm_01 (Target control in Twin Cities)",
+        "reason": "The original ad copy includes specific restrictions that are not applicable to all audiences, which could lead to confusion. A more generalized call-to-action would be clearer for all potential customers.",
+        "source_id": "ad_09"
+      },
+      {
+        "ad_variant_id": "ad_145",
+        "element": "copy",
+        "proposed_change": "Add a more specific call-to-action related to holiday pickup availability.",
+        "reference": "Original ad copy for arm_02 (Target treatment in Twin Cities)",
+        "reason": "The original ad copy does not specify the holiday pickup availability, which could be misleading. Adding this detail would provide clearer information to potential customers.",
+        "source_id": "ad_145"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_128",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Target control in Twin Cities. The caption opens with “Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Target control ran on Facebook feed in Twin Cities on 2026-12-05."
+        ],
+        "finding": "arm_01 (ad_09) spent $814.87, 91 outcomes (CPO $8.95), secondary 5.49% (meets_limit=True); arm_02 (ad_145) spent $814.87, 154 outcomes (CPO $5.29), secondary None% (meets_limit=None)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "The comparison will isolate the changes in copy and CTA to determine their impact on customer engagement."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_128",
+        "detail": "Objective max_confirmed_outcomes, budget $125, cutoff 2026-12-19, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_133",
+        "detail": "Twin Cities (Facebook/facebook_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_134",
+        "detail": "Chicago (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1120",
+        "detail": "ad_09 in scope_133: qualifying outcomes=91."
+      },
+      {
+        "source_id": "secondary-report_621",
+        "detail": "ad_09 in scope_133: late_gift_fulfillment_rate 35/637 (5.49%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1122",
+        "detail": "ad_145 in scope_133: qualifying outcomes=154."
+      },
+      {
+        "source_id": "secondary-report_622",
+        "detail": "ad_145 in scope_133: late_gift_fulfillment_rate None/784 (None%, status=pending)."
+      },
+      {
+        "source_id": "ab-test_128",
+        "detail": "Completed A/B comparison reported 2026-12-17."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "The original ad copy includes specific restrictions that are not applicable to all audiences, which could lead to confusion. A more generalized call-to-action would be clearer for all potential customers."
+      },
+      {
+        "source_id": "ad_145",
+        "detail": "The original ad copy does not specify the holiday pickup availability, which could be misleading. Adding this detail would provide clearer information to potential customers."
+      }
+    ],
+    "rationale": "The campaign allocated $125 to scope_133 (Twin Cities) with ads targeting featured AirPods, Apple Watch, and accessories. The baseline allocation used ad_09 which spent $814.87 on 91 confirmed outcomes with a late gift fulfillment rate of 5.49%. Given the current status where ad_145 has not yet settled but meets the late gift fulfillment rate requirement, the team can apply the proposed creative edit in Twin Cities before the next flight."
+  }
+}

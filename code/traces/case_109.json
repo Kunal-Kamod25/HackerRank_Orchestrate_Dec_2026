@@ -1,0 +1,155 @@
+{
+  "case_id": "case_109",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1270,
+  "completion_tokens": 397,
+  "llm_latency_sec": 7.412,
+  "total_latency_sec": 7.416,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_109",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "allocation_usd": 67
+      }
+    ],
+    "unallocated_budget_usd": 68,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 271.52,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 10.32,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 378
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 322.44,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 10.11,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 356
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "Schedule a test post",
+        "proposed_change": "Replace with 'Confirm the scheduled post on your calendar'",
+        "reason": "To improve clarity and reduce ambiguity in scheduling instructions."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_58",
+          "ad_61"
+        ],
+        "varied": [
+          "copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "visual",
+          "two_channel_publication_failure_rate"
+        ],
+        "decision_rule": "Primary metric (Cost per first confirmed cross-post) improvement with visual and CTA changes."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_109",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-04-07, limit two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_366",
+        "detail": "US Eastern (Fanout/publishing_checklist): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_367",
+        "detail": "US Pacific (Fanout/publishing_checklist): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1762",
+        "detail": "ad_58 in scope_366: qualifying outcomes=0."
+      },
+      {
+        "source_id": "secondary-report_940",
+        "detail": "ad_58 in scope_366: two_channel_publication_failure_rate 39/378 (10.32%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1760",
+        "detail": "ad_61 in scope_366: qualifying outcomes=44."
+      },
+      {
+        "source_id": "secondary-report_941",
+        "detail": "ad_61 in scope_366: two_channel_publication_failure_rate 36/356 (10.11%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_79",
+        "detail": "Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "The current baseline allocation shows ad_61 outperforms ad_58 in terms of cost per confirmed cross-post, with a slight improvement in the copy and CTA elements while keeping the visual and two-channel publication failure rate constant. A follow-up test is proposed to further refine these changes for better performance."
+  }
+}

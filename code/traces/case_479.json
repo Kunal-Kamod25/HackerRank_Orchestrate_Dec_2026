@@ -1,0 +1,174 @@
+{
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8546,
+  "completion_tokens": 1772,
+  "llm_latency_sec": 2.743,
+  "total_latency_sec": 30.461,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_479",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "spend_usd": 1109.88,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 9.32,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 472
+        }
+      },
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "spend_usd": 1109.88,
+        "qualifying_outcomes": 189,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.87,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 8.74,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 618
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Added an opening line to the existing ad copy. The caption opens with “See how the clip sits around your ear.”",
+        "reference": "ad_181",
+        "reason": "To align with the proposed creative edit in California, which adds a new opening line.",
+        "source_id": "ad_181"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_479",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the JBL control in California. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.” The button reads “Shop now”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The JBL control ran on Instagram feed in California on 2026-05-10."
+        ],
+        "finding": "arm_01 (ad_117) spent $1109.88, 108 outcomes (CPO $10.28), secondary 9.32% (meets_limit=True); arm_02 (ad_181) spent $1109.88, 189 outcomes (CPO $5.87), secondary 8.74% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "audience eligibility, platform and placement, delivery dates, media asset, offer, original branding"
+        ],
+        "decision_rule": "The comparison isolates a single element (copy) change."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_479",
+        "detail": "Objective cost_per_outcome, budget $150, cutoff 2026-07-17, limit eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_227",
+        "detail": "California (Instagram/instagram_feed): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "scope_228",
+        "detail": "Florida (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1406",
+        "detail": "ad_117 in scope_227: qualifying outcomes=108."
+      },
+      {
+        "source_id": "secondary-report_770",
+        "detail": "ad_117 in scope_227: eligible_soundgear_clips_return_rate 44/472 (9.32%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1408",
+        "detail": "ad_181 in scope_227: qualifying outcomes=189."
+      },
+      {
+        "source_id": "secondary-report_771",
+        "detail": "ad_181 in scope_227: eligible_soundgear_clips_return_rate 54/618 (8.74%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_479",
+        "detail": "Completed A/B comparison reported 2026-05-19."
+      },
+      {
+        "source_id": "ad_181",
+        "detail": "To align with the proposed creative edit in California, which adds a new opening line."
+      }
+    ],
+    "rationale": "The campaign allocated $150 across ads targeting California for JBL Soundgear Clips orders, focusing on cost per retained order. The baseline allocation was ad_181 (video) in scope 227 ($150). Based on the A/B test results, ad_181 had a lower cost per outcome at $5.87 compared to ad_117 at $10.28, meeting the qualifying outcome of an eligible Soundgear Clips return rate below 10%. Therefore, it was decided to allocate the full budget to ad_181 for California before considering any changes or applying the proposed creative edit in other regions."
+  }
+}

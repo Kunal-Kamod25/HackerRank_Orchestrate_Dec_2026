@@ -1,0 +1,126 @@
+{
+  "case_id": "case_176",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1333,
+  "completion_tokens": 120,
+  "llm_latency_sec": 2.624,
+  "total_latency_sec": 2.628,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_176",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "spend_usd": 1205.36,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 7.69,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 507
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "spend_usd": 1205.36,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.43,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 7.94,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 693
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_176",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-03-28, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1154",
+        "detail": "California (Facebook/facebook_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_1155",
+        "detail": "Texas (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4331",
+        "detail": "ad_41 in scope_1154: qualifying outcomes=195."
+      },
+      {
+        "source_id": "secondary-report_2116",
+        "detail": "ad_41 in scope_1154: eligible_fold8_return_rate 39/507 (7.69%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4333",
+        "detail": "ad_42 in scope_1154: qualifying outcomes=143."
+      },
+      {
+        "source_id": "secondary-report_2117",
+        "detail": "ad_42 in scope_1154: eligible_fold8_return_rate 55/693 (7.94%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_41 in scope_1154 is the most effective with a cost per outcome of 6.18 and an eligible fold8 return rate of 7.69%, meeting the target engagement threshold. Ad_42 in scope_1154 also performs well but has a higher cost per outcome. Pixel ads are not included as they are ineligible. The special rules hold all budget to ensure full utilization of $160 for the most effective ad."
+  }
+}

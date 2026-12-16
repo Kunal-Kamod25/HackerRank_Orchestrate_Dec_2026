@@ -1,0 +1,185 @@
+{
+  "case_id": "case_86",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 10849,
+  "completion_tokens": 1845,
+  "llm_latency_sec": 3.311,
+  "total_latency_sec": 32.364,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_86",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 101,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 6.52,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 368
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 7.41,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_209",
+        "element": "visual",
+        "proposed_change": "No change to visual element",
+        "reference": "Frame 1: Woman holding a chocolate bar (0.01, 0.6, 0.16, 0.83)",
+        "reason": "The currently approved cue is already aligned with the context and no changes are proposed for this creative."
+      },
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "No change to copy element",
+        "reference": "Salted Caramel or Affogato? Take your pick. New HERSHEY’S Creme Bars, available now.",
+        "reason": "The currently approved cue is already aligned with the context and no changes are proposed for this creative."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_86",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_209) spent $791.44, 75 outcomes (CPO $10.55), secondary 7.41% (meets_limit=True); arm_02 (ad_208) spent $791.44, 101 outcomes (CPO $7.84), secondary 6.52% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy",
+          "visual"
+        ],
+        "held_fixed": [
+          "eligible audience, placement, delivery dates, offer, destination"
+        ],
+        "decision_rule": "plain-English switch rule with primary metric and secondary limit"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_86",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-05-07, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1106",
+        "detail": "Northeast (YouTube/youtube_in_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_1107",
+        "detail": "Midwest (YouTube/youtube_in_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5250",
+        "detail": "ad_208 in scope_1106: qualifying outcomes=101."
+      },
+      {
+        "source_id": "secondary-report_2059",
+        "detail": "ad_208 in scope_1106: featured_bar_substitution_rate 24/368 (6.52%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_867",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "outcome-report_5251",
+        "detail": "ad_209 in scope_1106: qualifying outcomes=75."
+      },
+      {
+        "source_id": "secondary-report_2060",
+        "detail": "ad_209 in scope_1106: featured_bar_substitution_rate 32/432 (7.41%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_868",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_86",
+        "detail": "Completed A/B comparison reported 2026-05-06."
+      }
+    ],
+    "rationale": "The campaign allocation for the featured Salted Caramel and Affogato Hershey’s Creme Bars was $160 across Northeast delivery zones. The baseline ad (ad_208) had a cost per outcome of $7.84, meeting the qualifying outcome of having a substitution rate less than or equal to 10%. The alternative ad (ad_209) had a slightly higher cost per outcome at $10.55 but also met the qualification criteria. Given that both ads are live and performing within budget constraints, the Northeast retail partner can proceed with one of these ads for future placements. A follow-up A/B test could be conducted to further optimize performance by testing different video segments or ad copy variations while keeping other elements constant."
+  }
+}

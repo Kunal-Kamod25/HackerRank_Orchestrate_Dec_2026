@@ -1,0 +1,167 @@
+{
+  "case_id": "case_588",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 9361,
+  "completion_tokens": 1620,
+  "llm_latency_sec": 2.621,
+  "total_latency_sec": 31.229,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_588",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 7.02,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 399
+        }
+      },
+      {
+        "ad_variant_id": "ad_218",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.51,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 7.14,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 23,
+          "denominator": 322
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_218",
+        "element": "visual",
+        "proposed_change": "Change to show a single white Nike Air Max shoe with blue accents, facing to the right side of the frame, showcasing its design and feat",
+        "reference": "The image shows a single black Nike shoe against a white background. The shoe is positioned in profile with its toes pointing towards the top left corner of the frame.",
+        "reason": "Preserves the approved SKU presentation while making a visual change that aligns with the current ad copy and CTA. The existing image is black and does not match the approved SKU.",
+        "source_id": "ad_218"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_588",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_218) spent $518.14, 69 outcomes (CPO $7.51), secondary 7.14% (meets_limit=True); arm_02 (ad_219) spent $518.14, 93 outcomes (CPO $5.57), secondary 7.02% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_588",
+        "detail": "Objective cost_per_outcome, budget $125, cutoff 2026-09-25, limit eligible_air_monarch_iv_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1353",
+        "detail": "California (Google Ads/google_display): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_1354",
+        "detail": "New York (Google Ads/google_display): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5272",
+        "detail": "ad_219 in scope_1353: qualifying outcomes=93."
+      },
+      {
+        "source_id": "secondary-report_2350",
+        "detail": "ad_219 in scope_1353: eligible_air_monarch_iv_return_rate 28/399 (7.02%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_933",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "outcome-report_5273",
+        "detail": "ad_218 in scope_1353: qualifying outcomes=69."
+      },
+      {
+        "source_id": "secondary-report_2351",
+        "detail": "ad_218 in scope_1353: eligible_air_monarch_iv_return_rate 23/322 (7.14%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_934",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "ab-test_588",
+        "detail": "Completed A/B comparison reported 2026-09-24."
+      },
+      {
+        "source_id": "ad_218",
+        "detail": "Preserves the approved SKU presentation while making a visual change that aligns with the current ad copy and CTA. The existing image is black and does not match the approved SKU."
+      }
+    ],
+    "rationale": "In the campaign allocation decision for Nike Air Monarch IV shoes, $125 was allocated to scope_1353 (California), where ad_219 performed better with a cost per outcome of $5.57 against an expected return rate of 7.02%. The baseline allocation remains unchanged at $125 for California and no budget is set for New York. The next step involves proposing one follow-up A/B test on the rollout-ready creative to further optimize performance while keeping the current audience, placement, offer, destination, and CTA fixed."
+  }
+}

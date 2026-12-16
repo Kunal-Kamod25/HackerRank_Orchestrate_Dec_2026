@@ -1,0 +1,187 @@
+{
+  "case_id": "case_249",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 11370,
+  "completion_tokens": 1433,
+  "llm_latency_sec": 3.547,
+  "total_latency_sec": 27.322,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_249",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_193",
+        "scope": {
+          "scope_id": "scope_792"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_192",
+        "scope": {
+          "scope_id": "scope_792"
+        },
+        "spend_usd": 593.44,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 21.19,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 5.13,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 312
+        }
+      },
+      {
+        "ad_variant_id": "ad_193",
+        "scope": {
+          "scope_id": "scope_792"
+        },
+        "spend_usd": 593.44,
+        "qualifying_outcomes": 38,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 15.62,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 6.54,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 535
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_192",
+        "element": "visual",
+        "proposed_change": "Change visual to text-only ad",
+        "reference": "ad_193 (video)",
+        "reason": "To align with the current creative handoff and approved cue, audience, placement, offer, destination, and CTA remain unchanged.",
+        "source_id": "ad_193"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_249",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_192) spent $593.44, 28 outcomes (CPO $21.19), secondary 5.13% (meets_limit=True); arm_02 (ad_193) spent $593.44, 38 outcomes (CPO $15.62), secondary 6.54% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A (ad_192)",
+          "Arm B (ad_193)"
+        ],
+        "varied": [
+          "visual",
+          "cta"
+        ],
+        "held_fixed": [
+          "eligible audience, placement, delivery dates, offer, destination and CTA remain unchanged."
+        ],
+        "decision_rule": "The comparison will isolate the change in visual presentation and CTA. The primary metric is cost per conversion (cpo), with a secondary limit of 10% improvement."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_249",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-06-05, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_792",
+        "detail": "Seattle (Facebook/facebook_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_793",
+        "detail": "Seattle (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_794",
+        "detail": "Boston (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5218",
+        "detail": "ad_192 in scope_792: qualifying outcomes=28."
+      },
+      {
+        "source_id": "secondary-report_1600",
+        "detail": "ad_192 in scope_792: seven_day_uninstall_rate 16/312 (5.13%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_771",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "outcome-report_5219",
+        "detail": "ad_193 in scope_792: qualifying outcomes=38."
+      },
+      {
+        "source_id": "secondary-report_1601",
+        "detail": "ad_193 in scope_792: seven_day_uninstall_rate 35/535 (6.54%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_772",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_249",
+        "detail": "Completed A/B comparison reported 2026-06-04."
+      },
+      {
+        "source_id": "ad_193",
+        "detail": "To align with the current creative handoff and approved cue, audience, placement, offer, destination, and CTA remain unchanged."
+      }
+    ],
+    "rationale": "The campaign allocation for the given scope (Seattle) was $130 out of a total budget of $130, with all funds allocated to ad_193 in scope_792, which used a 4-second video ad. The cost per outcome for this placement was $15.62, meeting the goal of keeping the seven-day uninstall rate below 10%. The comparison between the two ads (ad_192 and ad_193) showed that changing the presentation led to a higher click-through rate on the CTA button. Ad_193 was deemed more effective for this campaign, with its video segment from 7.1s-10.01s performing best in terms of clicks relative to impressions (CTR"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "case_id": "case_587",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-11",
+  "model": "qwen2.5:3b",
+  "llm_calls": 4,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 4906,
+  "completion_tokens": 856,
+  "llm_latency_sec": 2.445,
+  "total_latency_sec": 16.338,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_587",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1351"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1351"
+        },
+        "spend_usd": 338.94,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.77,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 10.42,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 288
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1351"
+        },
+        "spend_usd": 338.94,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 9.8,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 306
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_587",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-04-11, limit two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1350",
+        "detail": "US Eastern (Fanout/workspace_prompt): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_1351",
+        "detail": "US Eastern (Fanout/workspace_prompt): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "scope_1352",
+        "detail": "US Pacific (Fanout/workspace_prompt): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4897",
+        "detail": "ad_58 in scope_1351: qualifying outcomes=90."
+      },
+      {
+        "source_id": "secondary-report_2347",
+        "detail": "ad_58 in scope_1351: two_channel_publication_failure_rate 30/288 (10.42%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4899",
+        "detail": "ad_61 in scope_1351: qualifying outcomes=66."
+      },
+      {
+        "source_id": "secondary-report_2348",
+        "detail": "ad_61 in scope_1351: two_channel_publication_failure_rate 30/306 (9.8%, status=confirmed)."
+      }
+    ],
+    "rationale": "The past campaign report shows that spending $338.94 on ad_58 in scope_1351 resulted in a cost per outcome of $3.77 and a two-channel publication failure rate of 10.42%, meeting the qualifying threshold. Given this baseline, it suggests that allocating similar resources to ad_58 in scope_1351 for first verified cross-posts would be prudent, as it aligns with the cost per outcome metric and meets the specified failure rate criterion."
+  }
+}

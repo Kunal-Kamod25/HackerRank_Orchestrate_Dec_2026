@@ -1,0 +1,174 @@
+{
+  "case_id": "case_37",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1049,
+  "completion_tokens": 71,
+  "llm_latency_sec": 1.469,
+  "total_latency_sec": 1.472,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_37",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "allocation_usd": 65
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_656"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 30,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "spend_usd": 1045,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.79,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 7.91,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 88,
+          "denominator": 1112
+        }
+      },
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "spend_usd": 1045,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.88,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 5.88,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 561
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_656"
+        },
+        "spend_usd": 1110.34,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 20.19,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 6.25,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 352
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_37",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-10-15, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_655",
+        "detail": "Colorado (Facebook/facebook_feed): eligible=1, cap=$65.0."
+      },
+      {
+        "source_id": "scope_656",
+        "detail": "Texas (Facebook/facebook_feed): eligible=1, cap=$35.0."
+      },
+      {
+        "source_id": "outcome-report_2768",
+        "detail": "ad_98 in scope_655: qualifying outcomes=154."
+      },
+      {
+        "source_id": "secondary-report_1383",
+        "detail": "ad_98 in scope_655: seven_day_uninstall_rate 88/1112 (7.91%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_131",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "outcome-report_2770",
+        "detail": "ad_97 in scope_655: qualifying outcomes=88."
+      },
+      {
+        "source_id": "secondary-report_1384",
+        "detail": "ad_97 in scope_655: seven_day_uninstall_rate 33/561 (5.88%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_132",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "outcome-report_2772",
+        "detail": "ad_98 in scope_656: qualifying outcomes=55."
+      },
+      {
+        "source_id": "secondary-report_1385",
+        "detail": "ad_98 in scope_656: seven_day_uninstall_rate 22/352 (6.25%, status=confirmed)."
+      }
+    ],
+    "rationale": "ad_98 in scope_655 has the lowest cost per outcome ($6.79) for fulfilled first app orders (154 out of 1112 users), meeting the seven-day uninstall rate threshold and aligning with the primary metric requirement."
+  }
+}

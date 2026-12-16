@@ -1,0 +1,126 @@
+{
+  "case_id": "case_548",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 935,
+  "completion_tokens": 87,
+  "llm_latency_sec": 2.501,
+  "total_latency_sec": 2.507,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_548",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_609"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_609"
+        },
+        "spend_usd": 638.8,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 7.29,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_609"
+        },
+        "spend_usd": 638.8,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.32,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 7.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 1000
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_548",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-02-06, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_609",
+        "detail": "Northeast (Instagram/instagram_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_610",
+        "detail": "Singapore (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2604",
+        "detail": "ad_113 in scope_609: qualifying outcomes=180."
+      },
+      {
+        "source_id": "secondary-report_1311",
+        "detail": "ad_113 in scope_609: post_publish_verification_failure_rate 35/480 (7.29%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2606",
+        "detail": "ad_114 in scope_609: qualifying outcomes=120."
+      },
+      {
+        "source_id": "secondary-report_1312",
+        "detail": "ad_114 in scope_609: post_publish_verification_failure_rate 70/1000 (7.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, allocate $145 to ad_114@scope_609 as it has a lower post-publish verification failure rate (7.0%) compared to ad_113@scope_609 (7.29%), aligning better with the qualifying outcome of one first project published per builder."
+  }
+}

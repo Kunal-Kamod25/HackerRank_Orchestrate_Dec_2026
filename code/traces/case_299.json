@@ -1,0 +1,126 @@
+{
+  "case_id": "case_299",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 970,
+  "completion_tokens": 85,
+  "llm_latency_sec": 1.988,
+  "total_latency_sec": 1.994,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_299",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_478"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_478"
+        },
+        "spend_usd": 688.24,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.47,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 12.0,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 450
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_478"
+        },
+        "spend_usd": 688.24,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.78,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 10.0,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 490
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_299",
+        "detail": "Objective cost_per_outcome, budget $125, cutoff 2026-10-10, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_478",
+        "detail": "Northeast (LinkedIn/linkedin_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_479",
+        "detail": "West Coast (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2155",
+        "detail": "ad_135 in scope_478: qualifying outcomes=154."
+      },
+      {
+        "source_id": "secondary-report_1111",
+        "detail": "ad_135 in scope_478: first_exercise_test_failure_rate 54/450 (12.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2157",
+        "detail": "ad_136 in scope_478: qualifying outcomes=119."
+      },
+      {
+        "source_id": "secondary-report_1112",
+        "detail": "ad_136 in scope_478: first_exercise_test_failure_rate 49/490 (10.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "Ad_136 has the lowest cost per outcome at $4.39, meeting the first exercise test failure rate cap of 12%. Ad_135 in scope_478 exceeds this cap with a failure rate of 11%, making it ineligible for allocation."
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "case_id": "case_450",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1203,
+  "completion_tokens": 163,
+  "llm_latency_sec": 3.149,
+  "total_latency_sec": 3.153,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_450",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_933"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_932"
+        },
+        "spend_usd": 523.8,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.16,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 8.21,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 536
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_932"
+        },
+        "spend_usd": 523.8,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.64,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 7.14,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 420
+        }
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_933"
+        },
+        "spend_usd": 523.8,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 13.09,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 6.94,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_933"
+        },
+        "spend_usd": 523.8,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.99,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 8.33,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 420
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_450",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-05-08, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_932",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$0.0."
+      },
+      {
+        "source_id": "scope_933",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_934",
+        "detail": "Midwest (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_3656",
+        "detail": "ad_127 in scope_932: qualifying outcomes=85."
+      },
+      {
+        "source_id": "secondary-report_1808",
+        "detail": "ad_127 in scope_932: featured_bar_substitution_rate 44/536 (8.21%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3658",
+        "detail": "ad_128 in scope_932: qualifying outcomes=45."
+      },
+      {
+        "source_id": "secondary-report_1809",
+        "detail": "ad_128 in scope_932: featured_bar_substitution_rate 30/420 (7.14%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3660",
+        "detail": "ad_127 in scope_933: qualifying outcomes=40."
+      },
+      {
+        "source_id": "secondary-report_1810",
+        "detail": "ad_127 in scope_933: featured_bar_substitution_rate 25/360 (6.94%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3662",
+        "detail": "ad_128 in scope_933: qualifying outcomes=105."
+      },
+      {
+        "source_id": "secondary-report_1811",
+        "detail": "ad_128 in scope_933: featured_bar_substitution_rate 35/420 (8.33%, status=confirmed)."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_128@scope_933 with a cost per outcome of $4.99, which is the lowest among all ads in scope 933 and meets the featured bar substitution rate requirement. Ads in scope 934 are ineligible as they exceed the budget cap."
+  }
+}

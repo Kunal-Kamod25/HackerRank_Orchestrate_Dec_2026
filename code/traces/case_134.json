@@ -1,0 +1,159 @@
+{
+  "case_id": "case_134",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8372,
+  "completion_tokens": 1440,
+  "llm_latency_sec": 2.178,
+  "total_latency_sec": 28.526,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_134",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": 506.16,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.67,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 7.27,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 660
+        }
+      },
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": 506.16,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.37,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 6.54,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 642
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_148",
+        "element": "copy",
+        "proposed_change": "Replace the existing copy with 'Find a participating Secret Santa poster to start your gift claim.'",
+        "reference": "ad_21",
+        "reason": "The creative edit improved the confirmation rate of free-gift claims.",
+        "source_id": "ad_148"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Cadbury control in Greater London. The caption opens with “What if you could send a free gift, in secret, to someone special? Look out for a poster near you…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cadbury control ran on Facebook feed in Greater London on 2026-11-25."
+        ],
+        "finding": "arm_01 (ad_21) spent $506.16, 66 outcomes (CPO $7.67), secondary 7.27% (meets_limit=True); arm_02 (ad_148) spent $506.16, 150 outcomes (CPO $3.37), secondary 6.54% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_134",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-12-12, limit rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_142",
+        "detail": "Greater London (Facebook/facebook_feed): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "scope_143",
+        "detail": "West Midlands (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1148",
+        "detail": "ad_21 in scope_142: qualifying outcomes=66."
+      },
+      {
+        "source_id": "secondary-report_636",
+        "detail": "ad_21 in scope_142: rejected_eligible_area_claim_rate 48/660 (7.27%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1150",
+        "detail": "ad_148 in scope_142: qualifying outcomes=150."
+      },
+      {
+        "source_id": "secondary-report_637",
+        "detail": "ad_148 in scope_142: rejected_eligible_area_claim_rate 42/642 (6.54%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_134",
+        "detail": "Completed A/B comparison reported 2026-12-04."
+      },
+      {
+        "source_id": "ad_148",
+        "detail": "The creative edit improved the confirmation rate of free-gift claims."
+      }
+    ],
+    "rationale": "The campaign team allocated $135 to run ads targeting Greater London for the secret gift promotion. This creative edit of ad_148 resulted in a significant improvement in confirmed free-gift claims compared to the baseline, with a cost-per-outcome reduction from $7.67 to $3.37 per confirmed claim. The team can repeat this successful creative strategy in future campaigns targeting eligible areas where the rejected eligible area claim rate is 8% or less."
+  }
+}

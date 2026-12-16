@@ -1,0 +1,126 @@
+{
+  "case_id": "case_135",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 924,
+  "completion_tokens": 91,
+  "llm_latency_sec": 1.907,
+  "total_latency_sec": 1.911,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_135",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "spend_usd": 388.88,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.48,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 9.38,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 384
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "spend_usd": 388.88,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.72,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 9.3,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 344
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_135",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-04-09, limit two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_384",
+        "detail": "US Eastern (Fanout/composer_setup_prompt): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "scope_385",
+        "detail": "Sydney (Fanout/composer_setup_prompt): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1826",
+        "detail": "ad_58 in scope_384: qualifying outcomes=52."
+      },
+      {
+        "source_id": "secondary-report_967",
+        "detail": "ad_58 in scope_384: two_channel_publication_failure_rate 36/384 (9.38%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1825",
+        "detail": "ad_61 in scope_384: qualifying outcomes=68."
+      },
+      {
+        "source_id": "secondary-report_968",
+        "detail": "ad_61 in scope_384: two_channel_publication_failure_rate 32/344 (9.3%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the confirmed results, ad_61 in scope_384 has a lower cost per outcome ($5.72 vs $7.48), meeting the primary metric of Cost per first confirmed cross-post. The ineligible scope (scope_385) should not be considered as it is for Sydney and does not meet the campaign's time zone requirement."
+  }
+}

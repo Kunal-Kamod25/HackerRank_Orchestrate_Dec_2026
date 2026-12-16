@@ -1,0 +1,190 @@
+{
+  "case_id": "case_457",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1791,
+  "completion_tokens": 414,
+  "llm_latency_sec": 7.352,
+  "total_latency_sec": 7.357,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_457",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_167",
+        "scope": {
+          "scope_id": "scope_189"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_189"
+        },
+        "spend_usd": 352.23,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.34,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 9.17,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 327
+        }
+      },
+      {
+        "ad_variant_id": "ad_167",
+        "scope": {
+          "scope_id": "scope_189"
+        },
+        "spend_usd": 352.23,
+        "qualifying_outcomes": 81,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.35,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 8.41,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 321
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "caption",
+        "proposed_change": "Add 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence.",
+        "reference": "Visit the Panchvati parlour in Nashik for this campaign.",
+        "reason": "To align with the new campaign requirement and improve click-through rates.",
+        "source_id": "ad_167"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_457",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "arm_01 (ad_71) spent $352.23, 48 outcomes (CPO $7.34), secondary 9.17% (meets_limit=True); arm_02 (ad_167) spent $352.23, 81 outcomes (CPO $4.35), secondary 8.41% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption"
+        ],
+        "held_fixed": [
+          "offer and CTA, same media and original body copy, same market, channel"
+        ],
+        "decision_rule": "Primary metric (Cost per Outcome) improvement with a secondary limit condition."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_457",
+        "detail": "Objective cost_per_outcome, budget $150, cutoff 2026-05-22, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_189",
+        "detail": "Nashik (Facebook/facebook_feed): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "scope_190",
+        "detail": "Parbhani (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1290",
+        "detail": "ad_71 in scope_189: qualifying outcomes=48."
+      },
+      {
+        "source_id": "secondary-report_710",
+        "detail": "ad_71 in scope_189: invalid_campaign_code_rate 30/327 (9.17%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_705",
+        "detail": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image."
+      },
+      {
+        "source_id": "outcome-report_1292",
+        "detail": "ad_167 in scope_189: qualifying outcomes=81."
+      },
+      {
+        "source_id": "outcome-report_1294",
+        "detail": "ad_167 in scope_189: qualifying outcomes=81."
+      },
+      {
+        "source_id": "secondary-report_711",
+        "detail": "ad_167 in scope_189: invalid_campaign_code_rate 27/321 (8.41%, status=confirmed)."
+      },
+      {
+        "source_id": "secondary-report_712",
+        "detail": "ad_167 in scope_189: invalid_campaign_code_rate 27/321 (8.41%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_706",
+        "detail": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image."
+      },
+      {
+        "source_id": "ab-test_457",
+        "detail": "Completed A/B comparison reported 2026-05-22."
+      },
+      {
+        "source_id": "ad_167",
+        "detail": "To align with the new campaign requirement and improve click-through rates."
+      }
+    ],
+    "rationale": "The creative recommendation adds the specified caption to align with the new campaign requirement, improving click-through rates. The proposed A/B test will compare two arms: one with and one without the added caption, ensuring alignment with the original design controls while isolating the impact of the caption change on the primary metric."
+  }
+}

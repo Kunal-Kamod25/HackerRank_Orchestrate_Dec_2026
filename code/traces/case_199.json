@@ -1,0 +1,126 @@
+{
+  "case_id": "case_199",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 961,
+  "completion_tokens": 107,
+  "llm_latency_sec": 2.234,
+  "total_latency_sec": 2.237,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_199",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_419"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_419"
+        },
+        "spend_usd": 909.5,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3250.5,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percent",
+          "value": 5.34,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 786
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_419"
+        },
+        "spend_usd": 909.5,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 4290.5,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percent",
+          "value": 5.33,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 675
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_199",
+        "detail": "Objective net_value, budget $125, cutoff 2026-12-18, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_419",
+        "detail": "Northeast (Instagram/instagram_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_420",
+        "detail": "Toronto (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1948",
+        "detail": "ad_50 in scope_419: qualifying outcomes=160."
+      },
+      {
+        "source_id": "secondary-report_1021",
+        "detail": "ad_50 in scope_419: late_gift_delivery_rate 42/786 (5.34%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1947",
+        "detail": "ad_51 in scope_419: qualifying outcomes=200."
+      },
+      {
+        "source_id": "secondary-report_1022",
+        "detail": "ad_51 in scope_419: late_gift_delivery_rate 36/675 (5.33%, status=confirmed)."
+      }
+    ],
+    "rationale": "The campaign's best-performing ad (ad_51@scope_419) has a late_gift_delivery_rate of 5.33%, meeting the target of <=8%. The Northeast scope is fully allocated, leaving no budget for other scopes or ads. Pending options include reallocating from ineligible Toronto scope if needed."
+  }
+}

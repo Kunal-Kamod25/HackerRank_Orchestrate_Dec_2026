@@ -1,0 +1,159 @@
+{
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8030,
+  "completion_tokens": 1390,
+  "llm_latency_sec": 2.198,
+  "total_latency_sec": 25.114,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_166",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 99,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.61,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 8.8,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 99,
+          "denominator": 1125
+        }
+      },
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.67,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 8.54,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 738
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_179",
+        "element": "copy",
+        "proposed_change": "Change the copy to 'Run the required workflow before publishing your first project.'",
+        "reference": "ad_113",
+        "reason": "The proposed change improves clarity and aligns with the requirement of running the required workflow before publishing.",
+        "source_id": "ad_179"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_166",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Lovable control in Northeast. The caption opens with “Ready to share your first Lovable project? Verify that the required workflow works, then publish it and…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Lovable control ran on YouTube in feed in Northeast on 2025-12-03."
+        ],
+        "finding": "arm_01 (ad_113) spent $1050.3, 99 outcomes (CPO $10.61), secondary 8.8% (meets_limit=True); arm_02 (ad_179) spent $1050.3, 225 outcomes (CPO $4.67), secondary 8.54% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_166",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-02-07, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_223",
+        "detail": "Northeast (YouTube/youtube_in_feed): eligible=1, cap=$145.0."
+      },
+      {
+        "source_id": "scope_224",
+        "detail": "West Coast (YouTube/youtube_in_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1394",
+        "detail": "ad_113 in scope_223: qualifying outcomes=99."
+      },
+      {
+        "source_id": "secondary-report_764",
+        "detail": "ad_113 in scope_223: post_publish_verification_failure_rate 99/1125 (8.8%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1396",
+        "detail": "ad_179 in scope_223: qualifying outcomes=225."
+      },
+      {
+        "source_id": "secondary-report_765",
+        "detail": "ad_179 in scope_223: post_publish_verification_failure_rate 63/738 (8.54%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_166",
+        "detail": "Completed A/B comparison reported 2025-12-12."
+      },
+      {
+        "source_id": "ad_179",
+        "detail": "The proposed change improves clarity and aligns with the requirement of running the required workflow before publishing."
+      }
+    ],
+    "rationale": "The campaign team allocated $145 to a single creative edit for an ad targeting Northeast builders with the goal of reducing post-publish verification failure rates below 10%. This allocation was effective as it resulted in a cost per outcome (CPO) of $4.67, well below the baseline CPO of $10.61 and significantly lower than the overall campaign average. The ad's success is attributed to its clear instruction on running the required workflow before publishing, which improved verification rates."
+  }
+}

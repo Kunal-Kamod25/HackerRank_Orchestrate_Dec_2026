@@ -1,0 +1,173 @@
+{
+  "case_id": "case_515",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1400,
+  "completion_tokens": 561,
+  "llm_latency_sec": 10.279,
+  "total_latency_sec": 10.283,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_515",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1437"
+        },
+        "allocation_usd": 85
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1438"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1437"
+        },
+        "spend_usd": 531.88,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.11,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 8.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 300
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1438"
+        },
+        "spend_usd": 531.88,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.65,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 9.09,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 132
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Replace with 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.'",
+        "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+        "reason": "To address the client's concern about location errors, showing the correct parlour name first could reduce confusion."
+      },
+      {
+        "ad_variant_id": null,
+        "element": "visual",
+        "proposed_change": "Replace with 'The image shows a vibrant blue advertisement for Amul Ice Cream Parlour. The advertisement features an eye-catching blue background with white clouds scattered'",
+        "reference": "The image shows a vibrant advertisement for Amul Parlour, an Indian beauty parlor located in Mumbai, India. The ad features two women standing behind a counter",
+        "reason": "To align the imagery with the product being promoted (ice cream) and to match the new copy."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_71",
+          "ad_72"
+        ],
+        "varied": [
+          "copy",
+          "visual"
+        ],
+        "held_fixed": [
+          "invalid_campaign_code_rate_rate"
+        ],
+        "decision_rule": "Compare cost per outcome to determine which variant performs better."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_515",
+        "detail": "Objective cost_per_outcome, budget $150, cutoff 2026-05-19, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1437",
+        "detail": "Parbhani (Google Ads/google_display): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_1438",
+        "detail": "Nashik (Google Ads/google_display): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "outcome-report_5126",
+        "detail": "ad_72 in scope_1437: qualifying outcomes=104."
+      },
+      {
+        "source_id": "secondary-report_2456",
+        "detail": "ad_72 in scope_1437: invalid_campaign_code_rate 24/300 (8.0%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_598",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5128",
+        "detail": "ad_71 in scope_1438: qualifying outcomes=80."
+      },
+      {
+        "source_id": "secondary-report_2457",
+        "detail": "ad_71 in scope_1438: invalid_campaign_code_rate 12/132 (9.09%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_599",
+        "detail": "Current signed spend clearance for this placement."
+      }
+    ],
+    "rationale": "The current allocation is $85 for Parbhani and $65 for Nashik. The client has $150 left, so we can allocate the remaining budget to either ad_72 or ad_71. We propose a test with both ads to determine which performs better in terms of cost per outcome. The proposed test will be conducted within the deadline."
+  }
+}

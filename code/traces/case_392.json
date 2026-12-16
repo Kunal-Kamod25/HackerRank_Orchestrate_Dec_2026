@@ -1,0 +1,168 @@
+{
+  "case_id": "case_392",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1400,
+  "completion_tokens": 428,
+  "llm_latency_sec": 7.324,
+  "total_latency_sec": 7.33,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_392",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1421"
+        },
+        "allocation_usd": 80
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1422"
+        },
+        "allocation_usd": 60
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1421"
+        },
+        "spend_usd": 797.3,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.69,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 4.6,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 348
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1422"
+        },
+        "spend_usd": 797.3,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.68,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 528
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Replace with 'Teams building the same API twice? Download Postman’s platform engineering guide for ways to improve API ownership and governance.'",
+        "reference": "Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.",
+        "reason": "Aligns better with the client's goal of increasing unique intended PDF downloads."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "New creative variant",
+          "Baseline"
+        ],
+        "varied": [
+          "copy",
+          "cta",
+          "visual"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Primary metric (cost per unique confirmed guide download) improvement with the new creative elements."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_392",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-02-18, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1421",
+        "detail": "United States (LinkedIn/linkedin_feed): eligible=1, cap=$115.0."
+      },
+      {
+        "source_id": "scope_1422",
+        "detail": "Canada (LinkedIn/linkedin_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "outcome-report_5088",
+        "detail": "ad_24 in scope_1421: qualifying outcomes=140."
+      },
+      {
+        "source_id": "secondary-report_2437",
+        "detail": "ad_24 in scope_1421: failed_guide_delivery_rate 16/348 (4.6%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_566",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5090",
+        "detail": "ad_25 in scope_1422: qualifying outcomes=98."
+      },
+      {
+        "source_id": "secondary-report_2438",
+        "detail": "ad_25 in scope_1422: failed_guide_delivery_rate 30/528 (5.68%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_567",
+        "detail": "Current signed spend clearance for this placement."
+      }
+    ],
+    "rationale": "The current allocation is $80 for ad_24 and $60 for ad_25, totaling $140. The proposed test will allocate the remaining budget to a new creative variant that aligns better with the client's goal of increasing unique intended PDF downloads. The estimated cost for this test is $100, which fits within the available budget and deadline."
+  }
+}

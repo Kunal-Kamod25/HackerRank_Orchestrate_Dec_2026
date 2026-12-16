@@ -1,0 +1,146 @@
+{
+  "case_id": "case_640",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "qwen2.5:3b",
+  "llm_calls": 3,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 5625,
+  "completion_tokens": 961,
+  "llm_latency_sec": 7.157,
+  "total_latency_sec": 19.548,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_640",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_189",
+        "scope": {
+          "scope_id": "scope_1458"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1458"
+        },
+        "spend_usd": 706.79,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 9.09,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 660
+        }
+      },
+      {
+        "ad_variant_id": "ad_189",
+        "scope": {
+          "scope_id": "scope_1458"
+        },
+        "spend_usd": 706.79,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.61,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 9.09,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 77,
+          "denominator": 847
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_640",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Flipkart control in Hyderabad. The caption opens with “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your…” The button reads “Shop Now”. Arm B contains the change. Primary ad copy language from English to Telugu."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The Flipkart control ran on Instagram feed in Hyderabad on 2026-10-11."
+        ],
+        "finding": "arm_01 (ad_85) spent $706.79, 98 outcomes (CPO $7.21), secondary 9.09% (meets_limit=True); arm_02 (ad_189) spent $706.79, 196 outcomes (CPO $3.61), secondary 9.09% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_640",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-11-20, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1458",
+        "detail": "Hyderabad (Instagram/instagram_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_1459",
+        "detail": "Pune (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5188",
+        "detail": "ad_85 in scope_1458: qualifying outcomes=98."
+      },
+      {
+        "source_id": "secondary-report_2487",
+        "detail": "ad_85 in scope_1458: first_order_delivery_failure_rate 60/660 (9.09%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_5190",
+        "detail": "ad_189 in scope_1458: qualifying outcomes=196."
+      },
+      {
+        "source_id": "secondary-report_2488",
+        "detail": "ad_189 in scope_1458: first_order_delivery_failure_rate 77/847 (9.09%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_640",
+        "detail": "Completed A/B comparison reported 2026-10-20."
+      }
+    ],
+    "rationale": "The Telugu version of the ad ('ad_189@scope_1458') performed better with a lower cost per outcome (CPO) in Hyderabad compared to the English version ('ad_85@scope_1458'), resulting in a 3.61 CPO vs 7.21 CPO, indicating that translation improved first-order delivery success."
+  }
+}

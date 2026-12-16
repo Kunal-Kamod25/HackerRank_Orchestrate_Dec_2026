@@ -1,0 +1,167 @@
+{
+  "case_id": "case_316",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1060,
+  "completion_tokens": 120,
+  "llm_latency_sec": 2.568,
+  "total_latency_sec": 2.575,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_316",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_843"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_840"
+        },
+        "spend_usd": 269.55,
+        "qualifying_outcomes": 115,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.34,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 6.35,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 315
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_841"
+        },
+        "spend_usd": 269.55,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.59,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.56,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 450
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_843"
+        },
+        "spend_usd": 269.55,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 500
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_316",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-02-21, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_840",
+        "detail": "United States (Facebook/facebook_feed): eligible=1, cap=$0.0."
+      },
+      {
+        "source_id": "scope_841",
+        "detail": "United States (Facebook/facebook_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_842",
+        "detail": "Canada (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_843",
+        "detail": "Canada (Facebook/facebook_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "outcome-report_3373",
+        "detail": "ad_24 in scope_840: qualifying outcomes=115."
+      },
+      {
+        "source_id": "secondary-report_1673",
+        "detail": "ad_24 in scope_840: failed_guide_delivery_rate 20/315 (6.35%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3375",
+        "detail": "ad_24 in scope_841: qualifying outcomes=75."
+      },
+      {
+        "source_id": "secondary-report_1674",
+        "detail": "ad_24 in scope_841: failed_guide_delivery_rate 25/450 (5.56%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3379",
+        "detail": "ad_25 in scope_843: qualifying outcomes=105."
+      },
+      {
+        "source_id": "secondary-report_1676",
+        "detail": "ad_25 in scope_843: failed_guide_delivery_rate 25/500 (5.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_24@scope_841 with a lower cost per outcome (3.59) compared to the baseline allocation of $140, and it meets all criteria including failed_guide_delivery_rate < 8%. Scope 842 is ineligible as it caps at $None. Ad_25@scope_843 has a higher cost per outcome (2.57), which exceeds the budget."
+  }
+}

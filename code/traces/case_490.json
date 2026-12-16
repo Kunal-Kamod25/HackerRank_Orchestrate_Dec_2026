@@ -1,0 +1,199 @@
+{
+  "case_id": "case_490",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1402,
+  "completion_tokens": 387,
+  "llm_latency_sec": 7.075,
+  "total_latency_sec": 7.082,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_490",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_317"
+        },
+        "allocation_usd": 85
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_318"
+        },
+        "allocation_usd": 78
+      }
+    ],
+    "unallocated_budget_usd": 41,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_317"
+        },
+        "spend_usd": 104,
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.52,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 16.0,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 50
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_318"
+        },
+        "spend_usd": 104,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.5,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 15.22,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 7,
+          "denominator": 46
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_317"
+        },
+        "spend_usd": 104,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.47,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 20.69,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 12,
+          "denominator": 58
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "CTA",
+        "proposed_change": "Change to 'Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.'",
+        "reference": "Learn More",
+        "reason": "Clearer booking cue for small fleet buyers."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_75",
+          "ad_76"
+        ],
+        "varied": [
+          "copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "image",
+          "visual"
+        ],
+        "decision_rule": "Primary metric improvement in cost per attended test drive with clear booking cue.",
+        "estimated_cost_usd": 28,
+        "available_for_test_usd": 41,
+        "fits_budget": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_490",
+        "detail": "Objective cost_per_outcome, budget $204, cutoff 2026-04-22, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_317",
+        "detail": "Greater London (Facebook/facebook_feed): eligible=1, cap=$103.0."
+      },
+      {
+        "source_id": "scope_318",
+        "detail": "West Midlands (Facebook/facebook_feed): eligible=1, cap=$78.0."
+      },
+      {
+        "source_id": "outcome-report_1589",
+        "detail": "ad_75 in scope_317: qualifying outcomes=23."
+      },
+      {
+        "source_id": "secondary-report_864",
+        "detail": "ad_75 in scope_317: dealer_no_show_rate 8/50 (16.0%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_55",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "outcome-report_1591",
+        "detail": "ad_76 in scope_318: qualifying outcomes=16."
+      },
+      {
+        "source_id": "secondary-report_865",
+        "detail": "ad_76 in scope_318: dealer_no_show_rate 7/46 (15.22%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1593",
+        "detail": "ad_76 in scope_317: qualifying outcomes=30."
+      },
+      {
+        "source_id": "secondary-report_866",
+        "detail": "ad_76 in scope_317: dealer_no_show_rate 12/58 (20.69%, status=confirmed)."
+      }
+    ],
+    "rationale": "The proposed A/B test will focus on clearer booking cues by changing the copy and CTA of ads targeting small fleet buyers in Greater London, aiming to improve cost per attended test drive with a clear call-to-action. The media allocation allows for this test within budget constraints."
+  }
+}

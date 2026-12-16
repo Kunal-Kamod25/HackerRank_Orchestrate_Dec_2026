@@ -1,0 +1,126 @@
+{
+  "case_id": "case_377",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1289,
+  "completion_tokens": 79,
+  "llm_latency_sec": 1.969,
+  "total_latency_sec": 1.978,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_377",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1266"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1266"
+        },
+        "spend_usd": 1414.72,
+        "qualifying_outcomes": 320,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.42,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 6.52,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 598
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1266"
+        },
+        "spend_usd": 1414.72,
+        "qualifying_outcomes": 256,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.53,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 7.69,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 780
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_377",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-06-06, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1266",
+        "detail": "Seattle (Facebook/facebook_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_1267",
+        "detail": "Boston (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4655",
+        "detail": "ad_13 in scope_1266: qualifying outcomes=320."
+      },
+      {
+        "source_id": "secondary-report_2245",
+        "detail": "ad_13 in scope_1266: seven_day_uninstall_rate 39/598 (6.52%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4657",
+        "detail": "ad_12 in scope_1266: qualifying outcomes=256."
+      },
+      {
+        "source_id": "secondary-report_2246",
+        "detail": "ad_12 in scope_1266: seven_day_uninstall_rate 60/780 (7.69%, status=confirmed)."
+      }
+    ],
+    "rationale": "Use ad_17 from scope_1266 as it has the highest engagement rate with 1296 interaction for $555.2 out of all ads in this campaign. Pending creative test proposal: Use Dunkin’ to set an engagement target and calculate client spend for first fulfilled orders."
+  }
+}

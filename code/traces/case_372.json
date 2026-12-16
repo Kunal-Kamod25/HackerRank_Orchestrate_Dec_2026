@@ -1,0 +1,130 @@
+{
+  "case_id": "case_372",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1213,
+  "completion_tokens": 78,
+  "llm_latency_sec": 1.99,
+  "total_latency_sec": 1.998,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_372",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "spend_usd": 979.77,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 14.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 8.11,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 407
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "spend_usd": 979.77,
+        "qualifying_outcomes": 209,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.69,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 6.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 550
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_372",
+        "detail": "Objective cost_per_outcome, budget $150, cutoff 2026-07-17, limit eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_885",
+        "detail": "California (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_886",
+        "detail": "California (Facebook/facebook_feed): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "scope_887",
+        "detail": "Florida (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_3515",
+        "detail": "ad_117 in scope_886: qualifying outcomes=66."
+      },
+      {
+        "source_id": "secondary-report_1741",
+        "detail": "ad_117 in scope_886: eligible_soundgear_clips_return_rate 33/407 (8.11%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3517",
+        "detail": "ad_118 in scope_886: qualifying outcomes=209."
+      },
+      {
+        "source_id": "secondary-report_1742",
+        "detail": "ad_118 in scope_886: eligible_soundgear_clips_return_rate 33/550 (6.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_118@scope_886 with a cost per outcome of $4.69, which is the lowest among eligible scopes (California). This allocation meets the budget and sec limit, as it only spends up to $150 on California ads."
+  }
+}

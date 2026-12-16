@@ -1,0 +1,215 @@
+{
+  "case_id": "case_100",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1520,
+  "completion_tokens": 560,
+  "llm_latency_sec": 10.787,
+  "total_latency_sec": 10.793,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_100",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "allocation_usd": 95
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.73,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 7.98,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 815
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.27,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 7.62,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 840
+        }
+      },
+      {
+        "ad_variant_id": "ad_129",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.38,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 15.38,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 78,
+          "denominator": 507
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "visual",
+        "proposed_change": "Replace with 'A hand holding an Affogato HERSHEY’S Creme Bar'",
+        "reference": "Frame 1: Woman holding a chocolate bar (0.01, 0.6, 0.16, 0.83)",
+        "reason": "Isolates first-flavor shot for Salted Caramel and Affogato",
+        "source_id": "ad_127"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "visual",
+        "proposed_change": "Replace with 'A hand holding an Affogato HERSHEY’S Creme Bar'",
+        "reference": "Frame 1: A hand holding a Hershey's chocolate bar. Frame 2: The word 'hershey' written on an image of a Hershey's chocolate bar.",
+        "reason": "Isolates first-flavor shot for Salted Caramel and Affogato",
+        "source_id": "ad_128"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Current Allocation",
+          "Proposed Allocation"
+        ],
+        "varied": [
+          "Ad Copy, Visuals for Salted Caramel and Affogato shots"
+        ],
+        "held_fixed": [
+          "All other elements remain unchanged"
+        ],
+        "decision_rule": "Improves cost per retained order containing a Creme Bar by 10% or more"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_100",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-05-05, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1383",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_1384",
+        "detail": "Midwest (Facebook/facebook_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "outcome-report_4992",
+        "detail": "ad_127 in scope_1383: qualifying outcomes=140."
+      },
+      {
+        "source_id": "secondary-report_2389",
+        "detail": "ad_127 in scope_1383: featured_bar_substitution_rate 65/815 (7.98%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_494",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_4994",
+        "detail": "ad_128 in scope_1384: qualifying outcomes=91."
+      },
+      {
+        "source_id": "secondary-report_2390",
+        "detail": "ad_128 in scope_1384: featured_bar_substitution_rate 64/840 (7.62%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_495",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_4996",
+        "detail": "ad_129 in scope_1383: qualifying outcomes=196."
+      },
+      {
+        "source_id": "secondary-report_2391",
+        "detail": "ad_129 in scope_1383: featured_bar_substitution_rate 78/507 (15.38%, status=confirmed)."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "Isolates first-flavor shot for Salted Caramel and Affogato"
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Isolates first-flavor shot for Salted Caramel and Affogato"
+      }
+    ],
+    "rationale": "The current allocation is based on the highest substitution rates, with ad_127 in Northeast and ad_128 in Midwest. The proposed test will isolate first-flavor shots for Salted Caramel and Affogato to see if this improves retention of featured bars. Given the deadline and budget constraints, a follow-up A/B test is planned to ensure cost savings while maintaining high substitution rates."
+  }
+}

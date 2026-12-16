@@ -1,0 +1,182 @@
+{
+  "case_id": "case_627",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 10901,
+  "completion_tokens": 1829,
+  "llm_latency_sec": 3.139,
+  "total_latency_sec": 38.878,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_627",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1377"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_202",
+        "scope": {
+          "scope_id": "scope_1377"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 47,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.92,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 8.2,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 305
+        }
+      },
+      {
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1377"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 8.16,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 294
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_203",
+        "element": "visual",
+        "proposed_change": "Remove the yellow highlight from the title to match the current approved cue.",
+        "reference": "Frame 1: A website is opened with a green header and white body. The title 'Putative work on auto-repeat' is displayed in yellow at the top of the screen.",
+        "reason": "Consistent with the existing visual style and approved workflow result.",
+        "source_id": "ad_203"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_627",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_202) spent $419.46, 47 outcomes (CPO $8.92), secondary 8.2% (meets_limit=True); arm_02 (ad_203) spent $419.46, 64 outcomes (CPO $6.55), secondary 8.16% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "visual"
+        ],
+        "held_fixed": [
+          "eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held"
+        ],
+        "decision_rule": "Plain-English switch rule with primary metric (CPo) and secondary limit (8.2%)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_627",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-11-13, limit workflow_verification_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1377",
+        "detail": "Northeast (YouTube/youtube_in_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_1378",
+        "detail": "West Coast (YouTube/youtube_in_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5240",
+        "detail": "ad_202 in scope_1377: qualifying outcomes=47."
+      },
+      {
+        "source_id": "secondary-report_2380",
+        "detail": "ad_202 in scope_1377: workflow_verification_failure_rate 25/305 (8.2%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_837",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "outcome-report_5241",
+        "detail": "ad_203 in scope_1377: qualifying outcomes=64."
+      },
+      {
+        "source_id": "secondary-report_2381",
+        "detail": "ad_203 in scope_1377: workflow_verification_failure_rate 24/294 (8.16%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_838",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_627",
+        "detail": "Completed A/B comparison reported 2026-11-12."
+      },
+      {
+        "source_id": "ad_203",
+        "detail": "Consistent with the existing visual style and approved workflow result."
+      }
+    ],
+    "rationale": "The campaign allocation decision for the Northeast GitHub Copilot exercise was to allocate $130 across two ads targeting YouTube in the Northeast region. The primary metric is cost per first verified completed workflow with a target failure rate of less than 12%. Ad_203 was chosen over Ad_202, which had slightly higher costs but met the success criteria for the workflow verification failure rate. The decision to allocate $130 to Ad_203 in scope_1377 is based on its performance and alignment with the campaign's objectives."
+  }
+}

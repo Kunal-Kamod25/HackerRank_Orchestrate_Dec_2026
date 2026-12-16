@@ -1,0 +1,126 @@
+{
+  "case_id": "case_327",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 892,
+  "completion_tokens": 108,
+  "llm_latency_sec": 2.127,
+  "total_latency_sec": 2.132,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_327",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_492"
+        },
+        "allocation_usd": 60
+      }
+    ],
+    "unallocated_budget_usd": 60,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_492"
+        },
+        "spend_usd": 82.23,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 7.08,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 113
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_492"
+        },
+        "spend_usd": 82.23,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 8.22,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 73
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_327",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-11-17, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_492",
+        "detail": "Hyderabad (Facebook/facebook_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "outcome-report_2206",
+        "detail": "ad_85 in scope_492: qualifying outcomes=None."
+      },
+      {
+        "source_id": "secondary-report_1133",
+        "detail": "ad_85 in scope_492: first_order_delivery_failure_rate 8/113 (7.08%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2205",
+        "detail": "ad_86 in scope_492: qualifying outcomes=13."
+      },
+      {
+        "source_id": "secondary-report_1134",
+        "detail": "ad_86 in scope_492: first_order_delivery_failure_rate 6/73 (8.22%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_104",
+        "detail": "Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "The campaign has allocated $60 to ad_85 in scope_492 for the first order delivery failure rate of 7.08%, which meets the requirement. Ad_86 with a higher cost per outcome ($6.33) and lower failure rate (8.22%) is not eligible due to budget constraints, leaving $60 unallocated. The remaining $120 can be held for future testing or optimization."
+  }
+}

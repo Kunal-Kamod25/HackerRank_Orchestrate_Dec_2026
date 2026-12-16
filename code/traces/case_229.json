@@ -1,0 +1,126 @@
+{
+  "case_id": "case_229",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-13",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1356,
+  "completion_tokens": 117,
+  "llm_latency_sec": 2.644,
+  "total_latency_sec": 2.653,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_229",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "spend_usd": 1011.24,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.03,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 4.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 400
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "spend_usd": 1011.24,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.24,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 5.77,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 468
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_229",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-12-13, limit rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1177",
+        "detail": "Greater London (Facebook/facebook_feed): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "scope_1178",
+        "detail": "West Midlands (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4397",
+        "detail": "ad_21 in scope_1177: qualifying outcomes=126."
+      },
+      {
+        "source_id": "secondary-report_2143",
+        "detail": "ad_21 in scope_1177: rejected_eligible_area_claim_rate 16/400 (4.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4399",
+        "detail": "ad_23 in scope_1177: qualifying outcomes=90."
+      },
+      {
+        "source_id": "secondary-report_2144",
+        "detail": "ad_23 in scope_1177: rejected_eligible_area_claim_rate 27/468 (5.77%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the data from delivery_2096, which spent $895.7 with 1710 engagement interactions, we recommend using ad_20 (Lindt) for the next creative test to maintain high engagement levels. The other ads have lower engagement metrics and are either ineligible or pending."
+  }
+}

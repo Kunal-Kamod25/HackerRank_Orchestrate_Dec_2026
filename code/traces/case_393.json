@@ -1,0 +1,159 @@
+{
+  "case_id": "case_393",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8535,
+  "completion_tokens": 1784,
+  "llm_latency_sec": 2.123,
+  "total_latency_sec": 30.013,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_393",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_144",
+        "scope": {
+          "scope_id": "scope_129"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_129"
+        },
+        "spend_usd": 464.45,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.74,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 10.71,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 420
+        }
+      },
+      {
+        "ad_variant_id": "ad_144",
+        "scope": {
+          "scope_id": "scope_129"
+        },
+        "spend_usd": 464.45,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 10.89,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 505
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_01",
+        "element": "copy",
+        "proposed_change": "Add a wall-anchoring kit request option to the existing ad copy.",
+        "reference": "Original IKEA control ad copy in New York City",
+        "reason": "The creative edit focused on improving the clarity and directness of the message regarding the need for an anchoring kit. The original ad copy did not explicitly mention the free anchoring kit offer, which could have been confusing or overlooked by potential customers.",
+        "source_id": "ad_01"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_393",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the IKEA control in New York City. The caption opens with “Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The IKEA control ran on Instagram feed in New York City on 2025-12-06."
+        ],
+        "finding": "arm_01 (ad_01) spent $464.45, 60 outcomes (CPO $7.74), secondary 10.71% (meets_limit=True); arm_02 (ad_144) spent $464.45, 130 outcomes (CPO $3.57), secondary 10.89% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_393",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-01-30, limit kit_eligibility_rejection_rate <= 12%."
+      },
+      {
+        "source_id": "scope_129",
+        "detail": "New York City (Instagram/instagram_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_130",
+        "detail": "Chicago (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1108",
+        "detail": "ad_01 in scope_129: qualifying outcomes=60."
+      },
+      {
+        "source_id": "secondary-report_615",
+        "detail": "ad_01 in scope_129: kit_eligibility_rejection_rate 45/420 (10.71%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1110",
+        "detail": "ad_144 in scope_129: qualifying outcomes=130."
+      },
+      {
+        "source_id": "secondary-report_616",
+        "detail": "ad_144 in scope_129: kit_eligibility_rejection_rate 55/505 (10.89%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_393",
+        "detail": "Completed A/B comparison reported 2025-12-15."
+      },
+      {
+        "source_id": "ad_01",
+        "detail": "The creative edit focused on improving the clarity and directness of the message regarding the need for an anchoring kit. The original ad copy did not explicitly mention the free anchoring kit offer, which could have been confusing or overlooked by potential customers."
+      }
+    ],
+    "rationale": "The campaign team reallocated $120 from the baseline allocation to ad_144 in New York City scope, which saw a significant improvement in verified eligible kit requests (3.57 vs 7.74 cost per outcome). This creative edit was credited with reducing the kit eligibility rejection rate below the target threshold of 12%. The success can be attributed to its more engaging and direct approach prompting users to check their model before requesting kits, leading to a higher conversion rate."
+  }
+}

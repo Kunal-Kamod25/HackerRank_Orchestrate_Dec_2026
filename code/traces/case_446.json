@@ -1,0 +1,195 @@
+{
+  "case_id": "case_446",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1431,
+  "completion_tokens": 463,
+  "llm_latency_sec": 8.424,
+  "total_latency_sec": 8.427,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_446",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_323"
+        },
+        "allocation_usd": 51
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_324"
+        },
+        "allocation_usd": 71
+      }
+    ],
+    "unallocated_budget_usd": 54,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_323"
+        },
+        "spend_usd": 106,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.05,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 4.17,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 48
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_324"
+        },
+        "spend_usd": 106,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 6.67,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 45
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_323"
+        },
+        "spend_usd": 106,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.79,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 10.71,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 56
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Replace 'tiramisu' with 'product crop'",
+        "reference": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+        "reason": "To test the hypothesis that a larger product crop helps people place and collect an order"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Larger product crop in Los Angeles",
+          "No change in Orange County"
+        ],
+        "varied": [
+          "copy",
+          "video_segment_metrics"
+        ],
+        "held_fixed": [
+          "creative elements, CTA, VLM-inspected image/video details"
+        ],
+        "decision_rule": "Primary metric improvement (cost per fulfilled featured-drink order) AND secondary limit condition (<= 8% paid pickup cancellation rate)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_446",
+        "detail": "Objective cost_per_outcome, budget $176, cutoff 2026-07-22, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_323",
+        "detail": "Los Angeles (Facebook/facebook_feed): eligible=1, cap=$86.0."
+      },
+      {
+        "source_id": "scope_324",
+        "detail": "Orange County (Facebook/facebook_feed): eligible=1, cap=$71.0."
+      },
+      {
+        "source_id": "outcome-report_1607",
+        "detail": "ad_102 in scope_323: qualifying outcomes=21."
+      },
+      {
+        "source_id": "secondary-report_873",
+        "detail": "ad_102 in scope_323: paid_pickup_cancellation_rate 2/48 (4.17%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_64",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "outcome-report_1609",
+        "detail": "ad_101 in scope_324: qualifying outcomes=15."
+      },
+      {
+        "source_id": "secondary-report_874",
+        "detail": "ad_101 in scope_324: paid_pickup_cancellation_rate 3/45 (6.67%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1611",
+        "detail": "ad_101 in scope_323: qualifying outcomes=28."
+      },
+      {
+        "source_id": "secondary-report_875",
+        "detail": "ad_101 in scope_323: paid_pickup_cancellation_rate 6/56 (10.71%, status=confirmed)."
+      }
+    ],
+    "rationale": "The test will compare the impact of a larger product crop in Los Angeles versus no change in Orange County. The creative elements, CTA, and VLM-inspected image/video details will remain constant to ensure a fair comparison. The estimated cost is based on the current ad limits and budget constraints."
+  }
+}

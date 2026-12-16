@@ -1,0 +1,134 @@
+{
+  "case_id": "case_115",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 958,
+  "completion_tokens": 87,
+  "llm_latency_sec": 1.911,
+  "total_latency_sec": 1.916,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_115",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_704"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_704"
+        },
+        "spend_usd": 801.44,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 128,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 1.96,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 408
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_705"
+        },
+        "spend_usd": 801.44,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 80,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 2.53,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 553
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_115",
+        "detail": "Objective max_confirmed_outcomes, budget $125, cutoff 2026-12-17, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_704",
+        "detail": "Twin Cities (Instagram/instagram_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_705",
+        "detail": "Chicago (Instagram/instagram_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2930",
+        "detail": "ad_09 in scope_704: qualifying outcomes=128."
+      },
+      {
+        "source_id": "secondary-report_1460",
+        "detail": "ad_09 in scope_704: late_gift_fulfillment_rate 8/408 (1.96%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_155",
+        "detail": "Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_2932",
+        "detail": "ad_11 in scope_705: qualifying outcomes=80."
+      },
+      {
+        "source_id": "secondary-report_1461",
+        "detail": "ad_11 in scope_705: late_gift_fulfillment_rate 14/553 (2.53%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_157",
+        "detail": "Approved local backup capacity."
+      }
+    ],
+    "rationale": "The budget can be reallocated to scope_704 in Twin Cities as ad_09 has a confirmed outcome of 128 out of 408, meeting the late gift fulfillment rate target. Scope_705 is ineligible due to its lower spend limit and no remaining budget."
+  }
+}

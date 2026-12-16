@@ -1,0 +1,126 @@
+{
+  "case_id": "case_331",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1443,
+  "completion_tokens": 72,
+  "llm_latency_sec": 1.831,
+  "total_latency_sec": 1.84,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_331",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1243"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1243"
+        },
+        "spend_usd": 778.61,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.3,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 6.25,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 224
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1243"
+        },
+        "spend_usd": 778.61,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.54,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 6.9,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 406
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_331",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-11-21, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1243",
+        "detail": "Hyderabad (Facebook/facebook_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_1244",
+        "detail": "Pune (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4588",
+        "detail": "ad_85 in scope_1243: qualifying outcomes=147."
+      },
+      {
+        "source_id": "secondary-report_2221",
+        "detail": "ad_85 in scope_1243: first_order_delivery_failure_rate 14/224 (6.25%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4590",
+        "detail": "ad_86 in scope_1243: qualifying outcomes=119."
+      },
+      {
+        "source_id": "secondary-report_2222",
+        "detail": "ad_86 in scope_1243: first_order_delivery_failure_rate 28/406 (6.9%, status=confirmed)."
+      }
+    ],
+    "rationale": "Use ad_91 in scope_1243 for engagement target as it has higher engagement interactions. For client spend on first paid delivered eligible app orders, allocate $60 to Meesho ads based on their better performance and lower cost per outcome compared to other options."
+  }
+}

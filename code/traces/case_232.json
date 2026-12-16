@@ -1,0 +1,156 @@
+{
+  "case_id": "case_232",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1367,
+  "completion_tokens": 443,
+  "llm_latency_sec": 8.026,
+  "total_latency_sec": 8.033,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_232",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "allocation_usd": 67
+      }
+    ],
+    "unallocated_budget_usd": 68,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "spend_usd": 404.64,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 5.56,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 11,
+          "denominator": 198
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "spend_usd": 480.52,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.01,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 5.94,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 202
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Remove 'featured' from the copy to better reflect the featured status of the drinks.",
+        "reference": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+        "reason": "Current creative does not clearly convey that these are featured drinks, which could lead to confusion and lower conversion rates."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_102@scope_440",
+          "follow-up creative test"
+        ],
+        "varied": [
+          "copy",
+          "visual"
+        ],
+        "held_fixed": [
+          "video_segment_metrics",
+          "creative_id"
+        ],
+        "decision_rule": "Compare the cost per outcome of both ads to determine which is more effective and if it meets the secondary metric limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_232",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-07-22, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_440",
+        "detail": "Los Angeles (Google Ads/google_display): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "scope_441",
+        "detail": "Orange County (Google Ads/google_display): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2018",
+        "detail": "ad_102 in scope_440: qualifying outcomes=None."
+      },
+      {
+        "source_id": "secondary-report_1052",
+        "detail": "ad_102 in scope_440: paid_pickup_cancellation_rate 11/198 (5.56%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2017",
+        "detail": "ad_101 in scope_440: qualifying outcomes=48."
+      },
+      {
+        "source_id": "secondary-report_1053",
+        "detail": "ad_101 in scope_440: paid_pickup_cancellation_rate 12/202 (5.94%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_93",
+        "detail": "Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "The current creative does not clearly convey that these are featured drinks, which could lead to confusion and lower conversion rates. A follow-up test will be conducted with a revised copy and visual to ensure the correct message is conveyed."
+  }
+}

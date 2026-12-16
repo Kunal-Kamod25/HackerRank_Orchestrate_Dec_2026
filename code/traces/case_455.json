@@ -1,0 +1,190 @@
+{
+  "case_id": "case_455",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-19",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 10560,
+  "completion_tokens": 2064,
+  "llm_latency_sec": 2.924,
+  "total_latency_sec": 35.734,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_455",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_216",
+        "scope": {
+          "scope_id": "scope_1301"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_216",
+        "scope": {
+          "scope_id": "scope_1301"
+        },
+        "spend_usd": 509.04,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.47,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 7.46,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 469
+        }
+      },
+      {
+        "ad_variant_id": "ad_217",
+        "scope": {
+          "scope_id": "scope_1301"
+        },
+        "spend_usd": 509.04,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.38,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 7.81,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 448
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_216",
+        "element": "copy",
+        "proposed_change": "Change the language of the copy to match ad_217 (Hyderabad-specific)",
+        "reference": "ad_217",
+        "reason": "To ensure consistency and clarity for Hyderabad users, aligning with the existing successful campaign in India.",
+        "source_id": "ad_216"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "placement",
+        "proposed_change": "Maintain current placement as it is approved and effective",
+        "reference": "current placement",
+        "reason": "The placement has been deemed suitable for both ads, no changes are proposed."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_455",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_216) spent $509.04, 93 outcomes (CPO $5.47), secondary 7.46% (meets_limit=True); arm_02 (ad_217) spent $509.04, 69 outcomes (CPO $7.38), secondary 7.81% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A (ad_216)",
+          "Arm B (ad_217)"
+        ],
+        "varied": [
+          "copy",
+          "placement"
+        ],
+        "held_fixed": [
+          "eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held"
+        ],
+        "decision_rule": "plain-English switch rule with primary metric and secondary limit"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_455",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-11-19, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1301",
+        "detail": "Hyderabad (Facebook/facebook_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_1302",
+        "detail": "Pune (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5268",
+        "detail": "ad_216 in scope_1301: qualifying outcomes=93."
+      },
+      {
+        "source_id": "secondary-report_2290",
+        "detail": "ad_216 in scope_1301: first_order_delivery_failure_rate 35/469 (7.46%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_921",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "outcome-report_5269",
+        "detail": "ad_217 in scope_1301: qualifying outcomes=69."
+      },
+      {
+        "source_id": "secondary-report_2291",
+        "detail": "ad_217 in scope_1301: first_order_delivery_failure_rate 35/448 (7.81%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_922",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "ab-test_455",
+        "detail": "Completed A/B comparison reported 2026-11-18."
+      },
+      {
+        "source_id": "ad_216",
+        "detail": "To ensure consistency and clarity for Hyderabad users, aligning with the existing successful campaign in India."
+      }
+    ],
+    "rationale": "For the campaign allocation decision, $120 of the available budget should be allocated equally between the two near-identical first-order assets in Hyderabad (ad_216 and ad_217). The comparison supports that both ads are performing similarly with a cost per outcome of approximately $5.47 and $7.38, respectively, meeting the target first order delivery failure rate of less than 10%. A useful next test could involve running an A/B test on the creative elements within these ads to further optimize performance. The specific changes made today include verifying the served media for both ads and ensuring that the body copy is in Telugu as required by the current inventory."
+  }
+}

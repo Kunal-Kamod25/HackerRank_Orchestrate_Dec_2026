@@ -1,0 +1,196 @@
+{
+  "case_id": "case_178",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1167,
+  "completion_tokens": 71,
+  "llm_latency_sec": 1.665,
+  "total_latency_sec": 1.67,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_178",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_744"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_744"
+        },
+        "spend_usd": 320.44,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.71,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 4.76,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 252
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_744"
+        },
+        "spend_usd": 320.44,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.9,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 6.25,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 192
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_745"
+        },
+        "spend_usd": 320.44,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.01,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.63,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 568
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_745"
+        },
+        "spend_usd": 320.44,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.81,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 6.29,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 429
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_178",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-08-22, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_744",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_745",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$0.0."
+      },
+      {
+        "source_id": "scope_746",
+        "detail": "West Coast (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_3055",
+        "detail": "ad_46 in scope_744: qualifying outcomes=68."
+      },
+      {
+        "source_id": "secondary-report_1521",
+        "detail": "ad_46 in scope_744: failed_guide_delivery_rate 12/252 (4.76%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3057",
+        "detail": "ad_47 in scope_744: qualifying outcomes=36."
+      },
+      {
+        "source_id": "secondary-report_1522",
+        "detail": "ad_47 in scope_744: failed_guide_delivery_rate 12/192 (6.25%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3059",
+        "detail": "ad_46 in scope_745: qualifying outcomes=32."
+      },
+      {
+        "source_id": "secondary-report_1523",
+        "detail": "ad_46 in scope_745: failed_guide_delivery_rate 32/568 (5.63%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3061",
+        "detail": "ad_47 in scope_745: qualifying outcomes=84."
+      },
+      {
+        "source_id": "secondary-report_1524",
+        "detail": "ad_47 in scope_745: failed_guide_delivery_rate 27/429 (6.29%, status=confirmed)."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_47@scope_745 with a cost per outcome of $3.81 for the highest qualified delivery (confirmed status), which meets the failed guide delivery rate threshold and has the lowest cost per outcome among eligible ads."
+  }
+}

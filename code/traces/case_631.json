@@ -1,0 +1,198 @@
+{
+  "case_id": "case_631",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1481,
+  "completion_tokens": 399,
+  "llm_latency_sec": 8.877,
+  "total_latency_sec": 8.884,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_631",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1451"
+        },
+        "allocation_usd": 80
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1452"
+        },
+        "allocation_usd": 50
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1451"
+        },
+        "spend_usd": 642.6,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.36,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 7.69,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 234
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1452"
+        },
+        "spend_usd": 642.6,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.24,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 6.76,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 444
+        }
+      },
+      {
+        "ad_variant_id": "ad_99",
+        "scope": {
+          "scope_id": "scope_1451"
+        },
+        "spend_usd": 642.6,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 15.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 60,
+          "denominator": 400
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "first-order cue",
+        "proposed_change": "earlier placement of first-order cue",
+        "reference": "00:04-00:07.8",
+        "reason": "to test the impact on low-intent installs"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Colorado (ad_97, earlier first-order cue)",
+          "Texas (ad_98, unchanged)"
+        ],
+        "varied": [
+          "first-order cue placement in Colorado only"
+        ],
+        "held_fixed": [
+          "all other elements"
+        ],
+        "decision_rule": "Improves seven_day_uninstall_rate to below 10%"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_631",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-10-14, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1451",
+        "detail": "Colorado (Instagram/instagram_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_1452",
+        "detail": "Texas (Instagram/instagram_feed): eligible=1, cap=$110.0."
+      },
+      {
+        "source_id": "outcome-report_5166",
+        "detail": "ad_97 in scope_1451: qualifying outcomes=120."
+      },
+      {
+        "source_id": "secondary-report_2476",
+        "detail": "ad_97 in scope_1451: seven_day_uninstall_rate 18/234 (7.69%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_622",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5168",
+        "detail": "ad_98 in scope_1452: qualifying outcomes=78."
+      },
+      {
+        "source_id": "secondary-report_2477",
+        "detail": "ad_98 in scope_1452: seven_day_uninstall_rate 30/444 (6.76%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_623",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5170",
+        "detail": "ad_99 in scope_1451: qualifying outcomes=168."
+      },
+      {
+        "source_id": "secondary-report_2478",
+        "detail": "ad_99 in scope_1451: seven_day_uninstall_rate 60/400 (15.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "The proposed test will compare the impact of moving the first-order cue earlier in Colorado's ad, while keeping all other elements constant. This allows us to isolate the effect of this change on low-intent installs and improve the seven-day uninstall rate below 10%. The cost for this test is not specified, but it fits within the allocated budget."
+  }
+}

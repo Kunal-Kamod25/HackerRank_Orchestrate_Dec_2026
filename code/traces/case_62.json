@@ -1,0 +1,134 @@
+{
+  "case_id": "case_62",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-07",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 954,
+  "completion_tokens": 133,
+  "llm_latency_sec": 2.683,
+  "total_latency_sec": 2.688,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_62",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_675"
+        },
+        "allocation_usd": 62
+      }
+    ],
+    "unallocated_budget_usd": 63,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_674"
+        },
+        "spend_usd": 447.55,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 9.72,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 720
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_675"
+        },
+        "spend_usd": 447.55,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.59,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 10.34,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 580
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_62",
+        "detail": "Objective cost_per_outcome, budget $125, cutoff 2026-10-07, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_674",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$20.0."
+      },
+      {
+        "source_id": "scope_675",
+        "detail": "West Coast (Facebook/facebook_feed): eligible=1, cap=$75.0."
+      },
+      {
+        "source_id": "outcome-report_2833",
+        "detail": "ad_135 in scope_674: qualifying outcomes=110."
+      },
+      {
+        "source_id": "secondary-report_1414",
+        "detail": "ad_135 in scope_674: first_exercise_test_failure_rate 70/720 (9.72%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_138",
+        "detail": "Updated operations approval for worker slots for the assigned tests and review exercise. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_2835",
+        "detail": "ad_136 in scope_675: qualifying outcomes=80."
+      },
+      {
+        "source_id": "secondary-report_1415",
+        "detail": "ad_136 in scope_675: first_exercise_test_failure_rate 60/580 (10.34%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_140",
+        "detail": "Approved local backup capacity."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_136@scope_675 has spent $447.55 on 80 reviews with a cost per outcome of $5.59 and meets the qualifying first_exercise_test_failure_rate threshold (10.34%). The Northeast scope is ineligible due to its lower budget cap. Therefore, we can allocate the remaining budget from ad_136@scope_675 for eligible West Coast developers to meet the requirement of 20 reviews at a cost per outcome of $5.59."
+  }
+}

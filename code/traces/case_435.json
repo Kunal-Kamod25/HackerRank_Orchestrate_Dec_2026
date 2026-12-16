@@ -1,0 +1,182 @@
+{
+  "case_id": "case_435",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 10556,
+  "completion_tokens": 1596,
+  "llm_latency_sec": 2.374,
+  "total_latency_sec": 27.784,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_435",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_220",
+        "scope": {
+          "scope_id": "scope_1289"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_221",
+        "scope": {
+          "scope_id": "scope_1289"
+        },
+        "spend_usd": 664.08,
+        "qualifying_outcomes": 82,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.1,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": 6.38,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 376
+        }
+      },
+      {
+        "ad_variant_id": "ad_220",
+        "scope": {
+          "scope_id": "scope_1289"
+        },
+        "spend_usd": 664.08,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.04,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": 7.41,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_220",
+        "element": "visual",
+        "proposed_change": "Change the visual to include more dynamic elements and varied imagery.",
+        "reference": "visual=\"Frame 1: Woman holding phone up to her face.\n Frame 2: Woman standing outside a door with two bags of groceries.\n Frame 3: Woman holding a green phone in front\"",
+        "reason": "The current visuals are static and do not vary. Adding more dynamic elements can improve engagement and relevance.",
+        "source_id": "ad_220"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_435",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_221) spent $664.08, 82 outcomes (CPO $8.1), secondary 6.38% (meets_limit=True); arm_02 (ad_220) spent $664.08, 110 outcomes (CPO $6.04), secondary 7.41% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "visual"
+        ],
+        "held_fixed": [
+          "eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held"
+        ],
+        "decision_rule": "plain-English switch rule with primary metric (CPA) and secondary limit (CPA < $10)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_435",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-07-03, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1289",
+        "detail": "Atlanta (Instagram/instagram_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_1290",
+        "detail": "Chicago (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5276",
+        "detail": "ad_221 in scope_1289: qualifying outcomes=82."
+      },
+      {
+        "source_id": "secondary-report_2275",
+        "detail": "ad_221 in scope_1289: substitution_rate 24/376 (6.38%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_945",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "outcome-report_5277",
+        "detail": "ad_220 in scope_1289: qualifying outcomes=110."
+      },
+      {
+        "source_id": "secondary-report_2276",
+        "detail": "ad_220 in scope_1289: substitution_rate 32/432 (7.41%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_946",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_435",
+        "detail": "Completed A/B comparison reported 2026-07-02."
+      },
+      {
+        "source_id": "ad_220",
+        "detail": "The current visuals are static and do not vary. Adding more dynamic elements can improve engagement and relevance."
+      }
+    ],
+    "rationale": "The campaign for the Atlanta grocery account is currently allocated with $160 to ad_220 (video), which has a cost per outcome of $6.04 and a substitution rate of 7.41%. The decision should focus on approving one creative that meets the cost-per-outcome objective, as it already qualifies based on the provided metrics. A clean next test could involve running an A/B test comparing ad_220 to another suitable option while keeping other variables constant."
+  }
+}

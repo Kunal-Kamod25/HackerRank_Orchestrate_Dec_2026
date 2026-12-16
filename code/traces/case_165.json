@@ -1,0 +1,182 @@
+{
+  "case_id": "case_165",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1435,
+  "completion_tokens": 589,
+  "llm_latency_sec": 10.418,
+  "total_latency_sec": 10.421,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_165",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1388"
+        },
+        "allocation_usd": 72
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1389"
+        },
+        "allocation_usd": 53
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1388"
+        },
+        "spend_usd": 438.06,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.56,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 9.09,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 46,
+          "denominator": 506
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1389"
+        },
+        "spend_usd": 438.06,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.3,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 10.47,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 258
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "copy",
+        "proposed_change": "Add 'before submitting your first review' to align with client's request for second variant test.",
+        "reference": "Run one prompt across multiple models. Pick the best output, then ship.",
+        "reason": "Clarify timing of agent change submission in response to client's question.",
+        "source_id": "ad_135"
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "element": "copy",
+        "proposed_change": "Remove 'before submitting your first review' to align with client's request for second variant test.",
+        "reference": "Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.",
+        "reason": "Clarify timing of agent change submission in response to client's question.",
+        "source_id": "ad_136"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Baseline: ad_135",
+          "Tested: ad_136"
+        ],
+        "varied": [
+          "copy, cta"
+        ],
+        "held_fixed": [
+          "visual elements, video segments, other creative details"
+        ],
+        "decision_rule": "Compare first_exercise_test_failure_rate to <12% by 2026-10-15"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_165",
+        "detail": "Objective cost_per_outcome, budget $125, cutoff 2026-10-06, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1388",
+        "detail": "Northeast (LinkedIn/linkedin_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_1389",
+        "detail": "West Coast (LinkedIn/linkedin_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "outcome-report_5006",
+        "detail": "ad_135 in scope_1388: qualifying outcomes=96."
+      },
+      {
+        "source_id": "secondary-report_2396",
+        "detail": "ad_135 in scope_1388: first_exercise_test_failure_rate 46/506 (9.09%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_502",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5008",
+        "detail": "ad_136 in scope_1389: qualifying outcomes=60."
+      },
+      {
+        "source_id": "secondary-report_2397",
+        "detail": "ad_136 in scope_1389: first_exercise_test_failure_rate 27/258 (10.47%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_503",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "ad_135",
+        "detail": "Clarify timing of agent change submission in response to client's question."
+      },
+      {
+        "source_id": "ad_136",
+        "detail": "Clarify timing of agent change submission in response to client's question."
+      }
+    ],
+    "rationale": "The current allocation is $72 for ad_135 and $53 for ad_136. The client has $125 left, which can be allocated to either ad_135 or ad_136. To test the second variant later, we propose a follow-up A/B test with two arms: one using the current copy and cta of ad_135 and the other using the proposed changes for ad_136. The deadline is set to 2026-10-15 to ensure timely results."
+  }
+}

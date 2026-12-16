@@ -1,0 +1,126 @@
+{
+  "case_id": "case_141",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 978,
+  "completion_tokens": 86,
+  "llm_latency_sec": 1.824,
+  "total_latency_sec": 1.829,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_141",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "spend_usd": 898.7,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 9.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 45,
+          "denominator": 500
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "spend_usd": 898.7,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.62,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 6.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 750
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_141",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-07-26, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_387",
+        "detail": "Los Angeles (Facebook/facebook_feed): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "scope_388",
+        "detail": "Orange County (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1835",
+        "detail": "ad_102 in scope_387: qualifying outcomes=210."
+      },
+      {
+        "source_id": "secondary-report_972",
+        "detail": "ad_102 in scope_387: paid_pickup_cancellation_rate 45/500 (9.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1837",
+        "detail": "ad_101 in scope_387: qualifying outcomes=160."
+      },
+      {
+        "source_id": "secondary-report_973",
+        "detail": "ad_101 in scope_387: paid_pickup_cancellation_rate 45/750 (6.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "ad_101 in scope_387 meets the cost per outcome requirement at $5.62 with a paid pickup cancellation rate of 6%, which is within the acceptable limit (meets=True). ad_102 in scope_388 exceeds the budget and has a higher cancellation rate, making it ineligible for allocation."
+  }
+}

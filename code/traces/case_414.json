@@ -1,0 +1,195 @@
+{
+  "case_id": "case_414",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 7363,
+  "completion_tokens": 2035,
+  "llm_latency_sec": 1.991,
+  "total_latency_sec": 34.303,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_414",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_321"
+        },
+        "allocation_usd": 73
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_322"
+        },
+        "allocation_usd": 70
+      }
+    ],
+    "unallocated_budget_usd": 41,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_321"
+        },
+        "spend_usd": 92,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.54,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 7.55,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 53
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_322"
+        },
+        "spend_usd": 92,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 8.16,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 49
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_321"
+        },
+        "spend_usd": 92,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.79,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 13.11,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 8,
+          "denominator": 61
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_92",
+        "element": "copy",
+        "proposed_change": "A trainer for days on and off the field. See available sizes now for the Nike Air Monarch IV.",
+        "reference": "Nike Air Monarch IV: A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+        "reason": "Earlier size cue to reduce returns by increasing first purchase sales",
+        "source_id": "ad_92"
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "element": "copy",
+        "proposed_change": "Nike Air Monarch IV: Get the gear now with available sizes.",
+        "reference": "Nike Air Monarch IV: Get the gear not afraid to put in the work. Nike Air Monarch IV",
+        "reason": "Earlier size cue to reduce returns by increasing first purchase sales",
+        "source_id": "ad_93"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_414",
+        "detail": "Objective cost_per_outcome, budget $184, cutoff 2026-09-23, limit eligible_air_monarch_iv_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_321",
+        "detail": "California (Facebook/facebook_feed): eligible=1, cap=$91.0."
+      },
+      {
+        "source_id": "scope_322",
+        "detail": "New York (Facebook/facebook_feed): eligible=1, cap=$70.0."
+      },
+      {
+        "source_id": "outcome-report_1601",
+        "detail": "ad_92 in scope_321: qualifying outcomes=26."
+      },
+      {
+        "source_id": "secondary-report_870",
+        "detail": "ad_92 in scope_321: eligible_air_monarch_iv_return_rate 4/53 (7.55%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_61",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "outcome-report_1603",
+        "detail": "ad_93 in scope_322: qualifying outcomes=19."
+      },
+      {
+        "source_id": "secondary-report_871",
+        "detail": "ad_93 in scope_322: eligible_air_monarch_iv_return_rate 4/49 (8.16%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1605",
+        "detail": "ad_93 in scope_321: qualifying outcomes=33."
+      },
+      {
+        "source_id": "secondary-report_872",
+        "detail": "ad_93 in scope_321: eligible_air_monarch_iv_return_rate 8/61 (13.11%, status=confirmed)."
+      },
+      {
+        "source_id": "ad_92",
+        "detail": "Earlier size cue to reduce returns by increasing first purchase sales"
+      },
+      {
+        "source_id": "ad_93",
+        "detail": "Earlier size cue to reduce returns by increasing first purchase sales"
+      }
+    ],
+    "rationale": "The campaign allocation decision involves reallocating $184 from the existing baseline to test a new placement strategy for promoting the Nike Air Monarch IV shoes, specifically focusing on giving buyers a size cue earlier. This will be tested in California and New York with placements up to their respective caps, while also allocating additional funds for a separate test slot in California. The goal is to increase first purchase retention by reducing return rates, using mature evidence as the basis for funding these approved rollout placements."
+  }
+}

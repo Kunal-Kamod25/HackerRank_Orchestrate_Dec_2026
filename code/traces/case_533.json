@@ -1,0 +1,199 @@
+{
+  "case_id": "case_533",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1525,
+  "completion_tokens": 457,
+  "llm_latency_sec": 8.575,
+  "total_latency_sec": 8.585,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_533",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1442"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1443"
+        },
+        "allocation_usd": 90
+      }
+    ],
+    "unallocated_budget_usd": 10,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1442"
+        },
+        "spend_usd": 1121.01,
+        "qualifying_outcomes": 242,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.63,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 5.56,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1443"
+        },
+        "spend_usd": 1121.01,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.79,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 6.67,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 585
+        }
+      },
+      {
+        "ad_variant_id": "ad_45",
+        "scope": {
+          "scope_id": "scope_1442"
+        },
+        "spend_usd": 1121.01,
+        "qualifying_outcomes": 330,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 15.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 105,
+          "denominator": 700
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "visual",
+        "proposed_change": "Show the exact workflow earlier, e.g., showing how conversations carry over to the Galaxy Z Fold8 at the beginning of the video",
+        "reference": "Frame 1: A man holding a phone. Frame 2: A woman sitting down with her hands folded. Frame 3: A man sitting in a chair.",
+        "reason": "To address the question about whether showing the exact workflow earlier would change qualified orders"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Show exact workflow earlier",
+          "Current creative"
+        ],
+        "varied": [
+          "video_segment_metrics.timestamp"
+        ],
+        "held_fixed": [
+          "creative_elements.cta_text",
+          "creative_elements.copy"
+        ],
+        "decision_rule": "Primary metric (cost per outcome) improvement AND secondary limit condition (eligible_fold8_return_rate <= 10%)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_533",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-03-24, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1442",
+        "detail": "California (Instagram/instagram_stories): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_1443",
+        "detail": "Texas (Instagram/instagram_stories): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "outcome-report_5138",
+        "detail": "ad_41 in scope_1442: qualifying outcomes=242."
+      },
+      {
+        "source_id": "secondary-report_2462",
+        "detail": "ad_41 in scope_1442: eligible_fold8_return_rate 20/360 (5.56%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_606",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5140",
+        "detail": "ad_42 in scope_1443: qualifying outcomes=165."
+      },
+      {
+        "source_id": "secondary-report_2463",
+        "detail": "ad_42 in scope_1443: eligible_fold8_return_rate 39/585 (6.67%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_607",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5142",
+        "detail": "ad_45 in scope_1442: qualifying outcomes=330."
+      },
+      {
+        "source_id": "secondary-report_2464",
+        "detail": "ad_45 in scope_1442: eligible_fold8_return_rate 105/700 (15.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "The current allocation is $60 for California and $90 for Texas. The proposed creative change focuses on showing the exact workflow earlier, which could potentially improve engagement and cost per outcome while meeting the secondary limit condition of eligible_fold8_return_rate <= 10%. The follow-up test will be priced based on the test prices provided in the QUESTION."
+  }
+}

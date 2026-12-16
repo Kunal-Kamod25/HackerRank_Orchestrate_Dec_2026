@@ -1,0 +1,154 @@
+{
+  "case_id": "case_409",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "model": "qwen2.5:3b",
+  "llm_calls": 6,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 10742,
+  "completion_tokens": 2324,
+  "llm_latency_sec": 3.378,
+  "total_latency_sec": 43.504,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_409",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1281"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1281"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 49,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 14.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 8.82,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 476
+        }
+      },
+      {
+        "ad_variant_id": "ad_212",
+        "scope": {
+          "scope_id": "scope_1281"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 19.15,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 9.8,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 357
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_409",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_213) spent $689.43, 49 outcomes (CPO $14.07), secondary 8.82% (meets_limit=True); arm_02 (ad_212) spent $689.43, 36 outcomes (CPO $19.15), secondary 9.8% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_409",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-01-29, limit kit_eligibility_rejection_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1281",
+        "detail": "New York City (Google Ads/google_display): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_1282",
+        "detail": "Chicago (Google Ads/google_display): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5260",
+        "detail": "ad_213 in scope_1281: qualifying outcomes=49."
+      },
+      {
+        "source_id": "secondary-report_2266",
+        "detail": "ad_213 in scope_1281: kit_eligibility_rejection_rate 42/476 (8.82%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_897",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "outcome-report_5261",
+        "detail": "ad_212 in scope_1281: qualifying outcomes=36."
+      },
+      {
+        "source_id": "secondary-report_2267",
+        "detail": "ad_212 in scope_1281: kit_eligibility_rejection_rate 35/357 (9.8%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_898",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "ab-test_409",
+        "detail": "Completed A/B comparison reported 2026-01-28."
+      }
+    ],
+    "rationale": "For the campaign allocation decision under the given constraints, IKEA should allocate the entire $120 budget to the New York City scope (scope_1281) where ad_213 is currently running. This allocation leverages the existing positive performance of this ad, including a cost per outcome ($14.07) that meets the target of less than or equal to $15 and a kit eligibility rejection rate of 8.82% (below the threshold of 12%). The New York City scope has not yet reached its budget limit, making it the optimal choice for immediate deployment.\n\nThe next steps should involve testing one specific change within this ad's creative elements, such as adjusting the image or copy to better align with the actual media served. IKEA"
+  }
+}

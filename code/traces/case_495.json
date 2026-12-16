@@ -1,0 +1,166 @@
+{
+  "case_id": "case_495",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1406,
+  "completion_tokens": 413,
+  "llm_latency_sec": 8.165,
+  "total_latency_sec": 8.173,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_495",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1433"
+        },
+        "allocation_usd": 70
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1434"
+        },
+        "allocation_usd": 50
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1433"
+        },
+        "spend_usd": 546,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.5,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 8.33,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 240
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1434"
+        },
+        "spend_usd": 546,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.1,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 6.94,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 288
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "draft-to-publish step",
+        "proposed_change": "Move the draft-to-publish step to before the high-level benefit section",
+        "reference": "00:04-00:07.8",
+        "reason": "Optimizes user experience by reducing cognitive load and confusion."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_131_new",
+          "ad_132_new"
+        ],
+        "varied": [
+          "draft-to-publish step position, image and copy changes"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Compare first sandbox publish failure rates to isolate the impact of the change."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_495",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-08-25, limit first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1433",
+        "detail": "Texas (LinkedIn/linkedin_feed): eligible=1, cap=$105.0."
+      },
+      {
+        "source_id": "scope_1434",
+        "detail": "New York (LinkedIn/linkedin_feed): eligible=1, cap=$85.0."
+      },
+      {
+        "source_id": "outcome-report_5118",
+        "detail": "ad_131 in scope_1433: qualifying outcomes=84."
+      },
+      {
+        "source_id": "secondary-report_2452",
+        "detail": "ad_131 in scope_1433: first_sandbox_publish_failure_rate 20/240 (8.33%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_590",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5120",
+        "detail": "ad_132 in scope_1434: qualifying outcomes=60."
+      },
+      {
+        "source_id": "secondary-report_2453",
+        "detail": "ad_132 in scope_1434: first_sandbox_publish_failure_rate 20/288 (6.94%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_591",
+        "detail": "Current signed spend clearance for this placement."
+      }
+    ],
+    "rationale": "The current allocation is $70 for ad_131 in Texas and $50 for ad_132 in New York. The proposed changes aim to improve the user experience by moving the draft-to-publish step before the high-level benefit section, which should reduce confusion and increase campaign success rates. The follow-up test will compare these changes with no other modifications to isolate their impact."
+  }
+}

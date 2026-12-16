@@ -1,0 +1,155 @@
+{
+  "case_id": "case_124",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1319,
+  "completion_tokens": 391,
+  "llm_latency_sec": 7.229,
+  "total_latency_sec": 7.234,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_124",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_381"
+        },
+        "allocation_usd": 72
+      }
+    ],
+    "unallocated_budget_usd": 73,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_381"
+        },
+        "spend_usd": 383.05,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 7.41,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 648
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_381"
+        },
+        "spend_usd": 454.85,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.1,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 7.48,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 535
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "Frame 1",
+        "proposed_change": "Replace dark purple with a light blue background for better visibility.",
+        "reference": "00:04-00:07.8",
+        "reason": "To improve visual appeal and readability, especially in LinkedIn feeds where color contrast is crucial."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_113_followup",
+          "ad_114_followup"
+        ],
+        "varied": [
+          "copy",
+          "visual"
+        ],
+        "held_fixed": [
+          "post_publish_verification_failure_rate"
+        ],
+        "decision_rule": "Compare the post-publish verification failure rate to ensure a single element change."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_124",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-02-04, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_381",
+        "detail": "Northeast (LinkedIn/linkedin_feed): eligible=1, cap=$145.0."
+      },
+      {
+        "source_id": "scope_382",
+        "detail": "West Coast (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1813",
+        "detail": "ad_113 in scope_381: qualifying outcomes=0."
+      },
+      {
+        "source_id": "secondary-report_962",
+        "detail": "ad_113 in scope_381: post_publish_verification_failure_rate 48/648 (7.41%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1811",
+        "detail": "ad_114 in scope_381: qualifying outcomes=50."
+      },
+      {
+        "source_id": "secondary-report_963",
+        "detail": "ad_114 in scope_381: post_publish_verification_failure_rate 40/535 (7.48%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_83",
+        "detail": "Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "The current test shows ad_114 has a slightly lower cost per outcome, but higher post-publish verification failure rate. A follow-up creative test is proposed to address the issue of first-time builders in Northeast and West Coast successfully publishing projects."
+  }
+}

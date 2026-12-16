@@ -1,0 +1,196 @@
+{
+  "case_id": "case_608",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1199,
+  "completion_tokens": 120,
+  "llm_latency_sec": 2.858,
+  "total_latency_sec": 2.866,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_608",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1056"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1055"
+        },
+        "spend_usd": 771,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 5.71,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 210
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1055"
+        },
+        "spend_usd": 771,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 7.25,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 414
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1056"
+        },
+        "spend_usd": 771,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.88,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 6.67,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 180
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1056"
+        },
+        "spend_usd": 771,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.94,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 7.47,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 696
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_608",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-03-14, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1055",
+        "detail": "Dallas–Fort Worth (Facebook/facebook_feed): eligible=1, cap=$0.0."
+      },
+      {
+        "source_id": "scope_1056",
+        "detail": "Dallas–Fort Worth (Facebook/facebook_feed): eligible=1, cap=$145.0."
+      },
+      {
+        "source_id": "scope_1057",
+        "detail": "Houston (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4037",
+        "detail": "ad_28 in scope_1055: qualifying outcomes=132."
+      },
+      {
+        "source_id": "secondary-report_1989",
+        "detail": "ad_28 in scope_1055: number_transfer_failure_rate 12/210 (5.71%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4039",
+        "detail": "ad_29 in scope_1055: qualifying outcomes=84."
+      },
+      {
+        "source_id": "secondary-report_1990",
+        "detail": "ad_29 in scope_1055: number_transfer_failure_rate 30/414 (7.25%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4041",
+        "detail": "ad_28 in scope_1056: qualifying outcomes=78."
+      },
+      {
+        "source_id": "secondary-report_1991",
+        "detail": "ad_28 in scope_1056: number_transfer_failure_rate 12/180 (6.67%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4043",
+        "detail": "ad_29 in scope_1056: qualifying outcomes=156."
+      },
+      {
+        "source_id": "secondary-report_1992",
+        "detail": "ad_29 in scope_1056: number_transfer_failure_rate 52/696 (7.47%, status=confirmed)."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_29@scope_1056 with a cost per outcome of $4.94, which is the lowest among all ads in scope and meets the primary metric requirement. Ad_28@scope_1056 has a higher cost per outcome ($9.88) and should be avoided as it does not meet the primary metric (number_transfer_failure_rate < 7%)."
+  }
+}

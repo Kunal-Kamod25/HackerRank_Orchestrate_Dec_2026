@@ -1,0 +1,134 @@
+{
+  "case_id": "case_443",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-16",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 956,
+  "completion_tokens": 89,
+  "llm_latency_sec": 1.82,
+  "total_latency_sec": 1.823,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_443",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_923"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_923"
+        },
+        "spend_usd": 986.15,
+        "qualifying_outcomes": 231,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.27,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.54,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 708
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_924"
+        },
+        "spend_usd": 986.15,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.98,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 1.92,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 936
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_443",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-09-16, limit install_eligibility_rejection_rate <= 5%."
+      },
+      {
+        "source_id": "scope_923",
+        "detail": "designated area A (Facebook/facebook_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_924",
+        "detail": "designated area B (Facebook/facebook_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "outcome-report_3626",
+        "detail": "ad_63 in scope_923: qualifying outcomes=231."
+      },
+      {
+        "source_id": "secondary-report_1794",
+        "detail": "ad_63 in scope_923: install_eligibility_rejection_rate 18/708 (2.54%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_347",
+        "detail": "Updated operations approval for campaign delivery in eligible adult exercise areas. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_3628",
+        "detail": "ad_64 in scope_924: qualifying outcomes=165."
+      },
+      {
+        "source_id": "secondary-report_1795",
+        "detail": "ad_64 in scope_924: install_eligibility_rejection_rate 18/936 (1.92%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_349",
+        "detail": "Approved local backup capacity."
+      }
+    ],
+    "rationale": "Based on the provided data, only ad_64@scope_924 meets the eligibility criteria for an eligible first app open. The install_eligibility_rejection_rate of 1.92% is within the threshold (<=5%). Therefore, we can allocate $70 from scope_924 to this ad without exceeding the budget constraints."
+  }
+}

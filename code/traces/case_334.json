@@ -1,0 +1,174 @@
+{
+  "case_id": "case_334",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-10",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1066,
+  "completion_tokens": 115,
+  "llm_latency_sec": 2.403,
+  "total_latency_sec": 2.408,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_334",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_850"
+        },
+        "allocation_usd": 67
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_851"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 33,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_850"
+        },
+        "spend_usd": 1119.43,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.76,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 4.08,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 637
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_850"
+        },
+        "spend_usd": 1119.43,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.15,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 5.26,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 988
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_851"
+        },
+        "spend_usd": 1189.5,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 18.3,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 6.12,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 637
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_334",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-12-10, limit rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_850",
+        "detail": "Greater London (Instagram/instagram_reels): eligible=1, cap=$67.0."
+      },
+      {
+        "source_id": "scope_851",
+        "detail": "West Midlands (Instagram/instagram_reels): eligible=1, cap=$35.0."
+      },
+      {
+        "source_id": "outcome-report_3399",
+        "detail": "ad_21 in scope_850: qualifying outcomes=104."
+      },
+      {
+        "source_id": "secondary-report_1685",
+        "detail": "ad_21 in scope_850: rejected_eligible_area_claim_rate 26/637 (4.08%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_280",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "outcome-report_3401",
+        "detail": "ad_23 in scope_850: qualifying outcomes=182."
+      },
+      {
+        "source_id": "secondary-report_1686",
+        "detail": "ad_23 in scope_850: rejected_eligible_area_claim_rate 52/988 (5.26%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_281",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "outcome-report_3403",
+        "detail": "ad_23 in scope_851: qualifying outcomes=65."
+      },
+      {
+        "source_id": "secondary-report_1687",
+        "detail": "ad_23 in scope_851: rejected_eligible_area_claim_rate 39/637 (6.12%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_23@scope_850 has a lower rejected_eligible_area_claim_rate (5.26%) compared to ad_21@scope_850 (4.08%). Given the budget constraints and the need to fund in eligible markets, we should allocate $67 to scope_850 where ad_23 performed better with a lower rejection rate. The other scope remains unallocated as per the account note."
+  }
+}

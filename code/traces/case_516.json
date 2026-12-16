@@ -1,0 +1,156 @@
+{
+  "case_id": "case_516",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1412,
+  "completion_tokens": 375,
+  "llm_latency_sec": 7.024,
+  "total_latency_sec": 7.031,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_516",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "spend_usd": 721.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 170,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 4.17,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "spend_usd": 721.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 170,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 2.94,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 510
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "holiday pickup availability",
+        "proposed_change": "Remove 'before you order' and add 'for this Apple Watch'",
+        "reference": "Check holiday pickup availability for this Apple Watch before you order.",
+        "reason": "Focus on the specific product being promoted, making it clearer to customers.",
+        "source_id": "ad_09"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_145",
+          "ad_11"
+        ],
+        "varied": [
+          "copy",
+          "visual"
+        ],
+        "held_fixed": [
+          "late_gift_fulfillment_rate"
+        ],
+        "decision_rule": "Primary metric (late gift fulfillment rate) improvement with no secondary limit condition."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_516",
+        "detail": "Objective max_confirmed_outcomes, budget $125, cutoff 2026-12-18, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_1325",
+        "detail": "Twin Cities (Google Ads/google_display): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_1326",
+        "detail": "Chicago (Google Ads/google_display): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4827",
+        "detail": "ad_09 in scope_1325: qualifying outcomes=170."
+      },
+      {
+        "source_id": "secondary-report_2317",
+        "detail": "ad_09 in scope_1325: late_gift_fulfillment_rate 20/480 (4.17%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4829",
+        "detail": "ad_11 in scope_1325: qualifying outcomes=170."
+      },
+      {
+        "source_id": "secondary-report_2318",
+        "detail": "ad_11 in scope_1325: late_gift_fulfillment_rate 15/510 (2.94%, status=confirmed)."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "Focus on the specific product being promoted, making it clearer to customers."
+      }
+    ],
+    "rationale": "The existing ads are analyzed and compared, focusing on the copy and visual elements for improved clarity regarding holiday pickup availability. A follow-up test is proposed to further improve late gift fulfillment rate without violating any secondary limits."
+  }
+}

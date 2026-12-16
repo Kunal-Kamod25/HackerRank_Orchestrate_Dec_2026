@@ -1,0 +1,126 @@
+{
+  "case_id": "case_114",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 870,
+  "completion_tokens": 98,
+  "llm_latency_sec": 2.196,
+  "total_latency_sec": 2.203,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_114",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "spend_usd": 114.08,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.43,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": 7.89,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 76
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "spend_usd": 114.08,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.51,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": 7.53,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 7,
+          "denominator": 93
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_114",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-07-01, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_372",
+        "detail": "Atlanta (Instagram/instagram_reels): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "outcome-report_1783",
+        "detail": "ad_81 in scope_372: qualifying outcomes=21."
+      },
+      {
+        "source_id": "secondary-report_949",
+        "detail": "ad_81 in scope_372: substitution_rate 6/76 (7.89%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1781",
+        "detail": "ad_82 in scope_372: qualifying outcomes=12."
+      },
+      {
+        "source_id": "secondary-report_950",
+        "detail": "ad_82 in scope_372: substitution_rate 7/93 (7.53%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_80",
+        "detail": "Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_81 has a lower substitution rate of 7.89% compared to ad_82's 7.53%, indicating it may be more cost-effective for fulfilling first grocery orders in Atlanta. Given that both ads are within budget and have confirmed outcomes, we recommend holding all $160 until at least one eligible customer confirms a paid, fulfilled order."
+  }
+}

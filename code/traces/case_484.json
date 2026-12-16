@@ -1,0 +1,134 @@
+{
+  "case_id": "case_484",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-18",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1089,
+  "completion_tokens": 113,
+  "llm_latency_sec": 2.186,
+  "total_latency_sec": 2.189,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_484",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_957"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_957"
+        },
+        "spend_usd": 796.86,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.67,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 1350
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_959"
+        },
+        "spend_usd": 796.86,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.38,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 3.07,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 1141
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_484",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-09-18, limit install_eligibility_rejection_rate <= 5%."
+      },
+      {
+        "source_id": "scope_957",
+        "detail": "designated area A (Facebook/facebook_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_958",
+        "detail": "designated area A (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_959",
+        "detail": "designated area B (Facebook/facebook_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_960",
+        "detail": "designated area B (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_3730",
+        "detail": "ad_63 in scope_957: qualifying outcomes=153."
+      },
+      {
+        "source_id": "secondary-report_1844",
+        "detail": "ad_63 in scope_957: install_eligibility_rejection_rate 36/1350 (2.67%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3734",
+        "detail": "ad_64 in scope_959: qualifying outcomes=108."
+      },
+      {
+        "source_id": "secondary-report_1846",
+        "detail": "ad_64 in scope_959: install_eligibility_rejection_rate 35/1141 (3.07%, status=confirmed)."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_64@scope_959 with a cost per outcome of $7.38, which is the lowest among eligible ads. Ad_64@scope_959 has an install eligibility rejection rate of 3.07%, meeting the campaign's requirement of less than or equal to 5%. Ads in scope_958 and scope_960 are ineligible due to their `eligible=false` status."
+  }
+}

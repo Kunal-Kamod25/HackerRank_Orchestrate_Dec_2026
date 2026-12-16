@@ -1,0 +1,154 @@
+{
+  "case_id": "case_126",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "model": "qwen2.5:3b",
+  "llm_calls": 6,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 12178,
+  "completion_tokens": 2222,
+  "llm_latency_sec": 2.817,
+  "total_latency_sec": 40.922,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_126",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 53,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 15.13,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 6.45,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 558
+        }
+      },
+      {
+        "ad_variant_id": "ad_198",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 39,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 20.56,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 7.35,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 612
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_126",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_198) spent $801.9, 39 outcomes (CPO $20.56), secondary 7.35% (meets_limit=True); arm_02 (ad_199) spent $801.9, 53 outcomes (CPO $15.13), secondary 6.45% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_126",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-02-06, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1120",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$145.0."
+      },
+      {
+        "source_id": "scope_1121",
+        "detail": "West Coast (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5230",
+        "detail": "ad_199 in scope_1120: qualifying outcomes=53."
+      },
+      {
+        "source_id": "secondary-report_2077",
+        "detail": "ad_199 in scope_1120: post_publish_verification_failure_rate 36/558 (6.45%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_807",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "outcome-report_5231",
+        "detail": "ad_198 in scope_1120: qualifying outcomes=39."
+      },
+      {
+        "source_id": "secondary-report_2078",
+        "detail": "ad_198 in scope_1120: post_publish_verification_failure_rate 45/612 (7.35%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_808",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_126",
+        "detail": "Completed A/B comparison reported 2026-02-05."
+      }
+    ],
+    "rationale": "The Northeast Lovable account allocated $145 to scope_1120 for the campaign, with ads ad_198 and ad_199 running within this scope. The cost per outcome was confirmed at $15.13 and $20.56 respectively, meeting the post-publish verification failure rate threshold of less than 10%. Given that both ads met their qualifying criteria, no further allocation is needed as they are already fully utilized. A follow-up test could be proposed on a different segment or variation of the creative to improve performance."
+  }
+}

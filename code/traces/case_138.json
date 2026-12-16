@@ -1,0 +1,204 @@
+{
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1471,
+  "completion_tokens": 531,
+  "llm_latency_sec": 9.67,
+  "total_latency_sec": 9.677,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_138",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "allocation_usd": 58
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 46,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "spend_usd": 112,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.67,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 5.88,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 51
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "spend_usd": 112,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.22,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 6.25,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 48
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "spend_usd": 112,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.61,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 10.17,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 59
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "visual",
+        "proposed_change": "Remove the chocolate bar image, replace with Santa Claus character holding reindeer",
+        "reference": "Frame 1: A purple advertisement for a chocolate bar called \"Cadbury\" with a white background and a picture of a chocolate bar. The time stamp is 00:00.",
+        "reason": "Improve visual appeal and relevance to Christmas theme"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "visual",
+        "proposed_change": "Replace Santa Claus with Cadbury logo, remove text",
+        "reference": "Frame 1: A purple square with a white cartoon character of Santa Claus wearing a red hat and holding a reindeer. The text \"SEND YOUR GIFT TO THE MINDLESS\" is displayed.",
+        "reason": "Align visuals with brand identity and reduce clutter"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "London video experiment"
+        ],
+        "varied": [
+          "video overlay text and visuals, Santa Claus character to Cadbury logo transition"
+        ],
+        "held_fixed": [
+          "CTA, copy, and visual elements remain unchanged"
+        ],
+        "decision_rule": "Primary metric (claim rate) improvement in the London arm compared to West Midlands.",
+        "estimated_cost_usd": 46,
+        "available_for_test_usd": 46,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_138",
+        "detail": "Objective cost_per_outcome, budget $181, cutoff 2026-12-09, limit rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_295",
+        "detail": "Greater London (Facebook/facebook_feed): eligible=1, cap=$76.0."
+      },
+      {
+        "source_id": "scope_296",
+        "detail": "West Midlands (Facebook/facebook_feed): eligible=1, cap=$77.0."
+      },
+      {
+        "source_id": "outcome-report_1523",
+        "detail": "ad_21 in scope_295: qualifying outcomes=24."
+      },
+      {
+        "source_id": "secondary-report_831",
+        "detail": "ad_21 in scope_295: rejected_eligible_area_claim_rate 3/51 (5.88%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_22",
+        "detail": "Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-10. The existing booth cut remains approved for rollout. Media is $23 per arm with no setup charge. The slot takes 19 unique eligible people per arm, with 24 available per arm and room to assign 21 per arm each day. Allow two days after delivery for the claims review. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero."
+      },
+      {
+        "source_id": "outcome-report_1525",
+        "detail": "ad_23 in scope_296: qualifying outcomes=18."
+      },
+      {
+        "source_id": "secondary-report_832",
+        "detail": "ad_23 in scope_296: rejected_eligible_area_claim_rate 3/48 (6.25%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1527",
+        "detail": "ad_23 in scope_295: qualifying outcomes=31."
+      },
+      {
+        "source_id": "secondary-report_833",
+        "detail": "ad_23 in scope_295: rejected_eligible_area_claim_rate 6/59 (10.17%, status=confirmed)."
+      }
+    ],
+    "rationale": "The rollout will focus on Greater London first due to higher participation rates and media spend. For the follow-up test, we propose a video experiment in London with a transition from Santa Claus character to Cadbury logo for visual appeal. The cost is $46.0, fitting within the budget and deadline."
+  }
+}

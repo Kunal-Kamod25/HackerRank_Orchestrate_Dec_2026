@@ -1,0 +1,181 @@
+{
+  "case_id": "case_541",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8486,
+  "completion_tokens": 1421,
+  "llm_latency_sec": 2.601,
+  "total_latency_sec": 26.105,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_541",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_250"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_250"
+        },
+        "spend_usd": 425.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 10.87,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 276
+        }
+      },
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_250"
+        },
+        "spend_usd": 255.5,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.52,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 11.11,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 270
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_139",
+        "element": "copy",
+        "proposed_change": "Add 'Verify the assigned workflow result before finishing the exercise.' to the beginning of the copy.",
+        "reference": "original first sentence in ad_187",
+        "reason": "The new line improves verified completion for this cohort, and adding a verification prompt could be beneficial. If evidence is inconclusive, consider changing the design focus on other elements such as CTA or media.",
+        "source_id": "ad_187"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_541",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "finding": "arm_01 (ad_139) spent $425.85, 65 outcomes (CPO $6.55), secondary 10.87% (meets_limit=True); arm_02 (ad_187) spent $425.85, 120 outcomes (CPO $3.55), secondary 10.48% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy",
+          "video_segment_metrics"
+        ],
+        "held_fixed": [
+          "offer and CTA",
+          "media and original body copy",
+          "market, channel"
+        ],
+        "decision_rule": "plain-English switch rule with primary metric (verified completion) and secondary limit (<= 10.87%)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_541",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-11-14, limit workflow_verification_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_250",
+        "detail": "Northeast (YouTube/youtube_in_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_251",
+        "detail": "West Coast (YouTube/youtube_in_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_252",
+        "detail": "Northeast (YouTube/youtube_in_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1478",
+        "detail": "ad_139 in scope_250: qualifying outcomes=65."
+      },
+      {
+        "source_id": "secondary-report_809",
+        "detail": "ad_139 in scope_250: workflow_verification_failure_rate 30/276 (10.87%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1480",
+        "detail": "ad_187 in scope_250: qualifying outcomes=30."
+      },
+      {
+        "source_id": "secondary-report_810",
+        "detail": "ad_187 in scope_250: workflow_verification_failure_rate 30/270 (11.11%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_541",
+        "detail": "Completed A/B comparison reported 2026-11-14."
+      },
+      {
+        "source_id": "ad_187",
+        "detail": "The new line improves verified completion for this cohort, and adding a verification prompt could be beneficial. If evidence is inconclusive, consider changing the design focus on other elements such as CTA or media."
+      }
+    ],
+    "rationale": "For the Northeast GitHub exercise campaign 30, given a budget of $130 to allocate across scopes in the US Northeast (YouTube/youtube_in_feed, en-US), the current allocation is focused on ad_139 with a cost per outcome of $6.55 and a workflow verification failure rate of 10.87%. If evidence from testing does not show improvement in verified completion for this cohort, changes could include modifying the caption to add \"Verify the assigned workflow result before finishing the exercise\" before the original first sentence while keeping other design elements unchanged."
+  }
+}

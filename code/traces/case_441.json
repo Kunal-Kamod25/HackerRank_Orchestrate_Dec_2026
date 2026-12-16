@@ -1,0 +1,174 @@
+{
+  "case_id": "case_441",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1032,
+  "completion_tokens": 93,
+  "llm_latency_sec": 1.86,
+  "total_latency_sec": 1.863,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_441",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_921"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_922"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 25,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_921"
+        },
+        "spend_usd": 206.07,
+        "qualifying_outcomes": 39,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 6.06,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 99
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_921"
+        },
+        "spend_usd": 206.07,
+        "qualifying_outcomes": 57,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.62,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.84,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 137
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_922"
+        },
+        "spend_usd": 218.94,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.3,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 4.84,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 124
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_441",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-08-20, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_921",
+        "detail": "Northeast (LinkedIn/linkedin_feed): eligible=1, cap=$60.0."
+      },
+      {
+        "source_id": "scope_922",
+        "detail": "West Coast (LinkedIn/linkedin_feed): eligible=1, cap=$35.0."
+      },
+      {
+        "source_id": "outcome-report_3619",
+        "detail": "ad_46 in scope_921: qualifying outcomes=39."
+      },
+      {
+        "source_id": "secondary-report_1791",
+        "detail": "ad_46 in scope_921: failed_guide_delivery_rate 6/99 (6.06%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_344",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "outcome-report_3621",
+        "detail": "ad_47 in scope_921: qualifying outcomes=57."
+      },
+      {
+        "source_id": "secondary-report_1792",
+        "detail": "ad_47 in scope_921: failed_guide_delivery_rate 8/137 (5.84%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_345",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "outcome-report_3623",
+        "detail": "ad_47 in scope_922: qualifying outcomes=30."
+      },
+      {
+        "source_id": "secondary-report_1793",
+        "detail": "ad_47 in scope_922: failed_guide_delivery_rate 6/124 (4.84%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the performance data, ad_47@scope_921 has a lower cost per unique confirmed AI factory guide download (3.62 vs 5.28), meeting the failed_guide_delivery_rate threshold of <= 8%. Therefore, we should fund ad_47 in scope_921 with $60 to maximize ROI within the budget constraints."
+  }
+}

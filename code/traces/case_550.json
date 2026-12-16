@@ -1,0 +1,186 @@
+{
+  "case_id": "case_550",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8303,
+  "completion_tokens": 1664,
+  "llm_latency_sec": 1.879,
+  "total_latency_sec": 32.225,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_550",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_131"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_131"
+        },
+        "spend_usd": 864.64,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 91,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 5.49,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 637
+        }
+      },
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_131"
+        },
+        "spend_usd": 864.64,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 154,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 5.36,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 784
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Added an opening line to the existing ad copy. The caption opens with “Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target”.",
+        "reference": "ad_09",
+        "reason": "Creative edit in Twin Cities",
+        "source_id": "ad_09"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Added an opening line to the existing ad copy. The caption opens with “Check holiday pickup availability for this Apple Watch before you order.”",
+        "reference": "ad_145",
+        "reason": "Creative edit in Twin Cities",
+        "source_id": "ad_145"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Target control in Twin Cities. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See…” The button reads “Shop Now”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Target control ran on Facebook feed in Twin Cities on 2026-12-07."
+        ],
+        "finding": "arm_01 (ad_09) spent $864.64, 91 outcomes (CPO $9.5), secondary 5.49% (meets_limit=True); arm_02 (ad_145) spent $864.64, 154 outcomes (CPO $5.61), secondary 5.36% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "platform and placement, delivery dates, media asset, offer, original body text"
+        ],
+        "decision_rule": "plain-English switch rule with primary metric (CPM) and secondary limit (CPA)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_550",
+        "detail": "Objective max_confirmed_outcomes, budget $125, cutoff 2026-12-19, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_131",
+        "detail": "Twin Cities (Facebook/facebook_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_132",
+        "detail": "Chicago (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1114",
+        "detail": "ad_09 in scope_131: qualifying outcomes=91."
+      },
+      {
+        "source_id": "secondary-report_618",
+        "detail": "ad_09 in scope_131: late_gift_fulfillment_rate 35/637 (5.49%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1116",
+        "detail": "ad_145 in scope_131: qualifying outcomes=154."
+      },
+      {
+        "source_id": "secondary-report_619",
+        "detail": "ad_145 in scope_131: late_gift_fulfillment_rate 42/784 (5.36%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_550",
+        "detail": "Completed A/B comparison reported 2026-12-16."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "Creative edit in Twin Cities"
+      },
+      {
+        "source_id": "ad_145",
+        "detail": "Creative edit in Twin Cities"
+      }
+    ],
+    "rationale": "The campaign allocated $125 across ads targeting featured Apple products in Twin Cities for the December gifting window. Ad 145 performed slightly better with a lower late gift fulfillment rate of 5.36% compared to ad 09 at 5.49%, despite spending more, and is recommended for continued use before the next flight."
+  }
+}

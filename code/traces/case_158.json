@@ -1,0 +1,125 @@
+{
+  "case_id": "case_158",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 973,
+  "completion_tokens": 95,
+  "llm_latency_sec": 2.011,
+  "total_latency_sec": 2.014,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {
+      "ad_123": 22.0,
+      "ad_124": 25.0
+    },
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_158",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "spend_usd": 996.93,
+        "qualifying_outcomes": 220,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3843.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 5.13,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 858
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "spend_usd": 996.93,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3403.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 4.17,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 720
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_158",
+        "detail": "Objective net_value, budget $155, cutoff 2026-06-17, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1387",
+        "detail": "New York (Instagram/instagram_stories): eligible=1, cap=$155.0."
+      },
+      {
+        "source_id": "outcome-report_5002",
+        "detail": "ad_123 in scope_1387: qualifying outcomes=220."
+      },
+      {
+        "source_id": "secondary-report_2394",
+        "detail": "ad_123 in scope_1387: coastal_collection_return_rate 44/858 (5.13%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_5004",
+        "detail": "ad_124 in scope_1387: qualifying outcomes=176."
+      },
+      {
+        "source_id": "secondary-report_2395",
+        "detail": "ad_124 in scope_1387: coastal_collection_return_rate 30/720 (4.17%, status=confirmed)."
+      }
+    ],
+    "rationale": "Ad_123 with Bose copy and image has a higher signed contribution of $22 per unit, aligning with the published terms. Ad_124's video ad is not selected due to lower signed contribution of $25 compared to Ad_123."
+  }
+}

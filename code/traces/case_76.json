@@ -1,0 +1,126 @@
+{
+  "case_id": "case_76",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 998,
+  "completion_tokens": 90,
+  "llm_latency_sec": 2.325,
+  "total_latency_sec": 2.332,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_76",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "spend_usd": 1234.08,
+        "qualifying_outcomes": 288,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.29,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "unit": "percent",
+          "value": 83.33,
+          "status": "confirmed",
+          "limit": 88.0,
+          "operator": ">=",
+          "meets_limit": false,
+          "numerator": 90,
+          "denominator": 108
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "spend_usd": 1234.08,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.43,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "unit": "percent",
+          "value": 88.18,
+          "status": "confirmed",
+          "limit": 88.0,
+          "operator": ">=",
+          "meets_limit": true,
+          "numerator": 97,
+          "denominator": 110
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_76",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-12-11, limit approved_poster_share_of_qr_entries >= 88%."
+      },
+      {
+        "source_id": "scope_353",
+        "detail": "Greater London (YouTube/youtube_in_feed): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "scope_354",
+        "detail": "Dublin (YouTube/youtube_in_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1710",
+        "detail": "ad_21 in scope_353: qualifying outcomes=288."
+      },
+      {
+        "source_id": "secondary-report_2511",
+        "detail": "ad_21 in scope_353: approved_poster_share_of_qr_entries 90/108 (83.33%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1712",
+        "detail": "ad_23 in scope_353: qualifying outcomes=192."
+      },
+      {
+        "source_id": "secondary-report_2512",
+        "detail": "ad_23 in scope_353: approved_poster_share_of_qr_entries 97/110 (88.18%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, only ad_23@scope_353 meets the requirement of having an approved_poster_share_of_qr_entries >= 88% (88.18%). The other ads are either ineligible or do not meet the criteria. Therefore, we allocate the entire budget to ad_23@scope_353."
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "case_id": "case_399",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8388,
+  "completion_tokens": 1813,
+  "llm_latency_sec": 2.318,
+  "total_latency_sec": 31.022,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_399",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_233"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_233"
+        },
+        "spend_usd": 373.4,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 2356.6,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 6.61,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 242
+        }
+      },
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_233"
+        },
+        "spend_usd": 373.4,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 4246.6,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": null,
+          "status": "pending",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": null,
+          "denominator": 279
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Replace the current copy with 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.'",
+        "reference": "ad_123",
+        "reason": "The proposed creative edit aligns with the existing ad's content and maintains the same product focus.",
+        "source_id": "ad_123"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "visual",
+        "proposed_change": "Replace the current image with a new one that features a young man wearing a blue jacket and hoodie, similar to the existing ad but updated for the Coastal Collection.",
+        "reference": "ad_123",
+        "reason": "The proposed visual change maintains the product focus while updating the imagery to align with the new creative edit in New York.",
+        "source_id": "ad_123"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_399",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Bose control in New York. The caption opens with “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Bose control ran on Instagram feed in New York on 2026-06-05."
+        ],
+        "finding": "arm_01 (ad_123) spent $373.4, 65 outcomes (CPO $5.74), secondary 6.61% (meets_limit=True); arm_02 (ad_182) spent $373.4, 110 outcomes (CPO $3.39), secondary None% (meets_limit=None)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy",
+          "visual"
+        ],
+        "held_fixed": [
+          "platform and placement, delivery dates, media asset, offer, original branding"
+        ],
+        "decision_rule": "The comparison will isolate the changes in copy and visual elements to determine their impact on sales."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_399",
+        "detail": "Objective net_value, budget $155, cutoff 2026-06-20, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_233",
+        "detail": "New York (Instagram/instagram_feed): eligible=1, cap=$155.0."
+      },
+      {
+        "source_id": "scope_234",
+        "detail": "Massachusetts (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1424",
+        "detail": "ad_123 in scope_233: qualifying outcomes=65."
+      },
+      {
+        "source_id": "secondary-report_780",
+        "detail": "ad_123 in scope_233: coastal_collection_return_rate 16/242 (6.61%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1426",
+        "detail": "ad_182 in scope_233: qualifying outcomes=110."
+      },
+      {
+        "source_id": "secondary-report_781",
+        "detail": "ad_182 in scope_233: coastal_collection_return_rate None/279 (None%, status=pending)."
+      },
+      {
+        "source_id": "ab-test_399",
+        "detail": "Completed A/B comparison reported 2026-06-18."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "The proposed creative edit aligns with the existing ad's content and maintains the same product focus."
+      }
+    ],
+    "rationale": "The campaign allocation decision initially allocated $155 to scope_233 (New York) for ad_123 with a net value of $2356.6 after accounting for returns. Given the positive performance and meeting the qualifying outcome, the team can proceed with applying the proposed creative edit in New York before moving on to the next flight. The focus will be on selling limited-edition Bose Coastal Collection headphones and earbuds while accounting for available stock and returns."
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "case_id": "case_413",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-09",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1077,
+  "completion_tokens": 100,
+  "llm_latency_sec": 2.191,
+  "total_latency_sec": 2.196,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_413",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "spend_usd": 923.49,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.66,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 8.11,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 333
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "spend_usd": 923.49,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.7,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 7.81,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 448
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_413",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-05-09, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1283",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_1284",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_1285",
+        "detail": "Midwest (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4709",
+        "detail": "ad_127 in scope_1284: qualifying outcomes=198."
+      },
+      {
+        "source_id": "secondary-report_2269",
+        "detail": "ad_127 in scope_1284: featured_bar_substitution_rate 27/333 (8.11%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4711",
+        "detail": "ad_128 in scope_1284: qualifying outcomes=162."
+      },
+      {
+        "source_id": "secondary-report_2270",
+        "detail": "ad_128 in scope_1284: featured_bar_substitution_rate 35/448 (7.81%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_127 in scope_1284 (Northeast) has a lower cost per outcome ($4.66) and meets the substitution rate requirement (8.11%). The budget is allocated to this winning combination as it aligns with the client's primary metric of Cost per retained order containing a Creme Bar."
+  }
+}

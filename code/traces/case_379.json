@@ -1,0 +1,182 @@
+{
+  "case_id": "case_379",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 10952,
+  "completion_tokens": 1854,
+  "llm_latency_sec": 3.837,
+  "total_latency_sec": 37.304,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_379",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_206",
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 15.26,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 8.96,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 402
+        }
+      },
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.27,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 8.7,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 414
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_206",
+        "element": "CTA",
+        "proposed_change": "Change CTA to 'Sign Up'",
+        "reference": "Open the starter exercise",
+        "reason": "To align with the current production clearance and existing experiment results.",
+        "source_id": "ad_206"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_379",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_206) spent $473.16, 31 outcomes (CPO $15.26), secondary 8.96% (meets_limit=True); arm_02 (ad_207) spent $473.16, 42 outcomes (CPO $11.27), secondary 8.7% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "Eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held"
+        ],
+        "decision_rule": "Plain-English switch rule with primary metric (CPM) and secondary limit (8.96%)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_379",
+        "detail": "Objective cost_per_outcome, budget $125, cutoff 2026-10-08, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1268",
+        "detail": "Northeast (LinkedIn/linkedin_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_1269",
+        "detail": "West Coast (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5248",
+        "detail": "ad_206 in scope_1268: qualifying outcomes=31."
+      },
+      {
+        "source_id": "secondary-report_2248",
+        "detail": "ad_206 in scope_1268: first_exercise_test_failure_rate 36/402 (8.96%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_861",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "outcome-report_5249",
+        "detail": "ad_207 in scope_1268: qualifying outcomes=42."
+      },
+      {
+        "source_id": "secondary-report_2249",
+        "detail": "ad_207 in scope_1268: first_exercise_test_failure_rate 36/414 (8.7%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_862",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_379",
+        "detail": "Completed A/B comparison reported 2026-10-07."
+      },
+      {
+        "source_id": "ad_206",
+        "detail": "To align with the current production clearance and existing experiment results."
+      }
+    ],
+    "rationale": "The Northeast Cursor account has allocated $125 to test two starter exercises for the first agent change review metric. Ad_206 and Ad_207 are running in scope 1268 (Northeast), with Ad_206 having a higher cost per outcome at $15.26 compared to Ad_207's $11.27. The current allocation is based on the existing experiment, which shows that both ads have met their first_exercise_test_failure_rate target of less than 12%. A change could be proposed by testing a different video segment within Ad_207 or exploring variations in the presentation style to potentially improve performance without changing any core elements. The current allocation can go live today as it is already set up"
+  }
+}

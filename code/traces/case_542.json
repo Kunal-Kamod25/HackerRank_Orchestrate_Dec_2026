@@ -1,0 +1,126 @@
+{
+  "case_id": "case_542",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-25",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 953,
+  "completion_tokens": 83,
+  "llm_latency_sec": 1.832,
+  "total_latency_sec": 1.839,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_542",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_606"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_606"
+        },
+        "spend_usd": 432.54,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.79,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 3.0,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 9,
+          "denominator": 300
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_606"
+        },
+        "spend_usd": 432.54,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.15,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 0.0,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 405
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_542",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-10-25, limit live_mode_misrouting_rate <= 2%."
+      },
+      {
+        "source_id": "scope_606",
+        "detail": "US Eastern (LinkedIn/linkedin_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_607",
+        "detail": "US Pacific (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2593",
+        "detail": "ad_107 in scope_606: qualifying outcomes=114."
+      },
+      {
+        "source_id": "secondary-report_1306",
+        "detail": "ad_107 in scope_606: live_mode_misrouting_rate 9/300 (3.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2595",
+        "detail": "ad_108 in scope_606: qualifying outcomes=84."
+      },
+      {
+        "source_id": "secondary-report_1307",
+        "detail": "ad_108 in scope_606: live_mode_misrouting_rate 0/405 (0.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "ad_108 in scope_606 meets the live_mode_misrouting_rate requirement at 0.0%, earning $140 of the budget with a cost per outcome of $5.15, while ad_107 in scope_607 exceeds the misrouting rate threshold and is ineligible."
+  }
+}

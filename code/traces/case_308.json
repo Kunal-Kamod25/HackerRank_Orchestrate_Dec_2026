@@ -1,0 +1,141 @@
+{
+  "case_id": "case_308",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1163,
+  "completion_tokens": 75,
+  "llm_latency_sec": 1.911,
+  "total_latency_sec": 1.919,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_308",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_482"
+        },
+        "allocation_usd": 55
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_482"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_482"
+        },
+        "spend_usd": 617.33,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 70,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 7.92,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 202
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_482"
+        },
+        "spend_usd": 617.33,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 98,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 7.04,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 426
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_308",
+        "detail": "Objective max_confirmed_outcomes, budget $120, cutoff 2026-08-27, limit first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_482",
+        "detail": "Texas (LinkedIn/linkedin_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_483",
+        "detail": "Sydney (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2171",
+        "detail": "ad_131 in scope_482: qualifying outcomes=70."
+      },
+      {
+        "source_id": "secondary-report_1117",
+        "detail": "ad_131 in scope_482: first_sandbox_publish_failure_rate 16/202 (7.92%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_734",
+        "detail": "Signed indivisible booking for the next flight: $112 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "outcome-report_2170",
+        "detail": "ad_132 in scope_482: qualifying outcomes=98."
+      },
+      {
+        "source_id": "secondary-report_1118",
+        "detail": "ad_132 in scope_482: first_sandbox_publish_failure_rate 30/426 (7.04%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_736",
+        "detail": "Signed indivisible booking for the next flight: $55 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      }
+    ],
+    "rationale": "ad_132 has the lowest first_sandbox_publish_failure_rate at 7.04%, qualifying it for the highest total verified first publications from one of the offered LinkedIn blocks within the Texas scope, while ad_131 exceeds its failure rate at 7.92%."
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "case_id": "case_139",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 880,
+  "completion_tokens": 69,
+  "llm_latency_sec": 1.56,
+  "total_latency_sec": 1.565,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_139",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_386"
+        },
+        "allocation_usd": 80
+      }
+    ],
+    "unallocated_budget_usd": 80,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_386"
+        },
+        "spend_usd": 72.82,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 7.14,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 28
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_386"
+        },
+        "spend_usd": 72.82,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.62,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 7.41,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 27
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_139",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-03-24, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_386",
+        "detail": "California (Instagram/instagram_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "outcome-report_1832",
+        "detail": "ad_41 in scope_386: qualifying outcomes=None."
+      },
+      {
+        "source_id": "secondary-report_970",
+        "detail": "ad_41 in scope_386: eligible_fold8_return_rate 2/28 (7.14%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1831",
+        "detail": "ad_42 in scope_386: qualifying outcomes=11."
+      },
+      {
+        "source_id": "secondary-report_971",
+        "detail": "ad_42 in scope_386: eligible_fold8_return_rate 2/27 (7.41%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_85",
+        "detail": "Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "The pending ad_41 has a lower cost per outcome of $6.62 compared to the confirmed ad_42 at $7.41, making it more cost-effective and eligible for budget allocation."
+  }
+}

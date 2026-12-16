@@ -1,0 +1,174 @@
+{
+  "case_id": "case_471",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8019,
+  "completion_tokens": 1517,
+  "llm_latency_sec": 2.725,
+  "total_latency_sec": 26.152,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_471",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_152"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_152"
+        },
+        "spend_usd": 981.6,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.76,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 8.74,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 824
+        }
+      },
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_152"
+        },
+        "spend_usd": 981.6,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 9.2,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 696
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "copy",
+        "proposed_change": "Added an opening line to the existing ad copy.",
+        "reference": "ad_33",
+        "reason": "The proposed creative edit adds a new opening line to the current ad copy, which is aligned with the A/B test results where Arm B (ad_153) outperformed Arm A (ad_33).",
+        "source_id": "ad_153"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_471",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the DailyObjects control in Mumbai. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Find the Stack Leatherette case for your phone model and pick the colour that suits you.” The ad has no CTA label."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The DailyObjects control ran on Instagram feed in Mumbai on 2025-12-14."
+        ],
+        "finding": "arm_01 (ad_33) spent $981.6, 112 outcomes (CPO $8.76), secondary 8.74% (meets_limit=True); arm_02 (ad_153) spent $981.6, 184 outcomes (CPO $5.33), secondary 9.2% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "audience eligibility, platform and placement, delivery dates, media asset, offer, original branding"
+        ],
+        "decision_rule": "The comparison isolates the change in ad copy between Arm A (ad_33) and Arm B (ad_153)."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_471",
+        "detail": "Objective cost_per_outcome, budget $150, cutoff 2026-05-16, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_152",
+        "detail": "Mumbai (Instagram/instagram_feed): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "scope_153",
+        "detail": "Delhi NCR (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1178",
+        "detail": "ad_33 in scope_152: qualifying outcomes=112."
+      },
+      {
+        "source_id": "secondary-report_651",
+        "detail": "ad_33 in scope_152: eligible_case_return_rate 72/824 (8.74%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1180",
+        "detail": "ad_153 in scope_152: qualifying outcomes=184."
+      },
+      {
+        "source_id": "secondary-report_652",
+        "detail": "ad_153 in scope_152: eligible_case_return_rate 64/696 (9.2%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_471",
+        "detail": "Completed A/B comparison reported 2025-12-23."
+      },
+      {
+        "source_id": "ad_153",
+        "detail": "The proposed creative edit adds a new opening line to the current ad copy, which is aligned with the A/B test results where Arm B (ad_153) outperformed Arm A (ad_33)."
+      }
+    ],
+    "rationale": "The campaign allocated $150 across two scopes: Mumbai (ad_33) and Delhi NCR (ad_153). Ad_33 spent $981.6 on 112 impressions with a cost per outcome of $8.76, meeting the eligible case return rate threshold of 8.74%. Ad_153 spent $981.6 on 184 impressions at a cost per outcome of $5.33 and met the same return rate threshold of 9.2%. The team is considering applying the proposed creative edit in ad_153 before the next flight deadline."
+  }
+}

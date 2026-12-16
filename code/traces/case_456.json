@@ -1,0 +1,182 @@
+{
+  "case_id": "case_456",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 10776,
+  "completion_tokens": 1630,
+  "llm_latency_sec": 2.444,
+  "total_latency_sec": 29.141,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_456",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1303"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1303"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.34,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 6.56,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 427
+        }
+      },
+      {
+        "ad_variant_id": "ad_194",
+        "scope": {
+          "scope_id": "scope_1303"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.24,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 7.46,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 536
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_194",
+        "element": "copy, cta, visual details",
+        "proposed_change": "Change the copy to 'Explore what you can do on the Galaxy Z Fold8.' and keep the existing image detail.",
+        "reference": "video-segment_530(ad=ad_195)",
+        "reason": "The current creative is performing well, but a slight change in the copy could potentially improve engagement. The video segment with the highest CTA/100 is from ad_195, which will be used as reference for the proposed change.",
+        "source_id": "ad_194"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_456",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_194) spent $775.44, 69 outcomes (CPO $11.24), secondary 7.46% (meets_limit=True); arm_02 (ad_195) spent $775.44, 93 outcomes (CPO $8.34), secondary 6.56% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy, cta, visual details"
+        ],
+        "held_fixed": [
+          "eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held"
+        ],
+        "decision_rule": "Plain-English switch rule with primary metric (sec) and secondary limit"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_456",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-03-26, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1303",
+        "detail": "California (Facebook/facebook_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_1304",
+        "detail": "Texas (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5224",
+        "detail": "ad_195 in scope_1303: qualifying outcomes=93."
+      },
+      {
+        "source_id": "secondary-report_2293",
+        "detail": "ad_195 in scope_1303: eligible_fold8_return_rate 28/427 (6.56%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_789",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "outcome-report_5225",
+        "detail": "ad_194 in scope_1303: qualifying outcomes=69."
+      },
+      {
+        "source_id": "secondary-report_2294",
+        "detail": "ad_194 in scope_1303: eligible_fold8_return_rate 40/536 (7.46%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_790",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_456",
+        "detail": "Completed A/B comparison reported 2026-03-25."
+      },
+      {
+        "source_id": "ad_194",
+        "detail": "The current creative is performing well, but a slight change in the copy could potentially improve engagement. The video segment with the highest CTA/100 is from ad_195, which will be used as reference for the proposed change."
+      }
+    ],
+    "rationale": "The campaign has spent $160 on two ads targeting California switchers with a cost-per-outcome of $8.34 and a return rate of 6.56%. The team can use the observed lift from this allocation to inform their next steps, focusing on the specific video segment that performed best (video-segment_529) for driving CTA clicks. They will propose a follow-up A/B test with the winning creative while keeping other elements unchanged."
+  }
+}

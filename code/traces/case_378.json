@@ -1,0 +1,159 @@
+{
+  "case_id": "case_378",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8549,
+  "completion_tokens": 1551,
+  "llm_latency_sec": 2.189,
+  "total_latency_sec": 31.688,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_378",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_175",
+        "scope": {
+          "scope_id": "scope_215"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_215"
+        },
+        "spend_usd": 637.14,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.17,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 6.6,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 530
+        }
+      },
+      {
+        "ad_variant_id": "ad_175",
+        "scope": {
+          "scope_id": "scope_215"
+        },
+        "spend_usd": 637.14,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.93,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 7.41,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 540
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Change the copy to 'Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.'",
+        "reference": "ad_102",
+        "reason": "The creative edit improved the ad's performance, specifically in terms of CPO and secondary metric.",
+        "source_id": "ad_102"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_378",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The CHAGEE control ran on Instagram feed in Los Angeles on 2026-07-12."
+        ],
+        "finding": "arm_01 (ad_102) spent $637.14, 78 outcomes (CPO $8.17), secondary 6.6% (meets_limit=True); arm_02 (ad_175) spent $637.14, 162 outcomes (CPO $3.93), secondary 7.41% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_378",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-07-25, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_215",
+        "detail": "Los Angeles (Instagram/instagram_feed): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "scope_216",
+        "detail": "Orange County (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1370",
+        "detail": "ad_102 in scope_215: qualifying outcomes=78."
+      },
+      {
+        "source_id": "secondary-report_752",
+        "detail": "ad_102 in scope_215: paid_pickup_cancellation_rate 35/530 (6.6%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1372",
+        "detail": "ad_175 in scope_215: qualifying outcomes=162."
+      },
+      {
+        "source_id": "secondary-report_753",
+        "detail": "ad_175 in scope_215: paid_pickup_cancellation_rate 40/540 (7.41%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_378",
+        "detail": "Completed A/B comparison reported 2026-07-21."
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "The creative edit improved the ad's performance, specifically in terms of CPO and secondary metric."
+      }
+    ],
+    "rationale": "The campaign team allocated the full $135 budget to the creative edit (ad_175) in Los Angeles scope, resulting in a cost per outcome of $3.93 for fulfilled orders, significantly below the target of 8% cancellation rate and outperforming the control ad. This allocation is credited with improving order fulfillment efficiency and can be highlighted as an effective strategy to meet campaign objectives."
+  }
+}

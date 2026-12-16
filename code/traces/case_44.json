@@ -1,0 +1,125 @@
+{
+  "case_id": "case_44",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 984,
+  "completion_tokens": 125,
+  "llm_latency_sec": 2.992,
+  "total_latency_sec": 2.997,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {
+      "ad_50": 22.0,
+      "ad_51": 25.0
+    },
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_44",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "spend_usd": 775.1,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3624.9,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percent",
+          "value": 4.29,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 420
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "spend_usd": 775.1,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3224.9,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percent",
+          "value": 4.84,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 496
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_44",
+        "detail": "Objective net_value, budget $125, cutoff 2026-12-16, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1380",
+        "detail": "Northeast (Instagram/instagram_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "outcome-report_4984",
+        "detail": "ad_50 in scope_1380: qualifying outcomes=200."
+      },
+      {
+        "source_id": "secondary-report_2385",
+        "detail": "ad_50 in scope_1380: late_gift_delivery_rate 18/420 (4.29%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4986",
+        "detail": "ad_51 in scope_1380: qualifying outcomes=160."
+      },
+      {
+        "source_id": "secondary-report_2386",
+        "detail": "ad_51 in scope_1380: late_gift_delivery_rate 24/496 (4.84%, status=confirmed)."
+      }
+    ],
+    "rationale": "Ad_50 with Calico Critters Cozy Cottage playset has a higher signed contribution of $22 per unit, outperforming Ad_51's $25. Both ads are in scope and have met their late gift delivery rate targets."
+  }
+}

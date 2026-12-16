@@ -1,0 +1,197 @@
+{
+  "case_id": "case_598",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1374,
+  "completion_tokens": 407,
+  "llm_latency_sec": 8.261,
+  "total_latency_sec": 8.271,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_598",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "allocation_usd": 82
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "spend_usd": 100,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 6.38,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 47
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "spend_usd": 100,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 6.82,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 44
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "spend_usd": 100,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.7,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 12.73,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 7,
+          "denominator": 55
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Add a line indicating compatibility with the shopper's device model before picking color.",
+        "reference": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+        "reason": "Improve primary metric cost per retained eligible case order by highlighting compatibility."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Baseline: Compatible cases only",
+          "Test: Add compatibility line"
+        ],
+        "varied": [
+          "Copy with compatibility line"
+        ],
+        "held_fixed": [
+          "All other elements remain unchanged"
+        ],
+        "decision_rule": "Primary metric cost per retained eligible case order improves by 1.5% if the test arm is successful.",
+        "estimated_cost_usd": 32,
+        "available_for_test_usd": 65,
+        "fits_budget": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_598",
+        "detail": "Objective cost_per_outcome, budget $207, cutoff 2026-05-13, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_303",
+        "detail": "Mumbai (Facebook/facebook_feed): eligible=1, cap=$106.0."
+      },
+      {
+        "source_id": "scope_304",
+        "detail": "Delhi NCR (Facebook/facebook_feed): eligible=1, cap=$82.0."
+      },
+      {
+        "source_id": "outcome-report_1547",
+        "detail": "ad_33 in scope_303: qualifying outcomes=20."
+      },
+      {
+        "source_id": "secondary-report_843",
+        "detail": "ad_33 in scope_303: eligible_case_return_rate 3/47 (6.38%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_34",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "outcome-report_1549",
+        "detail": "ad_34 in scope_304: qualifying outcomes=14."
+      },
+      {
+        "source_id": "secondary-report_844",
+        "detail": "ad_34 in scope_304: eligible_case_return_rate 3/44 (6.82%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1551",
+        "detail": "ad_34 in scope_303: qualifying outcomes=27."
+      },
+      {
+        "source_id": "secondary-report_845",
+        "detail": "ad_34 in scope_303: eligible_case_return_rate 7/55 (12.73%, status=confirmed)."
+      }
+    ],
+    "rationale": "The proposed A/B test will add a line indicating compatibility with the shopper's device model before picking color, aiming to improve the primary metric cost per retained eligible case order. The test is within budget and deadline constraints."
+  }
+}

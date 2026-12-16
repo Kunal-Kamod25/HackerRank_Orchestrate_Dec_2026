@@ -1,0 +1,195 @@
+{
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 10647,
+  "completion_tokens": 1668,
+  "llm_latency_sec": 3.523,
+  "total_latency_sec": 31.748,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_127",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1122"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_196",
+        "scope": {
+          "scope_id": "scope_1122"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 31.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 7.35,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 340
+        }
+      },
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1122"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 23.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 6.45,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 372
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_196",
+        "element": "CTA",
+        "proposed_change": "Change CTA from 'Learn More' to 'Shop Now'",
+        "reference": "ad_197",
+        "reason": "To align with the current approved cue and ensure a clear call-to-action for immediate action.",
+        "source_id": "ad_196"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "Visual",
+        "proposed_change": "Maintain the current visual as it is effective and aligned with the approved creative.",
+        "reference": "video-segment_536(ad=ad_197)",
+        "reason": "To preserve the existing design elements that are already performing well.",
+        "source_id": "video-segment_536"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_127",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_196) spent $599.76, 19 outcomes (CPO $31.57), secondary 7.35% (meets_limit=True); arm_02 (ad_197) spent $599.76, 26 outcomes (CPO $23.07), secondary 6.45% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "CTA",
+          "Visual"
+        ],
+        "held_fixed": [
+          "Placement, Audience, Offer, Destination, CTA"
+        ],
+        "decision_rule": "Plain-English switch rule with primary metric (CPM) and secondary limit (50% improvement in click-through rate)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_127",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-03-13, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1122",
+        "detail": "Dallas–Fort Worth (Instagram/instagram_feed): eligible=1, cap=$145.0."
+      },
+      {
+        "source_id": "scope_1123",
+        "detail": "Houston (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5226",
+        "detail": "ad_196 in scope_1122: qualifying outcomes=19."
+      },
+      {
+        "source_id": "secondary-report_2080",
+        "detail": "ad_196 in scope_1122: number_transfer_failure_rate 25/340 (7.35%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_795",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "outcome-report_5227",
+        "detail": "ad_197 in scope_1122: qualifying outcomes=26."
+      },
+      {
+        "source_id": "secondary-report_2081",
+        "detail": "ad_197 in scope_1122: number_transfer_failure_rate 24/372 (6.45%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_796",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_127",
+        "detail": "Completed A/B comparison reported 2026-03-12."
+      },
+      {
+        "source_id": "ad_196",
+        "detail": "To align with the current approved cue and ensure a clear call-to-action for immediate action."
+      },
+      {
+        "source_id": "video-segment_536",
+        "detail": "To preserve the existing design elements that are already performing well."
+      }
+    ],
+    "rationale": "The campaign allocation decision shows that both ads performed similarly in terms of cost per outcome ($31.57 and $23.07 respectively), with the primary metric being met (number_transfer_failure_rate <= 10%). The ad_196 had a slightly higher failure rate but also saw more clicks, indicating it might be more effective at driving engagement despite its higher cost. Given that both ads are performing within budget and meeting the key performance indicator, AT&T should reserve only the unpriced bring-your-own-phone creative for future use, keeping the current approved ad package unchanged. For today's allocation, they can reserve the delivery of the video ad_197 in scope_1122 (Dallas–Fort Worth) as it has a lower failure rate and"
+  }
+}

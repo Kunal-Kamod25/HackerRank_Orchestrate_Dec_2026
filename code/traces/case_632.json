@@ -1,0 +1,167 @@
+{
+  "case_id": "case_632",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8289,
+  "completion_tokens": 1529,
+  "llm_latency_sec": 3.078,
+  "total_latency_sec": 33.351,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_632",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_168",
+        "scope": {
+          "scope_id": "scope_194"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_194"
+        },
+        "spend_usd": 461.32,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.61,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 16.67,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 378
+        }
+      },
+      {
+        "ad_variant_id": "ad_168",
+        "scope": {
+          "scope_id": "scope_194"
+        },
+        "spend_usd": 461.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.44,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 17.14,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 420
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "Copy",
+        "proposed_change": "Add a question to the copy asking about potential challenges or benefits of using the Kangoo E-Tech electric van.",
+        "reference": "ad_75",
+        "reason": "To better engage and gather insights from potential customers, especially those considering small fleet operations.",
+        "source_id": "ad_75"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "CTA",
+        "proposed_change": "Change the CTA to 'Get a Quote' instead of 'Learn More'. This aligns with the treatment arm's focus on test drives and fleet bookings.",
+        "reference": "ad_75",
+        "reason": "To better reflect the treatment arm's emphasis on booking test drives and small fleet opportunities.",
+        "source_id": "ad_75"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_632",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Renault control in Greater London. The caption opens with “Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Renault control ran on Instagram feed in Greater London on 2025-08-01."
+        ],
+        "finding": "arm_01 (ad_75) spent $461.32, 48 outcomes (CPO $9.61), secondary 16.67% (meets_limit=True); arm_02 (ad_168) spent $461.32, 104 outcomes (CPO $4.44), secondary 17.14% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_632",
+        "detail": "Objective cost_per_outcome, budget $155, cutoff 2026-04-25, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_194",
+        "detail": "Greater London (Instagram/instagram_feed): eligible=1, cap=$155.0."
+      },
+      {
+        "source_id": "scope_195",
+        "detail": "West Midlands (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1306",
+        "detail": "ad_75 in scope_194: qualifying outcomes=48."
+      },
+      {
+        "source_id": "secondary-report_718",
+        "detail": "ad_75 in scope_194: dealer_no_show_rate 63/378 (16.67%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1308",
+        "detail": "ad_168 in scope_194: qualifying outcomes=104."
+      },
+      {
+        "source_id": "secondary-report_719",
+        "detail": "ad_168 in scope_194: dealer_no_show_rate 72/420 (17.14%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_632",
+        "detail": "Completed A/B comparison reported 2025-08-10."
+      },
+      {
+        "source_id": "ad_75",
+        "detail": "To better engage and gather insights from potential customers, especially those considering small fleet operations."
+      }
+    ],
+    "rationale": "The campaign allocated $155 across Greater London for ad_168, which showed the highest cost per outcome (CPo) at $4.44 compared to ad_75 at $9.61. The improvement in attended eligible Kangoo E-Tech test drives is attributed to this creative edit, with a dealer no-show rate of 17.14%, meeting the qualifying threshold of less than or equal to 18%. This success can be credited to the ad_168 campaign and its focus on encouraging dealers to book test drives directly."
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "case_id": "case_68",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1322,
+  "completion_tokens": 110,
+  "llm_latency_sec": 3.045,
+  "total_latency_sec": 3.052,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_68",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "spend_usd": 885.82,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.54,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 6.25,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 416
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "spend_usd": 885.82,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.19,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 7.35,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 816
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_68",
+        "detail": "Objective cost_per_outcome, budget $125, cutoff 2026-09-27, limit eligible_air_monarch_iv_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1092",
+        "detail": "California (Facebook/facebook_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_1093",
+        "detail": "New York (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4148",
+        "detail": "ad_92 in scope_1092: qualifying outcomes=195."
+      },
+      {
+        "source_id": "secondary-report_2041",
+        "detail": "ad_92 in scope_1092: eligible_air_monarch_iv_return_rate 26/416 (6.25%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4150",
+        "detail": "ad_93 in scope_1092: qualifying outcomes=143."
+      },
+      {
+        "source_id": "secondary-report_2042",
+        "detail": "ad_93 in scope_1092: eligible_air_monarch_iv_return_rate 60/816 (7.35%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_92 in scope_1092 is the most effective with a cost per outcome of $4.54 and an eligible Air Monarch IV return rate of 6.25%. The New Balance ad (ad_95) is not relevant for this engagement target as it does not meet the primary metric requirement. Pending scopes are ineligible, and no other ads show significant improvement in cost per outcome or return rates."
+  }
+}

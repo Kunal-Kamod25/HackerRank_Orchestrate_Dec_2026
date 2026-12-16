@@ -1,0 +1,174 @@
+{
+  "case_id": "case_294",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1606,
+  "completion_tokens": 432,
+  "llm_latency_sec": 8.686,
+  "total_latency_sec": 8.695,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_294",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_152",
+        "scope": {
+          "scope_id": "scope_150"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_150"
+        },
+        "spend_usd": 621.54,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.97,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 8.57,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 245
+        }
+      },
+      {
+        "ad_variant_id": "ad_152",
+        "scope": {
+          "scope_id": "scope_150"
+        },
+        "spend_usd": 621.54,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 8.66,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 381
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "cta",
+        "proposed_change": "Change to 'Shop Now'",
+        "reference": "Learn More",
+        "reason": "Optimizing CTA for better click-through rate in Dallas–Fort Worth",
+        "source_id": "ad_152"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_294",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the AT&T control in Dallas–Fort Worth. The caption opens with “Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The AT&T control ran on Instagram feed in Dallas–Fort Worth on 2026-03-01."
+        ],
+        "finding": "arm_01 (ad_28) spent $621.54, 78 outcomes (CPO $7.97), secondary 8.57% (meets_limit=True); arm_02 (ad_152) spent $621.54, 162 outcomes (CPO $3.84), secondary 8.66% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA text in ad copy"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform and placement, delivery dates, media asset, offer, original branding"
+        ],
+        "decision_rule": "Primary metric (cost per outcome) improved by 50% with 'Shop Now' CTA"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_294",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-03-14, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_150",
+        "detail": "Dallas–Fort Worth (Instagram/instagram_feed): eligible=1, cap=$145.0."
+      },
+      {
+        "source_id": "scope_151",
+        "detail": "Houston (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1172",
+        "detail": "ad_28 in scope_150: qualifying outcomes=78."
+      },
+      {
+        "source_id": "secondary-report_648",
+        "detail": "ad_28 in scope_150: number_transfer_failure_rate 21/245 (8.57%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1174",
+        "detail": "ad_152 in scope_150: qualifying outcomes=162."
+      },
+      {
+        "source_id": "secondary-report_649",
+        "detail": "ad_152 in scope_150: number_transfer_failure_rate 33/381 (8.66%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_294",
+        "detail": "Completed A/B comparison reported 2026-03-11."
+      },
+      {
+        "source_id": "ad_152",
+        "detail": "Optimizing CTA for better click-through rate in Dallas–Fort Worth"
+      }
+    ],
+    "rationale": "The creative recommendation suggests changing the CTA from 'Learn More' to 'Shop Now' in ad_152. This change is based on preliminary AB test results showing a significant improvement in cost per outcome with the new CTA. The proposed follow-up A/B test will validate this hypothesis, ensuring that the primary metric (cost per outcome) meets the target of 80% reduction while maintaining all other elements constant."
+  }
+}

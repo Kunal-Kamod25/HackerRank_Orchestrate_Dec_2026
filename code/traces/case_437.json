@@ -1,0 +1,182 @@
+{
+  "case_id": "case_437",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8914,
+  "completion_tokens": 2073,
+  "llm_latency_sec": 2.368,
+  "total_latency_sec": 35.128,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_437",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "spend_usd": 652.88,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 8.79,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 728
+        }
+      },
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "spend_usd": 652.88,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": null,
+          "status": "pending",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": null,
+          "denominator": 798
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Added an opening line to the existing ad copy. The caption opens with “Pick up”.",
+        "reference": "ad_127(campaign,video,Hershey’s)",
+        "reason": "The proposed creative edit adds a more specific opening line in Arm B compared to Arm A.",
+        "source_id": "ad_127"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "visual",
+        "proposed_change": "Added an image of a woman holding the chocolate bar in Arm B.",
+        "reference": "ad_127(campaign,video,Hershey’s)",
+        "reason": "The proposed creative edit includes a new visual element in Arm B compared to Arm A.",
+        "source_id": "ad_127"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_437",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Hershey’s control in Northeast. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a…” The button reads “Shop Now”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s control ran on Facebook feed in Northeast on 2026-04-25."
+        ],
+        "finding": "arm_01 (ad_127) spent $652.88, 112 outcomes (CPO $5.83), secondary 8.79% (meets_limit=True); arm_02 (ad_183) spent $652.88, 184 outcomes (CPO $3.55), secondary None% (meets_limit=None)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy",
+          "visual"
+        ],
+        "held_fixed": [
+          "audience eligibility, platform and placement, delivery dates, media asset, offer, original branding"
+        ],
+        "decision_rule": "plain-English switch rule with primary metric (CPM) and secondary limit (CTR)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_437",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-05-08, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_237",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_238",
+        "detail": "Midwest (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1436",
+        "detail": "ad_127 in scope_237: qualifying outcomes=112."
+      },
+      {
+        "source_id": "secondary-report_787",
+        "detail": "ad_127 in scope_237: featured_bar_substitution_rate 64/728 (8.79%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1438",
+        "detail": "ad_183 in scope_237: qualifying outcomes=184."
+      },
+      {
+        "source_id": "secondary-report_788",
+        "detail": "ad_183 in scope_237: featured_bar_substitution_rate None/798 (None%, status=pending)."
+      },
+      {
+        "source_id": "ab-test_437",
+        "detail": "Completed A/B comparison reported 2026-05-06."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "The proposed creative edit adds a more specific opening line in Arm B compared to Arm A."
+      }
+    ],
+    "rationale": "The campaign allocation decision for this A/B test focused on allocating $160 to either ad_127 or ad_183 in the Northeast scope. Given that both ads met their cost per outcome (CPo) target of $5.83 and had a featured bar substitution rate within the acceptable limit, the team decided to allocate the full budget to ad_127, which was the control version with slight modifications to its copy. This decision aimed to leverage the existing creative while making minor adjustments for potential effectiveness improvements in retaining orders containing Creme Bars."
+  }
+}

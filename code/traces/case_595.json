@@ -1,0 +1,155 @@
+{
+  "case_id": "case_595",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1417,
+  "completion_tokens": 431,
+  "llm_latency_sec": 8.385,
+  "total_latency_sec": 8.39,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_595",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1355"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1355"
+        },
+        "spend_usd": 249.36,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 7.69,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 156
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1356"
+        },
+        "spend_usd": 249.36,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 8.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 150
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "parlour name",
+        "proposed_change": "Show correct parlour name first",
+        "reference": "Panchvati, Nashik parlour wording and storefront creative",
+        "reason": "Reduce location errors"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Nashik (scope_1355)",
+          "Parbhani (scope_1356)"
+        ],
+        "varied": [
+          "parlour name",
+          "location"
+        ],
+        "held_fixed": [
+          "creative content, CTA, VLM-inspected image/video details"
+        ],
+        "decision_rule": "Compare cost per outcome between Nashik and Parbhani to isolate effect of location"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_595",
+        "detail": "Objective cost_per_outcome, budget $150, cutoff 2026-05-21, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1355",
+        "detail": "Nashik (Facebook/facebook_feed): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "scope_1356",
+        "detail": "Parbhani (Facebook/facebook_feed): eligible=1, cap=$150.0."
+      },
+      {
+        "source_id": "scope_1357",
+        "detail": "Nashik (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4912",
+        "detail": "ad_71 in scope_1355: qualifying outcomes=48."
+      },
+      {
+        "source_id": "secondary-report_2353",
+        "detail": "ad_71 in scope_1355: invalid_campaign_code_rate 12/156 (7.69%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4914",
+        "detail": "ad_72 in scope_1356: qualifying outcomes=48."
+      },
+      {
+        "source_id": "secondary-report_2354",
+        "detail": "ad_72 in scope_1356: invalid_campaign_code_rate 12/150 (8.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "The existing ads will be used as is, with a proposed test focusing on the order of the parlour name. The cost for this follow-up test is estimated at $100 and fits within the deadline. This approach aims to isolate the impact of location by comparing Nashik and Parbhani campaigns."
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "case_id": "case_161",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1632,
+  "completion_tokens": 432,
+  "llm_latency_sec": 7.855,
+  "total_latency_sec": 7.861,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_161",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_208"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_208"
+        },
+        "spend_usd": 638.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 9.35,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 535
+        }
+      },
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_208"
+        },
+        "spend_usd": 638.85,
+        "qualifying_outcomes": 113,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.65,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 10.46,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 57,
+          "denominator": 545
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Add 'before the original first sentence.'",
+        "reference": "Check available Air Monarch IV sizes before ordering.",
+        "reason": "To address the proposed change to the Nike size message in California.",
+        "source_id": "ad_173"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_161",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "arm_01 (ad_92) spent $638.85, 65 outcomes (CPO $9.83), secondary 9.35% (meets_limit=True); arm_02 (ad_173) spent $638.85, 113 outcomes (CPO $5.65), secondary 10.46% (meets_limit=False)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_03",
+          "arm_04"
+        ],
+        "varied": [
+          "The caption adds 'Check available Air Monarch IV sizes before ordering.' before the original first sentence.",
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Primary metric (Cost per retained order) improvement with a secondary limit condition."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_161",
+        "detail": "Objective cost_per_outcome, budget $125, cutoff 2026-09-26, limit eligible_air_monarch_iv_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_208",
+        "detail": "California (Instagram/instagram_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_209",
+        "detail": "New York (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_210",
+        "detail": "California (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1350",
+        "detail": "ad_92 in scope_208: qualifying outcomes=65."
+      },
+      {
+        "source_id": "secondary-report_741",
+        "detail": "ad_92 in scope_208: eligible_air_monarch_iv_return_rate 50/535 (9.35%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1352",
+        "detail": "ad_173 in scope_208: qualifying outcomes=113."
+      },
+      {
+        "source_id": "outcome-report_5217",
+        "detail": "ad_173 in scope_208: qualifying outcomes=113."
+      },
+      {
+        "source_id": "secondary-report_742",
+        "detail": "ad_173 in scope_208: eligible_air_monarch_iv_return_rate 57/545 (10.46%, status=confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2500",
+        "detail": "ad_173 in scope_208: eligible_air_monarch_iv_return_rate 57/545 (10.46%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_161",
+        "detail": "Completed A/B comparison reported 2026-09-26."
+      },
+      {
+        "source_id": "ad_173",
+        "detail": "To address the proposed change to the Nike size message in California."
+      }
+    ],
+    "rationale": "The proposed test will improve the cost per retained order by addressing the new size message in California. The creative recommendation includes adding 'Check available Air Monarch IV sizes before ordering.' to the ad copy, which is expected to reduce return rates and improve sales performance."
+  }
+}

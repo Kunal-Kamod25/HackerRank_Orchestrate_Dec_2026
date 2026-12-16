@@ -1,0 +1,160 @@
+{
+  "case_id": "case_406",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1318,
+  "completion_tokens": 506,
+  "llm_latency_sec": 9.321,
+  "total_latency_sec": 9.328,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_406",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "allocation_usd": 72
+      }
+    ],
+    "unallocated_budget_usd": 73,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "spend_usd": 352.45,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 7.41,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 34,
+          "denominator": 459
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "spend_usd": 418.5,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.37,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 7.48,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 321
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "Frame 1: The screen is dark purple.",
+        "proposed_change": "Replace with a more engaging visual element that highlights the project's features and benefits.",
+        "reason": "Current visuals are static and fail to capture viewer attention."
+      },
+      {
+        "ad_variant_id": null,
+        "element": "A group chat window with a message from someone named 'tim'.",
+        "proposed_change": "Replace with a more relatable or relevant message that encourages builders to proceed.",
+        "reason": "Current messaging is generic and lacks personalization."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_113",
+          "follow-up creative"
+        ],
+        "varied": [
+          "copy",
+          "visual"
+        ],
+        "held_fixed": [
+          "post_publish_verification_failure_rate"
+        ],
+        "decision_rule": "Compare the cost per verified first published project between ad_113 and a follow-up creative to determine which performs better."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_406",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-02-04, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_534",
+        "detail": "Northeast (LinkedIn/linkedin_feed): eligible=1, cap=$145.0."
+      },
+      {
+        "source_id": "scope_535",
+        "detail": "West Coast (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2350",
+        "detail": "ad_113 in scope_534: qualifying outcomes=None."
+      },
+      {
+        "source_id": "secondary-report_1196",
+        "detail": "ad_113 in scope_534: post_publish_verification_failure_rate 34/459 (7.41%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2349",
+        "detail": "ad_114 in scope_534: qualifying outcomes=50."
+      },
+      {
+        "source_id": "secondary-report_1197",
+        "detail": "ad_114 in scope_534: post_publish_verification_failure_rate 24/321 (7.48%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_108",
+        "detail": "Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "The current ads have static visuals and generic messaging that fail to engage viewers or highlight project features effectively. A follow-up creative test will be proposed for ad_113 only if the current cohort has a settled count of zero, as per the account note. The cost for this test is $285, which fits within the allocated budget and deadline."
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "case_id": "case_565",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "model": "qwen2.5:3b",
+  "llm_calls": 4,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 5359,
+  "completion_tokens": 686,
+  "llm_latency_sec": 2.717,
+  "total_latency_sec": 13.36,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_565",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 8.89,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 315
+        }
+      },
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.6,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 8.77,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 570
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_565",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "arm_01 (ad_131) spent $615.9, 55 outcomes (CPO $11.2), secondary 8.89% (meets_limit=True); arm_02 (ad_184) spent $615.9, 110 outcomes (CPO $5.6), secondary 8.77% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_565",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-08-28, limit first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_239",
+        "detail": "Texas (LinkedIn/linkedin_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_240",
+        "detail": "New York (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1442",
+        "detail": "ad_131 in scope_239: qualifying outcomes=55."
+      },
+      {
+        "source_id": "secondary-report_791",
+        "detail": "ad_131 in scope_239: first_sandbox_publish_failure_rate 28/315 (8.89%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1444",
+        "detail": "ad_184 in scope_239: qualifying outcomes=110."
+      },
+      {
+        "source_id": "outcome-report_1446",
+        "detail": "ad_184 in scope_239: qualifying outcomes=110."
+      },
+      {
+        "source_id": "secondary-report_792",
+        "detail": "ad_184 in scope_239: first_sandbox_publish_failure_rate 50/570 (8.77%, status=confirmed)."
+      },
+      {
+        "source_id": "secondary-report_793",
+        "detail": "ad_184 in scope_239: first_sandbox_publish_failure_rate 50/570 (8.77%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_565",
+        "detail": "Completed A/B comparison reported 2026-08-28."
+      }
+    ],
+    "rationale": "In the campaign allocation decision for the exercise, Texas should allocate its $120 budget to the ad campaign that has already passed the first-publication check with a cost per outcome of $5.6 (ad_184) rather than the baseline allocation ($120 to scope 239 in Texas). The newer LinkedIn sandbox ad for the first publication has met the qualifying outcome of having a first-sandbox publish failure rate below 10%, which is less costly compared to the existing campaign. If the edit for the newer ad is not ready, it should be held until the revised version is available."
+  }
+}

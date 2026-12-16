@@ -1,0 +1,166 @@
+{
+  "case_id": "case_523",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1408,
+  "completion_tokens": 390,
+  "llm_latency_sec": 7.951,
+  "total_latency_sec": 7.961,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_523",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1439"
+        },
+        "allocation_usd": 70
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1440"
+        },
+        "allocation_usd": 50
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1439"
+        },
+        "spend_usd": 591.4,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.19,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 7.97,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 140,
+          "denominator": 1757
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1440"
+        },
+        "spend_usd": 591.4,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.82,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 7.79,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 770
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "image",
+        "proposed_change": "Add a PIN-code eligibility checkmark or text overlay.",
+        "reference": "00:04-00:07.8",
+        "reason": "Stating PIN-code eligibility may reduce mismatched clicks as per client's request."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_85",
+          "ad_86"
+        ],
+        "varied": [
+          "image"
+        ],
+        "held_fixed": [
+          "copy",
+          "cta"
+        ],
+        "decision_rule": "First-order delivery failure rate improvement by 1% or more."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_523",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-11-17, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1439",
+        "detail": "Hyderabad (Facebook/facebook_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_1440",
+        "detail": "Pune (Facebook/facebook_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "outcome-report_5130",
+        "detail": "ad_85 in scope_1439: qualifying outcomes=270."
+      },
+      {
+        "source_id": "secondary-report_2458",
+        "detail": "ad_85 in scope_1439: first_order_delivery_failure_rate 140/1757 (7.97%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_602",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5132",
+        "detail": "ad_86 in scope_1440: qualifying outcomes=210."
+      },
+      {
+        "source_id": "secondary-report_2459",
+        "detail": "ad_86 in scope_1440: first_order_delivery_failure_rate 60/770 (7.79%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_603",
+        "detail": "Current signed spend clearance for this placement."
+      }
+    ],
+    "rationale": "The current allocation is $70 for ad_85 in Hyderabad and $50 for ad_86 in Pune. The proposed test will compare the two ads with a focus on image changes to see if it improves first-order delivery failure rate by at least 1%. Given the deadline of November 20, we can afford this test within the remaining budget."
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "case_id": "case_112",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8359,
+  "completion_tokens": 1648,
+  "llm_latency_sec": 2.859,
+  "total_latency_sec": 33.281,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_112",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.71,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 9.09,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 605
+        }
+      },
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.85,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 8.85,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 904
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "copy",
+        "proposed_change": "Change the copy to 'Check delivery for your PIN code before browsing the first-order offer.'",
+        "reference": "ad_172(campaign,image,Flipkart)",
+        "reason": "The creative edit improved the click-through rate (CTR) and conversion rates compared to the control ad. The new copy is more direct and emphasizes the delivery process, which may have increased user engagement.",
+        "source_id": "ad_85"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_112",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Flipkart control in Hyderabad. The caption opens with “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Flipkart control ran on Google display in Hyderabad on 2026-07-25."
+        ],
+        "finding": "arm_01 (ad_85) spent $863.12, 112 outcomes (CPO $7.71), secondary 9.09% (meets_limit=True); arm_02 (ad_172) spent $863.12, 224 outcomes (CPO $3.85), secondary 8.85% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_112",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-11-20, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_204",
+        "detail": "Hyderabad (Google Ads/google_display): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_205",
+        "detail": "Pune (Google Ads/google_display): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1336",
+        "detail": "ad_85 in scope_204: qualifying outcomes=112."
+      },
+      {
+        "source_id": "secondary-report_734",
+        "detail": "ad_85 in scope_204: first_order_delivery_failure_rate 55/605 (9.09%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1338",
+        "detail": "ad_172 in scope_204: qualifying outcomes=224."
+      },
+      {
+        "source_id": "secondary-report_735",
+        "detail": "ad_172 in scope_204: first_order_delivery_failure_rate 80/904 (8.85%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_112",
+        "detail": "Completed A/B comparison reported 2026-08-03."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "The creative edit improved the click-through rate (CTR) and conversion rates compared to the control ad. The new copy is more direct and emphasizes the delivery process, which may have increased user engagement."
+      }
+    ],
+    "rationale": "The campaign allocated $120 to two ads targeting Hyderabad: ad_85 with a cost-per-outcome (CPO) of $7.71 for 112 impressions and a first-order failure rate of 9.09%, and ad_172 with a CPO of $3.85 for 224 impressions and a failure rate of 8.85%. The creative edit in ad_172 is credited for the improvement in first-order delivery success, which met the goal of keeping the failure rate below 10%. This allocation can be repeated with similar ads targeting other eligible pin codes."
+  }
+}

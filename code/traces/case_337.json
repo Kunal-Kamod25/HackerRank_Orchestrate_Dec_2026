@@ -1,0 +1,159 @@
+{
+  "case_id": "case_337",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8293,
+  "completion_tokens": 1751,
+  "llm_latency_sec": 2.106,
+  "total_latency_sec": 30.629,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_337",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "spend_usd": 525.42,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.3,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 7.45,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 470
+        }
+      },
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "spend_usd": 525.42,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.37,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 7.26,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 620
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_149",
+        "element": "copy",
+        "proposed_change": "Find out who owns each API before your next platform review. Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+        "reference": "Postman's platform engineering guide for ways to improve API ownership and governance.",
+        "reason": "The proposed change is a more specific and direct call-to-action that aligns with the goal of improving API ownership and governance, which could lead to higher unique intended PDF downloads.",
+        "source_id": "ad_149"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_337",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Postman control in United States. The caption opens with “Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API…” The button reads “Download”. Arm B contains the change. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Postman control ran on LinkedIn feed in United States on 2026-01-12."
+        ],
+        "finding": "arm_01 (ad_24) spent $525.42, 72 outcomes (CPO $7.3), secondary 7.45% (meets_limit=True); arm_02 (ad_149) spent $525.42, 156 outcomes (CPO $3.37), secondary 7.26% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_337",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-02-21, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_144",
+        "detail": "United States (LinkedIn/linkedin_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_145",
+        "detail": "Canada (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1154",
+        "detail": "ad_24 in scope_144: qualifying outcomes=72."
+      },
+      {
+        "source_id": "secondary-report_639",
+        "detail": "ad_24 in scope_144: failed_guide_delivery_rate 35/470 (7.45%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1156",
+        "detail": "ad_149 in scope_144: qualifying outcomes=156."
+      },
+      {
+        "source_id": "secondary-report_640",
+        "detail": "ad_149 in scope_144: failed_guide_delivery_rate 45/620 (7.26%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_337",
+        "detail": "Completed A/B comparison reported 2026-01-21."
+      },
+      {
+        "source_id": "ad_149",
+        "detail": "The proposed change is a more specific and direct call-to-action that aligns with the goal of improving API ownership and governance, which could lead to higher unique intended PDF downloads."
+      }
+    ],
+    "rationale": "The campaign allocated $140 to run ads targeting the United States for a cost per outcome metric focused on reducing failed guide deliveries below 8%. Ad 149 performed better with a lower cost per confirmed download at $3.37 compared to ad 24, which had a higher cost of $7.30 per outcome. The improved performance can be attributed to the creative edit in ad 149 that emphasizes finding API ownership before platform reviews."
+  }
+}

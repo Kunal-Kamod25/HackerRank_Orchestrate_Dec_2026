@@ -1,0 +1,185 @@
+{
+  "case_id": "case_561",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8198,
+  "completion_tokens": 1417,
+  "llm_latency_sec": 1.668,
+  "total_latency_sec": 25.876,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_561",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "spend_usd": 641.41,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.54,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "percent",
+          "value": 7.29,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 672
+        }
+      },
+      {
+        "ad_variant_id": "ad_166",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "spend_usd": 641.41,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.98,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "percent",
+          "value": null,
+          "status": "pending",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": null,
+          "denominator": 636
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Added an opening line to the existing ad copy. The caption opens with “Gett'",
+        "reference": "ad_67",
+        "reason": "Creative edit proposed for Greater London audience in arm B of ab-test_561.",
+        "source_id": "ad_67"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Added an opening line to the existing ad copy. The caption opens with “Check participating retailers'",
+        "reference": "ad_166",
+        "reason": "Creative edit proposed for Greater London audience in arm B of ab-test_561.",
+        "source_id": "ad_166"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_561",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Red Bull control in Greater London. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.” The button reads “Learn more”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Red Bull control ran on Instagram feed in Greater London on 2026-12-05."
+        ],
+        "finding": "arm_01 (ad_67) spent $641.41, 98 outcomes (CPO $6.54), secondary 7.29% (meets_limit=True); arm_02 (ad_166) spent $641.41, 161 outcomes (CPO $3.98), secondary None% (meets_limit=None)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "platform and placement, delivery dates, media asset, offer, original bo"
+        ],
+        "decision_rule": "plain-English switch rule with primary metric (cpo) and secondary limit (sec)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_561",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-12-19, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_187",
+        "detail": "Greater London (Instagram/instagram_feed): eligible=1, cap=$145.0."
+      },
+      {
+        "source_id": "scope_188",
+        "detail": "West Midlands (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1284",
+        "detail": "ad_67 in scope_187: qualifying outcomes=98."
+      },
+      {
+        "source_id": "secondary-report_706",
+        "detail": "ad_67 in scope_187: stock_related_cancellation_rate 49/672 (7.29%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1286",
+        "detail": "ad_166 in scope_187: qualifying outcomes=161."
+      },
+      {
+        "source_id": "secondary-report_707",
+        "detail": "ad_166 in scope_187: stock_related_cancellation_rate None/636 (None%, status=pending)."
+      },
+      {
+        "source_id": "ab-test_561",
+        "detail": "Completed A/B comparison reported 2026-12-17."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Creative edit proposed for Greater London audience in arm B of ab-test_561."
+      },
+      {
+        "source_id": "ad_166",
+        "detail": "Creative edit proposed for Greater London audience in arm B of ab-test_561."
+      }
+    ],
+    "rationale": "The campaign allocation for the featured multipack orders is set at $145 in Greater London, where all ads are within scope. The team should consider applying a proposed creative edit to ad_67 before the next flight deadline, as it has met its cost per outcome target and stock-related cancellation rate qualification."
+  }
+}

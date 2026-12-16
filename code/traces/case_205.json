@@ -1,0 +1,205 @@
+{
+  "case_id": "case_205",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1526,
+  "completion_tokens": 410,
+  "llm_latency_sec": 8.552,
+  "total_latency_sec": 8.558,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_205",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1392"
+        },
+        "allocation_usd": 85
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1393"
+        },
+        "allocation_usd": 55
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1392"
+        },
+        "spend_usd": 860.97,
+        "qualifying_outcomes": 275,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.13,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.8,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 642
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1393"
+        },
+        "spend_usd": 860.97,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.35,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.65,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 565
+        }
+      },
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_1392"
+        },
+        "spend_usd": 860.97,
+        "qualifying_outcomes": 363,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.37,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 9.57,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 45,
+          "denominator": 470
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "cta",
+        "proposed_change": "plain-English version of the CTA to improve clarity",
+        "reference": "Install Now",
+        "reason": "improve user understanding and conversion rate",
+        "source_id": "ad_164"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_63",
+          "ad_64"
+        ],
+        "varied": [
+          "copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "image",
+          "visual"
+        ],
+        "decision_rule": "improve first app open rate by explaining the format more clearly and meet cost per outcome < 5%"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_205",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-09-15, limit install_eligibility_rejection_rate <= 5%."
+      },
+      {
+        "source_id": "scope_1392",
+        "detail": "designated area A (Facebook/facebook_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_1393",
+        "detail": "designated area B (Facebook/facebook_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5016",
+        "detail": "ad_63 in scope_1392: qualifying outcomes=275."
+      },
+      {
+        "source_id": "secondary-report_2401",
+        "detail": "ad_63 in scope_1392: install_eligibility_rejection_rate 18/642 (2.8%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_510",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5018",
+        "detail": "ad_64 in scope_1393: qualifying outcomes=198."
+      },
+      {
+        "source_id": "secondary-report_2402",
+        "detail": "ad_64 in scope_1393: install_eligibility_rejection_rate 15/565 (2.65%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_511",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5020",
+        "detail": "ad_164 in scope_1392: qualifying outcomes=363."
+      },
+      {
+        "source_id": "secondary-report_2403",
+        "detail": "ad_164 in scope_1392: install_eligibility_rejection_rate 45/470 (9.57%, status=confirmed)."
+      },
+      {
+        "source_id": "ad_164",
+        "detail": "improve user understanding and conversion rate"
+      }
+    ],
+    "rationale": "The current rollout allocation is split between ad_63 in area A and ad_64 in area B. The proposed creative comparison focuses on simplifying the CTA to 'Install Now' from the existing 'Install Now'. For the follow-up test, we propose comparing the copy and CTA of ads 63 and 64 while keeping other elements constant. This aligns with the request for improving clarity in explaining the format. The estimated cost is based on the current prices provided in the question."
+  }
+}

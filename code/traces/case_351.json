@@ -1,0 +1,130 @@
+{
+  "case_id": "case_351",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-07",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1147,
+  "completion_tokens": 83,
+  "llm_latency_sec": 2.253,
+  "total_latency_sec": 2.262,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_351",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_865"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_865"
+        },
+        "spend_usd": 743.3,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 12.39,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "percent",
+          "value": 5.3,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 924
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_865"
+        },
+        "spend_usd": 743.3,
+        "qualifying_outcomes": 190,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.91,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "percent",
+          "value": 6.06,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 462
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_351",
+        "detail": "Objective cost_per_outcome, budget $155, cutoff 2026-11-07, limit invalid_estimate_rate <= 8%."
+      },
+      {
+        "source_id": "scope_864",
+        "detail": "California (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_865",
+        "detail": "California (Facebook/facebook_feed): eligible=1, cap=$155.0."
+      },
+      {
+        "source_id": "scope_866",
+        "detail": "New York (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_3452",
+        "detail": "ad_37 in scope_865: qualifying outcomes=60."
+      },
+      {
+        "source_id": "secondary-report_1710",
+        "detail": "ad_37 in scope_865: invalid_estimate_rate 49/924 (5.3%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_3454",
+        "detail": "ad_38 in scope_865: qualifying outcomes=190."
+      },
+      {
+        "source_id": "secondary-report_1711",
+        "detail": "ad_38 in scope_865: invalid_estimate_rate 28/462 (6.06%, status=confirmed)."
+      }
+    ],
+    "rationale": "The most efficient delivery is provided by ad_38@scope_865 with a cost per outcome of $3.91, which meets the budget constraint and invalid estimate rate requirement. Ads in scope_864 are rejected due to higher cost per outcome and lower invalid estimate rates compared to scope_865."
+  }
+}

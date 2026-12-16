@@ -1,0 +1,126 @@
+{
+  "case_id": "case_522",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 880,
+  "completion_tokens": 72,
+  "llm_latency_sec": 1.762,
+  "total_latency_sec": 1.769,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_522",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_600"
+        },
+        "allocation_usd": 62
+      }
+    ],
+    "unallocated_budget_usd": 63,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_600"
+        },
+        "spend_usd": 81.98,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 7.89,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 76
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_600"
+        },
+        "spend_usd": 81.98,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 7.69,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 52
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_522",
+        "detail": "Objective cost_per_outcome, budget $125, cutoff 2026-09-23, limit eligible_air_monarch_iv_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_600",
+        "detail": "California (Facebook/facebook_feed): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2570",
+        "detail": "ad_92 in scope_600: qualifying outcomes=None."
+      },
+      {
+        "source_id": "secondary-report_1296",
+        "detail": "ad_92 in scope_600: eligible_air_monarch_iv_return_rate 6/76 (7.89%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2569",
+        "detail": "ad_93 in scope_600: qualifying outcomes=10."
+      },
+      {
+        "source_id": "secondary-report_1297",
+        "detail": "ad_93 in scope_600: eligible_air_monarch_iv_return_rate 4/52 (7.69%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_116",
+        "detail": "Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "The last $125 can be committed to ad_93 as it is the only eligible Air Monarch IV order with a confirmed return rate of 7.69%, meeting the client's requirement for at least 8 confirmed outcomes before funding an unproven option."
+  }
+}

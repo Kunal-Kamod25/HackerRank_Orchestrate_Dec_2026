@@ -1,0 +1,146 @@
+{
+  "case_id": "case_424",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "model": "qwen2.5:3b",
+  "llm_calls": 6,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 9705,
+  "completion_tokens": 2154,
+  "llm_latency_sec": 1.778,
+  "total_latency_sec": 36.875,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_424",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_157",
+        "scope": {
+          "scope_id": "scope_165"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_165"
+        },
+        "spend_usd": 544.24,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.47,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 7.14,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 336
+        }
+      },
+      {
+        "ad_variant_id": "ad_157",
+        "scope": {
+          "scope_id": "scope_165"
+        },
+        "spend_usd": 544.24,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.04,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 7.07,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 396
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_424",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the NVIDIA control in Northeast. The caption opens with “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure…” The button reads “Learn more”. Arm B contains the change. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The NVIDIA control ran on Facebook feed in Northeast on 2026-03-28."
+        ],
+        "finding": "arm_01 (ad_46) spent $544.24, 52 outcomes (CPO $10.47), secondary 7.14% (meets_limit=True); arm_02 (ad_157) spent $544.24, 108 outcomes (CPO $5.04), secondary 7.07% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_424",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-08-22, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_165",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_166",
+        "detail": "West Coast (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1218",
+        "detail": "ad_46 in scope_165: qualifying outcomes=52."
+      },
+      {
+        "source_id": "secondary-report_672",
+        "detail": "ad_46 in scope_165: failed_guide_delivery_rate 24/336 (7.14%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1220",
+        "detail": "ad_157 in scope_165: qualifying outcomes=108."
+      },
+      {
+        "source_id": "secondary-report_673",
+        "detail": "ad_157 in scope_165: failed_guide_delivery_rate 28/396 (7.07%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_424",
+        "detail": "Completed A/B comparison reported 2026-04-06."
+      }
+    ],
+    "rationale": "The campaign allocated $120 to scope_165 (Northeast) with ad_157 credited for the significant improvement in unique confirmed AI factory guide downloads. The account team can claim that credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click, and this success could be repeated by targeting similar infrastructure architects and engineering leaders across the Northeast region."
+  }
+}

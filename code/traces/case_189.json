@@ -1,0 +1,125 @@
+{
+  "case_id": "case_189",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1032,
+  "completion_tokens": 121,
+  "llm_latency_sec": 2.437,
+  "total_latency_sec": 2.441,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_189",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "spend_usd": 559.38,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.66,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "unit": "percent",
+          "value": 83.33,
+          "status": "confirmed",
+          "limit": 82.0,
+          "operator": ">=",
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 60
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "spend_usd": 559.38,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "unit": "percent",
+          "value": null,
+          "status": "pending",
+          "limit": 82.0,
+          "operator": ">=",
+          "meets_limit": null,
+          "denominator": 98
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_189",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-11-13, limit correct_practice_org_share_of_workflow_starts >= 82%."
+      },
+      {
+        "source_id": "scope_415",
+        "detail": "Northeast (YouTube/youtube_in_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_416",
+        "detail": "Warsaw (YouTube/youtube_in_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1934",
+        "detail": "ad_139 in scope_415: qualifying outcomes=84."
+      },
+      {
+        "source_id": "secondary-report_2516",
+        "detail": "ad_139 in scope_415: correct_practice_org_share_of_workflow_starts 50/60 (83.33%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1933",
+        "detail": "ad_140 in scope_415: qualifying outcomes=108."
+      },
+      {
+        "source_id": "secondary-report_2517",
+        "detail": "ad_140 in scope_415: correct_practice_org_share_of_workflow_starts None/98 (None%, status=pending)."
+      }
+    ],
+    "rationale": "Based on the latest audit snapshot, ad_139 in scope_415 has a correct_practice_org_share_of_workflow_starts of 83.33%, meeting the required threshold of at least 82%. Pending audit for ad_140 does not meet the requirement and is excluded. Ad_139@scope_416 is ineligible due to its unallocated budget. Therefore, allocate the full $130 to ad_139 in scope_415."
+  }
+}

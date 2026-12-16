@@ -1,0 +1,126 @@
+{
+  "case_id": "case_323",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1008,
+  "completion_tokens": 90,
+  "llm_latency_sec": 2.096,
+  "total_latency_sec": 2.101,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_323",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_490"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_490"
+        },
+        "spend_usd": 111.83,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 9.3,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 129
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_490"
+        },
+        "spend_usd": 111.83,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.58,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 9.62,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 104
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_323",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-01-29, limit kit_eligibility_rejection_rate <= 12%."
+      },
+      {
+        "source_id": "scope_490",
+        "detail": "New York City (Facebook/facebook_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_491",
+        "detail": "Toronto (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_5211",
+        "detail": "ad_01 in scope_490: qualifying outcomes=27."
+      },
+      {
+        "source_id": "secondary-report_1130",
+        "detail": "ad_01 in scope_490: kit_eligibility_rejection_rate 12/129 (9.3%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2199",
+        "detail": "ad_05 in scope_490: qualifying outcomes=17."
+      },
+      {
+        "source_id": "secondary-report_1131",
+        "detail": "ad_05 in scope_490: kit_eligibility_rejection_rate 10/104 (9.62%, status=confirmed)."
+      }
+    ],
+    "rationale": "ad_01 in scope_490 has the lowest cost per outcome at $4.14 with a kit_eligibility_rejection_rate of 9.3%, meeting the eligibility criteria. ad_05 is ineligible as it targets Toronto, which does not meet the New York City scope. The remaining budget should be allocated to ad_01."
+  }
+}

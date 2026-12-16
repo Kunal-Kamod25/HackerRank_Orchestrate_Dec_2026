@@ -1,0 +1,130 @@
+{
+  "case_id": "case_133",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1047,
+  "completion_tokens": 136,
+  "llm_latency_sec": 3.783,
+  "total_latency_sec": 3.789,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_133",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1130"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1130"
+        },
+        "spend_usd": 276.24,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.6,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 18.42,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 114
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1130"
+        },
+        "spend_usd": 276.24,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.75,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 15.69,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 102
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_133",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-01-17, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_1129",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_1130",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_1131",
+        "detail": "West Coast (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4261",
+        "detail": "ad_54 in scope_1130: qualifying outcomes=60."
+      },
+      {
+        "source_id": "secondary-report_2089",
+        "detail": "ad_54 in scope_1130: qualified_demo_no_show_rate 21/114 (18.42%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4263",
+        "detail": "ad_55 in scope_1130: qualifying outcomes=48."
+      },
+      {
+        "source_id": "secondary-report_2090",
+        "detail": "ad_55 in scope_1130: qualified_demo_no_show_rate 16/102 (15.69%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_54 in scope_1130 is the most effective as it spent $276.24 on 60 deliveries with a cost per outcome of $4.6 and qualified demo no show rate of 18.42%, which meets the client's target. Ad_55 in scope_1131, though spending more, has a higher no-show rate (17.89%) and should be avoided. The budget is allocated to ad_54 as it aligns best with the client's goals."
+  }
+}

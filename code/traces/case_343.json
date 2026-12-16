@@ -1,0 +1,141 @@
+{
+  "case_id": "case_343",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1199,
+  "completion_tokens": 113,
+  "llm_latency_sec": 2.337,
+  "total_latency_sec": 2.342,
+  "special_rules_detected": {
+    "reservation_mode": true,
+    "contribution_overrides": {
+      "ad_81": 6.1,
+      "ad_82": 9.4
+    },
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_343",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": 683.04,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 57.3,
+          "status": "projected",
+          "projected_qualifying_outcomes": 41,
+          "unit_contribution_usd": 5.3
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": 8.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 650
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": 683.04,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 89.4,
+          "status": "projected",
+          "projected_qualifying_outcomes": 29,
+          "unit_contribution_usd": 8.6
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": 7.23,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 664
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_343",
+        "detail": "Objective net_value, budget $160, cutoff 2026-07-03, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_500",
+        "detail": "Atlanta (Facebook/facebook_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_501",
+        "detail": "Monterrey (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2230",
+        "detail": "ad_81 in scope_500: qualifying outcomes=176."
+      },
+      {
+        "source_id": "secondary-report_1144",
+        "detail": "ad_81 in scope_500: substitution_rate 52/650 (8.0%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_755",
+        "detail": "Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "outcome-report_2232",
+        "detail": "ad_82 in scope_500: qualifying outcomes=128."
+      },
+      {
+        "source_id": "secondary-report_1145",
+        "detail": "ad_82 in scope_500: substitution_rate 48/664 (7.23%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_757",
+        "detail": "Signed account finance terms for this full $160 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      }
+    ],
+    "rationale": "Both ads in scope_500 have signed contributions of $6.10 and $9.40 per qualifying order, respectively. The substitution rate for ad_81 is 8.0% and for ad_82 is 7.23%, both meeting the eligibility criteria. Neither ad exceeds the budget limit or has any special reservation instructions."
+  }
+}

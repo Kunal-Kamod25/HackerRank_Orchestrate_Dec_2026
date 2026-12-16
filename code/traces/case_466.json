@@ -1,0 +1,126 @@
+{
+  "case_id": "case_466",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 971,
+  "completion_tokens": 72,
+  "llm_latency_sec": 1.6,
+  "total_latency_sec": 1.604,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_466",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "spend_usd": 809.28,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 198,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 7.0,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 49,
+          "denominator": 700
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "spend_usd": 809.28,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 153,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 4.0,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 750
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_466",
+        "detail": "Objective max_confirmed_outcomes, budget $125, cutoff 2026-12-20, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_562",
+        "detail": "Twin Cities (Google Ads/google_display): eligible=1, cap=$None."
+      },
+      {
+        "source_id": "scope_563",
+        "detail": "Chicago (Google Ads/google_display): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2443",
+        "detail": "ad_09 in scope_562: qualifying outcomes=198."
+      },
+      {
+        "source_id": "secondary-report_1238",
+        "detail": "ad_09 in scope_562: late_gift_fulfillment_rate 49/700 (7.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2445",
+        "detail": "ad_11 in scope_562: qualifying outcomes=153."
+      },
+      {
+        "source_id": "secondary-report_1239",
+        "detail": "ad_11 in scope_562: late_gift_fulfillment_rate 30/750 (4.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "ad_11 in scope_562 meets the late gift fulfillment rate requirement of 4.0% (meets=True), while ad_09 exceeds this limit at 7.0%. Therefore, ad_11 is selected for allocation within its budget cap."
+  }
+}

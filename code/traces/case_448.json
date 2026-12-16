@@ -1,0 +1,130 @@
+{
+  "case_id": "case_448",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1051,
+  "completion_tokens": 132,
+  "llm_latency_sec": 2.608,
+  "total_latency_sec": 2.616,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_448",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1292"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1292"
+        },
+        "spend_usd": 822.9,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.88,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 8.51,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 470
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1292"
+        },
+        "spend_usd": 822.9,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.23,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 7.84,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 357
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_448",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-10-18, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1291",
+        "detail": "Colorado (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_1292",
+        "detail": "Colorado (Facebook/facebook_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_1293",
+        "detail": "Texas (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4733",
+        "detail": "ad_97 in scope_1292: qualifying outcomes=140."
+      },
+      {
+        "source_id": "secondary-report_2278",
+        "detail": "ad_97 in scope_1292: seven_day_uninstall_rate 40/470 (8.51%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4735",
+        "detail": "ad_98 in scope_1292: qualifying outcomes=100."
+      },
+      {
+        "source_id": "secondary-report_2279",
+        "detail": "ad_98 in scope_1292: seven_day_uninstall_rate 28/357 (7.84%, status=confirmed)."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_97 in scope_1292 is performing well with a cost per outcome of $5.88 and a seven day uninstall rate of 8.51%, meeting the client's primary metric requirement. Ad_98 in scope_1293 has a lower performance but still meets the budget constraints. The remaining budget should be allocated to ad_97 in scope_1292, as it is performing better and aligns with the client's goals."
+  }
+}

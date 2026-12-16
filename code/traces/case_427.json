@@ -1,0 +1,167 @@
+{
+  "case_id": "case_427",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8312,
+  "completion_tokens": 1470,
+  "llm_latency_sec": 2.018,
+  "total_latency_sec": 25.747,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_427",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_185",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "spend_usd": 212.49,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.9,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 10.68,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 309
+        }
+      },
+      {
+        "ad_variant_id": "ad_185",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "spend_usd": 212.49,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.72,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 10.87,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 276
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Replace the existing copy with a more direct call to action for submitting reviews.",
+        "reference": "ad_135",
+        "reason": "The current copy is less specific about the need to submit the review after passing tests. A clearer CTA would encourage developers to take the next step.",
+        "source_id": "ad_135"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "cta",
+        "proposed_change": "Change 'Open the starter exercise' to 'Submit your first review after passing tests.'",
+        "reference": "ad_135",
+        "reason": "The current CTA is vague and does not clearly indicate what action should be taken after the change passes tests.",
+        "source_id": "ad_135"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_427",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Cursor control in Northeast. The caption opens with “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work…” The button reads “Open the starter exercise”. Arm B contains the change. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Cursor control ran on LinkedIn feed in Northeast on 2026-07-30."
+        ],
+        "finding": "arm_01 (ad_135) spent $212.49, 36 outcomes (CPO $5.9), secondary 10.68% (meets_limit=True); arm_02 (ad_185) spent $212.49, 78 outcomes (CPO $2.72), secondary 10.87% (meets_limit=True)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_427",
+        "detail": "Objective cost_per_outcome, budget $125, cutoff 2026-10-09, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_244",
+        "detail": "Northeast (LinkedIn/linkedin_feed): eligible=1, cap=$125.0."
+      },
+      {
+        "source_id": "scope_245",
+        "detail": "West Coast (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1458",
+        "detail": "ad_135 in scope_244: qualifying outcomes=36."
+      },
+      {
+        "source_id": "secondary-report_799",
+        "detail": "ad_135 in scope_244: first_exercise_test_failure_rate 33/309 (10.68%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1460",
+        "detail": "ad_185 in scope_244: qualifying outcomes=78."
+      },
+      {
+        "source_id": "secondary-report_800",
+        "detail": "ad_185 in scope_244: first_exercise_test_failure_rate 30/276 (10.87%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_427",
+        "detail": "Completed A/B comparison reported 2026-08-08."
+      },
+      {
+        "source_id": "ad_135",
+        "detail": "The current copy is less specific about the need to submit the review after passing tests. A clearer CTA would encourage developers to take the next step."
+      }
+    ],
+    "rationale": "The campaign team allocated $125 to run ads targeting developers in the Northeast for a Cursor video ad aimed at reducing the failure rate of first submitted agent change reviews. The creative edit that improved performance was credited to an ad with a cost-per-outcome (CPO) of $2.72, which met the qualifying outcome of one review per eligible developer. This allocation strategy is expected to be repeated in future campaigns targeting similar demographics and objectives."
+  }
+}

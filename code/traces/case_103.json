@@ -1,0 +1,164 @@
+{
+  "case_id": "case_103",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "model": "qwen2.5:3b",
+  "llm_calls": 2,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 2260,
+  "completion_tokens": 543,
+  "llm_latency_sec": 5.03,
+  "total_latency_sec": 11.016,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_103",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "spend_usd": 315.6,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 13.15,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 17.74,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 11,
+          "denominator": 62
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "spend_usd": 315.6,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 13.15,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 16.98,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 106
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "cta",
+        "proposed_change": "Request a demo instead of 'See Details'",
+        "reference": "Learn More",
+        "reason": "Matches the requirement to request a demo for finance leads",
+        "source_id": "ad_54"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy",
+          "visual"
+        ],
+        "held_fixed": [
+          "CTA"
+        ],
+        "decision_rule": "Plain-English switch rule with primary metric being the click-through rate and secondary limit of 10% increase in sign-ups"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_103",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-01-15, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_1115",
+        "detail": "Northeast (LinkedIn/linkedin_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_1116",
+        "detail": "West Coast (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4219",
+        "detail": "ad_54 in scope_1115: qualifying outcomes=24."
+      },
+      {
+        "source_id": "secondary-report_2071",
+        "detail": "ad_54 in scope_1115: qualified_demo_no_show_rate 11/62 (17.74%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_647",
+        "detail": "Cross-check this unit against the same placement sign-off. Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo."
+      },
+      {
+        "source_id": "outcome-report_4221",
+        "detail": "ad_55 in scope_1115: qualifying outcomes=24."
+      },
+      {
+        "source_id": "secondary-report_2072",
+        "detail": "ad_55 in scope_1115: qualified_demo_no_show_rate 18/106 (16.98%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_644",
+        "detail": "Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Matches the requirement to request a demo for finance leads"
+      }
+    ],
+    "rationale": "Allocated $130 of $130 to eligible limit-passing placements; $0 left unallocated."
+  }
+}

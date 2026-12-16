@@ -1,0 +1,174 @@
+{
+  "case_id": "case_591",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1066,
+  "completion_tokens": 103,
+  "llm_latency_sec": 2.517,
+  "total_latency_sec": 2.522,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_591",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1039"
+        },
+        "allocation_usd": 77
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1040"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 43,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1039"
+        },
+        "spend_usd": 1281.28,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 6110.72,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 5.56,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 486
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1039"
+        },
+        "spend_usd": 1281.28,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3338.72,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 6.25,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 58,
+          "denominator": 928
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1040"
+        },
+        "spend_usd": 1361.36,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 1872.64,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 4.55,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 704
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_591",
+        "detail": "Objective net_value, budget $155, cutoff 2026-06-18, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1039",
+        "detail": "New York (Facebook/facebook_feed): eligible=1, cap=$77.0."
+      },
+      {
+        "source_id": "scope_1040",
+        "detail": "Massachusetts (Facebook/facebook_feed): eligible=1, cap=$35.0."
+      },
+      {
+        "source_id": "outcome-report_3975",
+        "detail": "ad_124 in scope_1039: qualifying outcomes=176."
+      },
+      {
+        "source_id": "secondary-report_1959",
+        "detail": "ad_124 in scope_1039: coastal_collection_return_rate 27/486 (5.56%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_464",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "outcome-report_3977",
+        "detail": "ad_123 in scope_1039: qualifying outcomes=110."
+      },
+      {
+        "source_id": "secondary-report_1960",
+        "detail": "ad_123 in scope_1039: coastal_collection_return_rate 58/928 (6.25%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_465",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "outcome-report_3979",
+        "detail": "ad_124 in scope_1040: qualifying outcomes=77."
+      },
+      {
+        "source_id": "secondary-report_1961",
+        "detail": "ad_124 in scope_1040: coastal_collection_return_rate 32/704 (4.55%, status=confirmed)."
+      }
+    ],
+    "rationale": "The video ad (ad_124) in scope_1039, with a net value of $6110.72 and a coastal collection return rate of 5.56%, is the highest performing option. It meets the budget constraints and has already been approved for placement."
+  }
+}

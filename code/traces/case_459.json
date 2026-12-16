@@ -1,0 +1,170 @@
+{
+  "case_id": "case_459",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1546,
+  "completion_tokens": 521,
+  "llm_latency_sec": 8.807,
+  "total_latency_sec": 8.814,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_459",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1306"
+        },
+        "allocation_usd": 110
+      }
+    ],
+    "unallocated_budget_usd": 30,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1306"
+        },
+        "spend_usd": 74.04,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.29,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 4.65,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 43
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1306"
+        },
+        "spend_usd": 74.04,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 6.38,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 47
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Replace 'same' with 'duplicated'",
+        "reference": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+        "reason": "Clarify that the focus is on avoiding duplicated efforts in API development."
+      },
+      {
+        "ad_variant_id": null,
+        "element": "cta",
+        "proposed_change": "Learn more about Postman's platform engineering guide for managing API sprawl and governance.",
+        "reference": "Download",
+        "reason": "Enhance CTA to provide more information on the content of the guide."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "US (Facebook/facebook_feed, en-US) - ad_24",
+          "US (Facebook/facebook_feed, en-US) - ad_25"
+        ],
+        "varied": [
+          "copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "visual"
+        ],
+        "decision_rule": "Compare cost per outcome between the two ads to identify which performs better in terms of guide downloads.",
+        "estimated_cost_usd": 148.09,
+        "available_for_test_usd": 30,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_459",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-02-22, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1305",
+        "detail": "United States (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_1306",
+        "detail": "United States (Facebook/facebook_feed): eligible=1, cap=$110.0."
+      },
+      {
+        "source_id": "scope_1307",
+        "detail": "Canada (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4771",
+        "detail": "ad_24 in scope_1306: qualifying outcomes=14."
+      },
+      {
+        "source_id": "secondary-report_2296",
+        "detail": "ad_24 in scope_1306: failed_guide_delivery_rate 2/43 (4.65%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_701",
+        "detail": "Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 13 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero."
+      },
+      {
+        "source_id": "outcome-report_4773",
+        "detail": "ad_25 in scope_1306: qualifying outcomes=10."
+      },
+      {
+        "source_id": "secondary-report_2297",
+        "detail": "ad_25 in scope_1306: failed_guide_delivery_rate 3/47 (6.38%, status=confirmed)."
+      }
+    ],
+    "rationale": "The proposed test will compare the performance of two ads with different copy and CTA, while keeping the visual element constant. The cost per outcome is calculated for both arms to determine which ad performs better in terms of guide downloads. Given the deadline of February 25, the test can be completed within this timeframe."
+  }
+}

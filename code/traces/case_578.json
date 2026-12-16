@@ -1,0 +1,161 @@
+{
+  "case_id": "case_578",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-21",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 7153,
+  "completion_tokens": 1748,
+  "llm_latency_sec": 2.16,
+  "total_latency_sec": 33.595,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_578",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_632"
+        },
+        "allocation_usd": 70
+      }
+    ],
+    "unallocated_budget_usd": 70,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_632"
+        },
+        "spend_usd": 223.68,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 0.0,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 564
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_632"
+        },
+        "spend_usd": 265.64,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.11,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 0.0,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 380
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_107",
+        "element": "copy",
+        "proposed_change": "Recommend a follow-up creative test for ad_107 only if the current cohort has a settled count of zero.",
+        "reference": "current ad_107 copy",
+        "reason": "Client request to revise after disappointing launch and account note recommendation.",
+        "source_id": "ad_107"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "video_segment_metrics",
+          "cta",
+          "visual"
+        ],
+        "decision_rule": "Plain-English switch rule with primary metric (settled count) and secondary limit (zero)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_578",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-10-21, limit live_mode_misrouting_rate <= 2%."
+      },
+      {
+        "source_id": "scope_632",
+        "detail": "US Eastern (YouTube/youtube_in_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_633",
+        "detail": "US Pacific (YouTube/youtube_in_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_2688",
+        "detail": "ad_107 in scope_632: qualifying outcomes=0."
+      },
+      {
+        "source_id": "secondary-report_1347",
+        "detail": "ad_107 in scope_632: live_mode_misrouting_rate 0/564 (0.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_2686",
+        "detail": "ad_108 in scope_632: qualifying outcomes=52."
+      },
+      {
+        "source_id": "secondary-report_1348",
+        "detail": "ad_108 in scope_632: live_mode_misrouting_rate 0/380 (0.0%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_124",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "ad_107",
+        "detail": "Client request to revise after disappointing launch and account note recommendation."
+      }
+    ],
+    "rationale": "The campaign has allocated $70 to ad_108 in the US Eastern zone for live mode misrouting rate below 2%. Given that the current test cohort for ad_107 in the US Pacific zone has a settled count of zero, it is recommended to allocate the remaining budget ($70) to continue testing ad_107 there. The disappointing launch suggests revising the creative for ad_107 only if necessary."
+  }
+}

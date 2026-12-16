@@ -1,0 +1,178 @@
+{
+  "case_id": "case_596",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8891,
+  "completion_tokens": 1747,
+  "llm_latency_sec": 5.062,
+  "total_latency_sec": 36.406,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_596",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 8.7,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 552
+        }
+      },
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": 349.44,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.74,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 8.0,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 600
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_156",
+        "element": "copy",
+        "proposed_change": "add 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence",
+        "reference": "original first sentence",
+        "reason": "The caption adds a new element that highlights the unique feature of the Galaxy Z Fold8.",
+        "source_id": "ad_156"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_596",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "finding": "arm_01 (ad_41) spent $582.48, 80 outcomes (CPO $7.28), secondary 8.7% (meets_limit=True); arm_02 (ad_156) spent $582.48, 168 outcomes (CPO $3.47), secondary 8.55% (meets_limit=True)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "offer and CTA, same media and original body copy, same market, channel"
+        ],
+        "decision_rule": "plain-English switch rule with primary metric (cpo) and secondary limit (8.7%)"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_596",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-03-27, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_162",
+        "detail": "California (Facebook/facebook_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_163",
+        "detail": "Texas (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_164",
+        "detail": "California (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1210",
+        "detail": "ad_41 in scope_162: qualifying outcomes=80."
+      },
+      {
+        "source_id": "secondary-report_668",
+        "detail": "ad_41 in scope_162: eligible_fold8_return_rate 48/552 (8.7%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1212",
+        "detail": "ad_156 in scope_162: qualifying outcomes=40."
+      },
+      {
+        "source_id": "secondary-report_669",
+        "detail": "ad_156 in scope_162: eligible_fold8_return_rate 48/600 (8.0%, status=confirmed)."
+      },
+      {
+        "source_id": "ab-test_596",
+        "detail": "Completed A/B comparison reported 2026-03-27."
+      },
+      {
+        "source_id": "ad_156",
+        "detail": "The caption adds a new element that highlights the unique feature of the Galaxy Z Fold8."
+      }
+    ],
+    "rationale": "Samsung's campaign for Galaxy Z Fold8 is allocated $160 across California Facebook ads. The ad with ad_41 (video) in scope_162 ($582.48 spent, 80 impressions, cost per outcome $7.28, and an eligible fold8 return rate of 8.7%) is chosen for the next booking due to its strong performance compared to other ads. The ad with ad_156 in scope_162 ($349.44 spent, 40 impressions) is also considered but does not meet the cost per outcome target. The return rate of 8.7% meets the objective criteria for this campaign."
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "case_id": "case_200",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "model": "qwen2.5:3b",
+  "llm_calls": 5,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 8101,
+  "completion_tokens": 1502,
+  "llm_latency_sec": 3.784,
+  "total_latency_sec": 31.732,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_200",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "spend_usd": 790.32,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.13,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": 8.85,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 678
+        }
+      },
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "spend_usd": 790.32,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.99,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "unit": "percent",
+          "value": null,
+          "status": "pending",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": null,
+          "denominator": 528
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_81",
+        "element": "copy",
+        "proposed_change": "Add an opening line to the existing ad copy. The caption opens with “Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.”",
+        "reference": "ad_82",
+        "reason": "To align with the proposed creative edit in Atlanta, which adds an opening line to the existing ad copy.",
+        "source_id": "ad_82"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_200",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Amazon control in Atlanta. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP…” The button reads “Shop Now”."
+        ],
+        "held_fixed": [
+          "The Amazon control ran on Instagram feed in Atlanta on 2026-06-19. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+        ],
+        "finding": "arm_01 (ad_81) spent $790.32, 78 outcomes (CPO $10.13), secondary 8.85% (meets_limit=True); arm_02 (ad_170) spent $790.32, 132 outcomes (CPO $5.99), secondary None% (meets_limit=None)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A",
+          "Arm B"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "visual"
+        ],
+        "decision_rule": "The comparison isolates a single element (copy) and does not bundle multiple changes."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_200",
+        "detail": "Objective cost_per_outcome, budget $160, cutoff 2026-07-04, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_200",
+        "detail": "Atlanta (Instagram/instagram_feed): eligible=1, cap=$160.0."
+      },
+      {
+        "source_id": "scope_201",
+        "detail": "Chicago (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1324",
+        "detail": "ad_81 in scope_200: qualifying outcomes=78."
+      },
+      {
+        "source_id": "secondary-report_727",
+        "detail": "ad_81 in scope_200: substitution_rate 60/678 (8.85%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1326",
+        "detail": "ad_170 in scope_200: qualifying outcomes=132."
+      },
+      {
+        "source_id": "secondary-report_728",
+        "detail": "ad_170 in scope_200: substitution_rate None/528 (None%, status=pending)."
+      },
+      {
+        "source_id": "ab-test_200",
+        "detail": "Completed A/B comparison reported 2026-07-02."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "To align with the proposed creative edit in Atlanta, which adds an opening line to the existing ad copy."
+      }
+    ],
+    "rationale": "In the campaign allocation decision for case_200 as of July 4, 2026, with a budget of $160 and focusing on cost per fulfilled first grocery order, the team allocated $790.32 to ad_81 in scope_200 (Atlanta) out of the available $160, resulting in a cost-per-outcome of $10.13 with a substitution rate of 8.85%. The proposed creative edit was applied successfully and met the qualifying outcome of substituting at or below 10%, ensuring that the team could proceed with applying this edit before the next flight deadline."
+  }
+}

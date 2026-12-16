@@ -1,0 +1,151 @@
+{
+  "case_id": "case_61",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-17",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1414,
+  "completion_tokens": 392,
+  "llm_latency_sec": 7.367,
+  "total_latency_sec": 7.372,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_61",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "spend_usd": 635.16,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 1.67,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "spend_usd": 635.16,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.27,
+          "status": "confirmed",
+          "limit": 5.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 264
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "first session explainer",
+        "proposed_change": "Replace with a clearer football-season first-app-session explainer",
+        "reference": "00:04-00:07.8",
+        "reason": "Current ad lacks clear explanation for new users, improving clarity will likely increase installs and reduce rejection rate."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_63",
+          "ad_64"
+        ],
+        "varied": [
+          "first session explainer content"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Compare cost per outcome between ads to isolate impact of first session explainer and determine if a follow-up test is needed."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_61",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-09-17, limit install_eligibility_rejection_rate <= 5%."
+      },
+      {
+        "source_id": "scope_1087",
+        "detail": "designated area A (Facebook/facebook_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_1088",
+        "detail": "designated area B (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4136",
+        "detail": "ad_63 in scope_1087: qualifying outcomes=78."
+      },
+      {
+        "source_id": "secondary-report_2035",
+        "detail": "ad_63 in scope_1087: install_eligibility_rejection_rate 6/360 (1.67%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4138",
+        "detail": "ad_64 in scope_1087: qualifying outcomes=78."
+      },
+      {
+        "source_id": "secondary-report_2036",
+        "detail": "ad_64 in scope_1087: install_eligibility_rejection_rate 6/264 (2.27%, status=confirmed)."
+      }
+    ],
+    "rationale": "The current ads lack clear explanation for new users, which could be improved with a football-season specific first session explainer. A follow-up AB test will compare the impact of this change on cost per outcome and ensure it meets budget and deadline constraints."
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "case_id": "case_91",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1321,
+  "completion_tokens": 452,
+  "llm_latency_sec": 8.194,
+  "total_latency_sec": 8.198,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_91",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_313"
+        },
+        "allocation_usd": 83
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_314"
+        },
+        "allocation_usd": 64
+      }
+    ],
+    "unallocated_budget_usd": 27,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_313"
+        },
+        "spend_usd": 109,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.19,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 9.43,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 53
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_314"
+        },
+        "spend_usd": 109,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.45,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 10.0,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 50
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_313"
+        },
+        "spend_usd": 109,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.3,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 14.75,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": false,
+          "numerator": 9,
+          "denominator": 61
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "workspace_prompt",
+        "proposed_change": "Text-only ad with a simplified prompt for first-time workspaces to publish to both channels.",
+        "reason": "To ensure the test is cost-effective and aligns with the primary metric of Cost per confirmed cross-post."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "US Eastern (new test slot)"
+        ],
+        "varied": [
+          "workspace_prompt text and CTA in US Eastern"
+        ],
+        "held_fixed": [
+          "Placement on Fanout/workspace_prompt, en-US for both channels"
+        ],
+        "decision_rule": "Primary metric improvement in Cost per confirmed cross-post with a focus on the secondary limit of two_channel_publication_failure_rate <= 12%",
+        "estimated_cost_usd": 24,
+        "available_for_test_usd": 27,
+        "fits_budget": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_91",
+        "detail": "Objective cost_per_outcome, budget $174, cutoff 2026-04-07, limit two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_313",
+        "detail": "US Eastern (Fanout/workspace_prompt): eligible=1, cap=$101.0."
+      },
+      {
+        "source_id": "scope_314",
+        "detail": "US Pacific (Fanout/workspace_prompt): eligible=1, cap=$64.0."
+      },
+      {
+        "source_id": "outcome-report_1577",
+        "detail": "ad_58 in scope_313: qualifying outcomes=26."
+      },
+      {
+        "source_id": "secondary-report_858",
+        "detail": "ad_58 in scope_313: two_channel_publication_failure_rate 5/53 (9.43%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_49",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "outcome-report_1579",
+        "detail": "ad_61 in scope_314: qualifying outcomes=20."
+      },
+      {
+        "source_id": "secondary-report_859",
+        "detail": "ad_61 in scope_314: two_channel_publication_failure_rate 5/50 (10.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1581",
+        "detail": "ad_61 in scope_313: qualifying outcomes=33."
+      },
+      {
+        "source_id": "secondary-report_860",
+        "detail": "ad_61 in scope_313: two_channel_publication_failure_rate 9/61 (14.75%, status=confirmed)."
+      }
+    ],
+    "rationale": "The existing baseline allocations for US Eastern and Pacific have been used to fund the approved rollout placements. A new test slot in US Eastern will be allocated, ensuring that the budget is fully utilized while maintaining alignment with the primary metric and secondary limit conditions."
+  }
+}

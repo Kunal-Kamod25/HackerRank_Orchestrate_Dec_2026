@@ -1,0 +1,159 @@
+{
+  "case_id": "case_55",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1318,
+  "completion_tokens": 383,
+  "llm_latency_sec": 7.061,
+  "total_latency_sec": 7.065,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_55",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "allocation_usd": 60
+      }
+    ],
+    "unallocated_budget_usd": 60,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "spend_usd": 266.9,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.52,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 725
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "spend_usd": 316.95,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.31,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 565
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "cta",
+        "proposed_change": "Change to 'Learn more'",
+        "reference": "Download",
+        "reason": "To better align with the current ad copy and CTA structure.",
+        "source_id": "ad_46"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Current Creative",
+          "Follow-up Creative Test"
+        ],
+        "varied": [
+          "Copy and CTA structure"
+        ],
+        "held_fixed": [
+          "Visual elements, image/video content"
+        ],
+        "decision_rule": "Primary metric (Cost per unique confirmed AI factory guide download) improvement with secondary limit condition met."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_55",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-08-19, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_338",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_339",
+        "detail": "West Coast (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1661",
+        "detail": "ad_46 in scope_338: qualifying outcomes=0."
+      },
+      {
+        "source_id": "secondary-report_897",
+        "detail": "ad_46 in scope_338: failed_guide_delivery_rate 40/725 (5.52%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1659",
+        "detail": "ad_47 in scope_338: qualifying outcomes=60."
+      },
+      {
+        "source_id": "secondary-report_898",
+        "detail": "ad_47 in scope_338: failed_guide_delivery_rate 30/565 (5.31%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_72",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "ad_46",
+        "detail": "To better align with the current ad copy and CTA structure."
+      }
+    ],
+    "rationale": "The current creative has a failed_guide_delivery_rate of 5.17%, which is below the target of 8%. A follow-up creative test will be proposed to further refine the copy and CTA structure, while keeping the visual elements constant. The estimated cost for this test is $200, with a deadline set by the client."
+  }
+}

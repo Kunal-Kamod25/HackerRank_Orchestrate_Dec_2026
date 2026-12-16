@@ -1,0 +1,134 @@
+{
+  "case_id": "case_101",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1306,
+  "completion_tokens": 128,
+  "llm_latency_sec": 3.204,
+  "total_latency_sec": 3.213,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_101",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "spend_usd": 709.17,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 5.88,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 357
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "spend_usd": 709.17,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 5.17,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 406
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_101",
+        "detail": "Objective cost_per_outcome, budget $135, cutoff 2026-07-24, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1113",
+        "detail": "Los Angeles (Facebook/facebook_feed): eligible=1, cap=$135.0."
+      },
+      {
+        "source_id": "scope_1114",
+        "detail": "Orange County (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4213",
+        "detail": "ad_102 in scope_1113: qualifying outcomes=161."
+      },
+      {
+        "source_id": "secondary-report_2068",
+        "detail": "ad_102 in scope_1113: paid_pickup_cancellation_rate 21/357 (5.88%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_650",
+        "detail": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement."
+      },
+      {
+        "source_id": "outcome-report_4215",
+        "detail": "ad_101 in scope_1113: qualifying outcomes=161."
+      },
+      {
+        "source_id": "secondary-report_2069",
+        "detail": "ad_101 in scope_1113: paid_pickup_cancellation_rate 21/406 (5.17%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_653",
+        "detail": "Cross-check this unit against the same placement sign-off. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement."
+      }
+    ],
+    "rationale": "Based on the provided data, ad_101 in scope_1113 is the only active ad within the budget limit. It has a lower paid_pickup_cancellation_rate (5.17%) compared to ad_102 (5.88%), meeting the cost per outcome threshold and the required secondary metric limit. The image for ad_101 can be used as it aligns with the placement guidelines, while ad_106 is ineligible due to its scope being Orange County which does not meet the budget cap."
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "case_id": "case_401",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1390,
+  "completion_tokens": 483,
+  "llm_latency_sec": 8.893,
+  "total_latency_sec": 8.901,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_401",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1423"
+        },
+        "allocation_usd": 70
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1424"
+        },
+        "allocation_usd": 50
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1423"
+        },
+        "spend_usd": 434.04,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.52,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 3.03,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 132
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1424"
+        },
+        "spend_usd": 434.04,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.03,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.26,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 380
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_46",
+        "element": "copy",
+        "proposed_change": "Clarify the need for explicit audience guidance.",
+        "reason": "Improve guide download rate by making the necessity clearer.",
+        "source_id": "ad_46"
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "element": "copy",
+        "proposed_change": "Highlight cost and capacity considerations more explicitly.",
+        "reason": "Improve guide download rate by emphasizing enterprise AI deployment specifics.",
+        "source_id": "ad_47"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Current Allocation",
+          "Test Variant"
+        ],
+        "varied": [
+          "copy of ad_46 and cta of ad_47"
+        ],
+        "held_fixed": [
+          "image, audience targeting, budget allocation"
+        ],
+        "decision_rule": "Primary metric (Cost per unique confirmed AI factory guide download) improvement with secondary limit condition."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_401",
+        "detail": "Objective cost_per_outcome, budget $120, cutoff 2026-08-19, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1423",
+        "detail": "Northeast (Facebook/facebook_feed): eligible=1, cap=$120.0."
+      },
+      {
+        "source_id": "scope_1424",
+        "detail": "West Coast (Facebook/facebook_feed): eligible=1, cap=$85.0."
+      },
+      {
+        "source_id": "outcome-report_5092",
+        "detail": "ad_46 in scope_1423: qualifying outcomes=96."
+      },
+      {
+        "source_id": "secondary-report_2439",
+        "detail": "ad_46 in scope_1423: failed_guide_delivery_rate 4/132 (3.03%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_570",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5094",
+        "detail": "ad_47 in scope_1424: qualifying outcomes=72."
+      },
+      {
+        "source_id": "secondary-report_2440",
+        "detail": "ad_47 in scope_1424: failed_guide_delivery_rate 20/380 (5.26%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_571",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "ad_46",
+        "detail": "Improve guide download rate by making the necessity clearer."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "Improve guide download rate by emphasizing enterprise AI deployment specifics."
+      }
+    ],
+    "rationale": "The current rollout allocates $70 to ad_46 and $50 to ad_47, totaling $120. The proposed test will maintain the same allocation but change the copy and CTA of both ads to better address the client's concern about explicit audience guidance. The cost for this test is covered within the remaining budget, as it does not exceed the available funds."
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "case_id": "case_170",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-25",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1433,
+  "completion_tokens": 59,
+  "llm_latency_sec": 1.596,
+  "total_latency_sec": 1.601,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_170",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_1149"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_1149"
+        },
+        "spend_usd": 427.85,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.75,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 0.0,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 175
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_1149"
+        },
+        "spend_usd": 427.85,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.11,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 0.0,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 230
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_170",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-10-25, limit live_mode_misrouting_rate <= 2%."
+      },
+      {
+        "source_id": "scope_1149",
+        "detail": "US Eastern (Facebook/facebook_feed): eligible=1, cap=$140.0."
+      },
+      {
+        "source_id": "scope_1150",
+        "detail": "US Pacific (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4316",
+        "detail": "ad_107 in scope_1149: qualifying outcomes=90."
+      },
+      {
+        "source_id": "secondary-report_2110",
+        "detail": "ad_107 in scope_1149: live_mode_misrouting_rate 0/175 (0.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4318",
+        "detail": "ad_108 in scope_1149: qualifying outcomes=70."
+      },
+      {
+        "source_id": "secondary-report_2111",
+        "detail": "ad_108 in scope_1149: live_mode_misrouting_rate 0/230 (0.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "Use ad_107 in scope_1149 for the engagement target as it has a lower cost per outcome. For Square's engagement test, use delivery_2159 with higher engagement interactions."
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "case_id": "case_367",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 930,
+  "completion_tokens": 89,
+  "llm_latency_sec": 1.91,
+  "total_latency_sec": 1.915,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_367",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_880"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_879"
+        },
+        "spend_usd": 742.91,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.59,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 7.41,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 567
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_880"
+        },
+        "spend_usd": 742.91,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.16,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 6.45,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 217
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_367",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-06-03, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_879",
+        "detail": "Seattle (Facebook/facebook_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_880",
+        "detail": "Boston (Facebook/facebook_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "outcome-report_3499",
+        "detail": "ad_13 in scope_879: qualifying outcomes=133."
+      },
+      {
+        "source_id": "secondary-report_1733",
+        "detail": "ad_13 in scope_879: seven_day_uninstall_rate 42/567 (7.41%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_301",
+        "detail": "Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_3501",
+        "detail": "ad_12 in scope_880: qualifying outcomes=91."
+      },
+      {
+        "source_id": "secondary-report_1734",
+        "detail": "ad_12 in scope_880: seven_day_uninstall_rate 14/217 (6.45%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_303",
+        "detail": "Approved local backup capacity."
+      }
+    ],
+    "rationale": "The Boston scope has a lower seven-day uninstall rate of 6.45%, meeting the secondary metric limit. The Seattle scope exceeds its cap with an out of $133, which is ineligible. We can allocate up to $65 from the Boston scope for first fulfilled orders before the next operating cutoff."
+  }
+}

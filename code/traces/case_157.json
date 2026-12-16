@@ -1,0 +1,151 @@
+{
+  "case_id": "case_157",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1379,
+  "completion_tokens": 461,
+  "llm_latency_sec": 8.257,
+  "total_latency_sec": 8.261,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_157",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "spend_usd": 513.18,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.5,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 7.41,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 324
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "spend_usd": 513.18,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.5,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 7.02,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 342
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Install Now earlier, e.g. 'Install Now' at the start of the copy",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "reason": "Moves the first-order cue to a more prominent position and aligns with placement review requirements"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_97",
+          "ad_98"
+        ],
+        "varied": [
+          "copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "visual"
+        ],
+        "decision_rule": "Reduces low-intent installs by moving the first-order cue earlier in the copy and aligns with placement review requirements."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_157",
+        "detail": "Objective cost_per_outcome, budget $130, cutoff 2026-10-16, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1141",
+        "detail": "Colorado (Instagram/instagram_feed): eligible=1, cap=$130.0."
+      },
+      {
+        "source_id": "scope_1142",
+        "detail": "Texas (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4295",
+        "detail": "ad_97 in scope_1141: qualifying outcomes=114."
+      },
+      {
+        "source_id": "secondary-report_2101",
+        "detail": "ad_97 in scope_1141: seven_day_uninstall_rate 24/324 (7.41%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4297",
+        "detail": "ad_98 in scope_1141: qualifying outcomes=114."
+      },
+      {
+        "source_id": "secondary-report_2102",
+        "detail": "ad_98 in scope_1141: seven_day_uninstall_rate 24/342 (7.02%, status=confirmed)."
+      }
+    ],
+    "rationale": "The proposed creative changes will move the 'Install Now' call-to-action to a more prominent position within the ad copy, aligning with placement review requirements and aiming to reduce low-intent installs. The follow-up A/B test will compare the current ads (ad_97 and ad_98) against the revised versions, focusing on the copy element while keeping other elements constant. Given the budget of $130 for both placements, we can afford one full cycle of the proposed changes within the deadline."
+  }
+}

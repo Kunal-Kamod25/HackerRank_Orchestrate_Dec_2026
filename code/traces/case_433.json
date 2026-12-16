@@ -1,0 +1,161 @@
+{
+  "case_id": "case_433",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1663,
+  "completion_tokens": 505,
+  "llm_latency_sec": 8.592,
+  "total_latency_sec": 8.596,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_433",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_253"
+        },
+        "allocation_usd": 110
+      }
+    ],
+    "unallocated_budget_usd": 30,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_253"
+        },
+        "spend_usd": 90,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.29,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.56,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 1,
+          "denominator": 18
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_24",
+        "element": "copy",
+        "proposed_change": "Maintain current copy and CTA",
+        "reason": "Current creative is effective, no changes needed for this request.",
+        "source_id": "ad_24"
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "element": "copy",
+        "proposed_change": "Maintain current copy and CTA",
+        "reason": "Current creative is effective, no changes needed for this request.",
+        "source_id": "ad_25"
+      },
+      {
+        "ad_variant_id": "ad_27",
+        "element": "copy",
+        "proposed_change": "Maintain current copy and CTA",
+        "reason": "Current creative is effective, no changes needed for this request.",
+        "source_id": "ad_27"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "US LinkedIn",
+          "US Facebook"
+        ],
+        "varied": [
+          "LinkedIn slot",
+          "Facebook slot"
+        ],
+        "held_fixed": [
+          "General PDF version",
+          "Current CTA"
+        ],
+        "decision_rule": "Compare cost per outcome between US LinkedIn and US Facebook slots to isolate the impact of each channel.",
+        "estimated_cost_usd": 43.5,
+        "available_for_test_usd": 30,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_433",
+        "detail": "Objective cost_per_outcome, budget $140, cutoff 2026-02-22, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_253",
+        "detail": "United States (Facebook/facebook_feed): eligible=1, cap=$110.0."
+      },
+      {
+        "source_id": "scope_254",
+        "detail": "United States (Instagram/instagram_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_255",
+        "detail": "United States (LinkedIn/linkedin_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "scope_256",
+        "detail": "Canada (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_1486",
+        "detail": "ad_24 in scope_253: qualifying outcomes=17."
+      },
+      {
+        "source_id": "secondary-report_813",
+        "detail": "ad_24 in scope_253: failed_guide_delivery_rate 1/18 (5.56%, status=confirmed)."
+      },
+      {
+        "source_id": "ad-limit_698",
+        "detail": "Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 17 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero."
+      },
+      {
+        "source_id": "ad_24",
+        "detail": "Current creative is effective, no changes needed for this request."
+      },
+      {
+        "source_id": "ad_25",
+        "detail": "Current creative is effective, no changes needed for this request."
+      },
+      {
+        "source_id": "ad_27",
+        "detail": "Current creative is effective, no changes needed for this request."
+      }
+    ],
+    "rationale": "The current allocation is optimized for the US market, with a focus on Facebook and Instagram. A follow-up test will be proposed between US LinkedIn and US Facebook slots to further optimize the campaign's performance in these key channels."
+  }
+}

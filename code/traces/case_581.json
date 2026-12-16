@@ -1,0 +1,151 @@
+{
+  "case_id": "case_581",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-18",
+  "model": "qwen2.5:3b",
+  "llm_calls": 1,
+  "tools_called": [
+    "db_tools.get_brief",
+    "db_tools.get_scopes_for_case",
+    "db_tools.build_case_evidence",
+    "media_tools.get_media_description",
+    "verifier.build_decision_metrics",
+    "verifier.optimize_allocations",
+    "verifier.verify_case_output"
+  ],
+  "prompt_tokens": 1418,
+  "completion_tokens": 372,
+  "llm_latency_sec": 6.901,
+  "total_latency_sec": 6.905,
+  "special_rules_detected": {
+    "reservation_mode": false,
+    "contribution_overrides": {},
+    "hold_all_budget": false,
+    "excluded_ad_scopes": []
+  },
+  "verifier_valid": true,
+  "verifier_issues": [],
+  "output": {
+    "case_id": "case_581",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "spend_usd": 609.76,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.48,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "percent",
+          "value": 5.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "spend_usd": 609.76,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.48,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "unit": "percent",
+          "value": 6.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 400
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "retailer_availability",
+        "proposed_change": "move before festive montage",
+        "reference": "00:15-00:20",
+        "reason": "Ensure retailer availability is visible early in the video to maximize visibility and relevance for shoppers."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_67",
+          "ad_68"
+        ],
+        "varied": [
+          "retailer_availability position"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Compare cost per outcome to determine which ad performs better."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_581",
+        "detail": "Objective cost_per_outcome, budget $145, cutoff 2026-12-18, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1344",
+        "detail": "Greater London (Facebook/facebook_feed): eligible=1, cap=$145.0."
+      },
+      {
+        "source_id": "scope_1345",
+        "detail": "West Midlands (Facebook/facebook_feed): eligible=0, cap=$None."
+      },
+      {
+        "source_id": "outcome-report_4883",
+        "detail": "ad_67 in scope_1344: qualifying outcomes=136."
+      },
+      {
+        "source_id": "secondary-report_2341",
+        "detail": "ad_67 in scope_1344: stock_related_cancellation_rate 24/480 (5.0%, status=confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4885",
+        "detail": "ad_68 in scope_1344: qualifying outcomes=136."
+      },
+      {
+        "source_id": "secondary-report_2342",
+        "detail": "ad_68 in scope_1344: stock_related_cancellation_rate 24/400 (6.0%, status=confirmed)."
+      }
+    ],
+    "rationale": "The existing ads will be allocated based on their current performance. Ad_67 and Ad_68 are compared for the best cost per outcome, with a proposed follow-up test to further validate the results. The creative recommendation ensures retailer availability is visible early in the video, aligning with shopper needs during festive shopping."
+  }
+}
